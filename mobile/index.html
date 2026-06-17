@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediConnect — Patient App</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ═══════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════ */
+:root {
+  --navy:       #0C1829;
+  --navy-mid:   #132238;
+  --navy-soft:  #1A3360;
+  --blue:       #1B6FD4;
+  --blue-light: #2E8FEE;
+  --blue-pale:  #E6F1FC;
+  --teal:       #0EA47A;
+  --teal-pale:  #E4F5EF;
+  --amber:      #D97706;
+  --amber-pale: #FEF3E2;
+  --red:        #DC2626;
+  --red-pale:   #FEE2E2;
+  --slate:      #F1F4F8;
+  --white:      #FFFFFF;
+  --ink:        #111827;
+  --ink-mid:    #374151;
+  --ink-soft:   #6B7280;
+  --border:     #E5E9EF;
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,.16);
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--ink); background: var(--navy); }
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+#toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: white; padding: 10px 20px; border-radius: 24px;
+  font-size: 12px; font-weight: 500; opacity: 0; transition: all .3s; z-index: 8888;
+  pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* ═══════════════════════════════════════
+   MOBILE APP WRAPPER
+═══════════════════════════════════════ */
+#app-view {
+  display: none; align-items: center; justify-content: center;
+  min-height: 100vh; background: linear-gradient(135deg, #0C1829 0%, #1A3360 100%);
+  padding: 32px 24px; position: relative;
+}
+#app-view.active { display: flex; flex-direction: column; gap: 0; }
+
+.app-back-btn {
+  position: fixed; top: 24px; left: 24px; z-index: 100;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.15);
+  color: white; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  cursor: pointer; backdrop-filter: blur(8px); transition: all .15s;
+}
+.app-back-btn:hover { background: rgba(255,255,255,.2); }
+
+/* Phone shell */
+.phone-shell {
+  width: 375px; height: 780px;
+  background: #F1F4F8;
+  border-radius: 44px;
+  box-shadow: 0 0 0 10px #1A2233, 0 0 0 12px #3A4A62, 0 30px 80px rgba(0,0,0,.4);
+  overflow: hidden; display: flex; flex-direction: column; position: relative;
+  flex-shrink: 0;
+}
+.phone-notch {
+  width: 124px; height: 30px; background: #1A2233; border-radius: 0 0 20px 20px;
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 10;
+}
+.phone-status {
+  height: 44px; background: white; display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 4px 20px 8px; font-size: 11.5px; font-weight: 700; color: var(--ink); flex-shrink: 0; z-index: 5; position: relative;
+}
+.ps-right { display: flex; gap: 5px; align-items: center; font-size: 10px; }
+
+/* Phone screens container */
+.phone-screens { flex: 1; overflow: hidden; position: relative; }
+.mob-screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: #F1F4F8; transition: transform .35s cubic-bezier(.4,0,.2,1), opacity .3s; }
+.mob-screen.ms-hidden-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+.mob-screen.ms-hidden-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+.mob-screen.ms-active { transform: translateX(0); opacity: 1; pointer-events: all; }
+
+/* Phone bottom nav */
+.phone-nav {
+  height: 68px; background: white; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-around; flex-shrink: 0; padding-bottom: 8px;
+}
+.nav-t { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 12px; cursor: pointer; border-radius: 12px; transition: all .12s; }
+.nav-t .nt-icon { font-size: 20px; }
+.nav-t .nt-lbl { font-size: 9px; font-weight: 600; color: var(--ink-soft); }
+.nav-t.nt-active .nt-lbl { color: var(--blue); }
+.nt-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
+
+/* Scrollable content in phone */
+.mob-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.mob-scroll::-webkit-scrollbar { display: none; }
+
+/* ── HOME SCREEN ── */
+.mob-header { background: white; padding: 12px 20px 14px; border-bottom: 1px solid var(--border); }
+.mob-greeting { font-size: 10.5px; color: var(--ink-soft); }
+.mob-name { font-size: 19px; font-weight: 800; color: var(--ink); margin-top: 1px; letter-spacing: -.4px; }
+.mob-header-row { display: flex; align-items: flex-end; justify-content: space-between; }
+.mob-icon-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--slate); display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; position: relative; }
+.mob-notif-dot { position: absolute; top: 1px; right: 1px; width: 9px; height: 9px; background: var(--red); border-radius: 50%; border: 2px solid white; }
+
+.appt-hero {
+  margin: 14px 16px; background: linear-gradient(135deg, #1050A0, #1B6FD4 60%, #2E8FEE);
+  border-radius: 20px; padding: 18px 20px; color: white; position: relative; overflow: hidden; cursor: pointer;
+  transition: transform .15s;
+}
+.appt-hero:hover { transform: scale(1.01); }
+.appt-hero::before { content: ''; position: absolute; top: -20px; right: -20px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.07); }
+.ah-label { font-size: 10px; opacity: .7; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.ah-doc { font-size: 17px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -.3px; }
+.ah-reason { font-size: 12px; opacity: .75; }
+.ah-time { font-size: 12px; font-weight: 600; opacity: .85; margin-top: 10px; }
+.ah-actions { display: flex; gap: 8px; margin-top: 14px; }
+.ah-btn { flex: 1; padding: 10px; border-radius: 12px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; transition: all .12s; }
+.ah-btn.primary { background: white; color: #1050A0; }
+.ah-btn.outline { background: rgba(255,255,255,.15); color: white; border: 1px solid rgba(255,255,255,.3); }
+
+.quick-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; padding: 4px 16px 0; }
+.quick-item { background: white; border-radius: 14px; padding: 14px 6px 10px; text-align: center; cursor: pointer; border: 1px solid var(--border); transition: all .12s; }
+.quick-item:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.qi-icon { font-size: 22px; margin-bottom: 5px; }
+.qi-lbl { font-size: 10px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+
+.mob-sec { padding: 0 16px 4px; }
+.mob-sec-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 10px; }
+.mob-sec-title { font-size: 14px; font-weight: 800; letter-spacing: -.3px; }
+.mob-see-all { font-size: 12px; color: var(--blue); font-weight: 600; cursor: pointer; }
+
+.res-card { background: white; border-radius: 14px; padding: 14px 14px; margin-bottom: 10px; border: 1px solid var(--border); display: flex; align-items: flex-start; gap: 12px; cursor: pointer; transition: all .12s; }
+.res-card:hover { border-color: var(--blue); box-shadow: var(--shadow-sm); }
+.res-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.ri-path { background: var(--amber-pale); }
+.ri-cert { background: var(--teal-pale); }
+.ri-ref { background: var(--blue-pale); }
+.res-title { font-size: 13px; font-weight: 700; }
+.res-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.res-pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 10px; margin-top: 5px; }
+.rp-new { background: var(--amber-pale); color: var(--amber); }
+.rp-ready { background: var(--teal-pale); color: var(--teal); }
+.res-note { background: #F0FBF6; border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; padding: 7px 10px; margin-top: 8px; font-size: 11px; color: var(--ink-soft); font-style: italic; line-height: 1.5; }
+.res-chevron { color: var(--ink-soft); font-size: 16px; align-self: center; flex-shrink: 0; }
+
+.apt-mini { background: white; border-radius: 14px; padding: 14px 14px; margin-bottom: 10px; border: 1px solid var(--border); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all .12s; }
+.apt-mini:hover { border-color: var(--blue); }
+.apt-date-b { width: 44px; text-align: center; flex-shrink: 0; }
+.apt-day-n { font-size: 20px; font-weight: 900; color: var(--blue); line-height: 1; font-family: 'JetBrains Mono', monospace; }
+.apt-mo { font-size: 10px; color: var(--ink-soft); text-transform: uppercase; font-weight: 700; }
+.apt-divider { width: 1px; height: 40px; background: var(--border); flex-shrink: 0; }
+.apt-doc-n { font-size: 13px; font-weight: 700; }
+.apt-type-l { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.apt-badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 10px; background: var(--blue-pale); color: var(--blue); flex-shrink: 0; margin-left: auto; }
+
+/* ── BOOK SCREEN ── */
+.book-head { background: white; padding: 12px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.back-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--slate); display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; }
+.book-title { font-size: 16px; font-weight: 800; }
+.doc-profile { padding: 18px 18px 16px; background: white; display: flex; gap: 14px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.doc-av { width: 60px; height: 60px; border-radius: 14px; background: var(--blue); color: white; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.doc-name { font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
+.doc-spec { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.doc-rating { font-size: 12px; color: var(--amber); font-weight: 700; margin-top: 5px; }
+.doc-bulk { font-size: 11px; color: var(--teal); font-weight: 600; margin-top: 3px; }
+.book-sec { padding: 16px 18px; background: white; border-bottom: 1px solid var(--border); }
+.book-sec-lbl { font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+.type-row { display: flex; gap: 10px; }
+.type-btn { flex: 1; padding: 12px 6px; border-radius: 12px; border: 2px solid var(--border); background: var(--slate); text-align: center; cursor: pointer; transition: all .15s; }
+.type-btn.tb-selected { border-color: var(--blue); background: var(--blue-pale); }
+.type-btn:hover { border-color: var(--blue); }
+.tb-icon { font-size: 20px; margin-bottom: 4px; }
+.tb-lbl { font-size: 11px; font-weight: 700; }
+.cal-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.cal-strip::-webkit-scrollbar { display: none; }
+.cal-d { min-width: 48px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--border); text-align: center; cursor: pointer; transition: all .15s; background: var(--slate); }
+.cal-d.cd-sel { background: var(--blue); border-color: var(--blue); }
+.cal-d.cd-unavail { opacity: .35; cursor: default; }
+.cal-d:not(.cd-unavail):hover { border-color: var(--blue); }
+.cd-name { font-size: 10px; font-weight: 700; color: var(--ink-soft); }
+.cal-d.cd-sel .cd-name { color: rgba(255,255,255,.7); }
+.cd-num { font-size: 17px; font-weight: 900; color: var(--ink); font-family: 'JetBrains Mono', monospace; }
+.cal-d.cd-sel .cd-num { color: white; }
+.time-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.time-s { padding: 10px; border-radius: 10px; border: 1px solid var(--border); text-align: center; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; cursor: pointer; background: var(--slate); transition: all .15s; }
+.time-s.ts-sel { background: var(--blue); border-color: var(--blue); color: white; }
+.time-s.ts-unavail { opacity: .35; cursor: default; }
+.time-s:not(.ts-unavail):hover { border-color: var(--blue); }
+.reason-ta { width: 100%; background: var(--slate); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--ink-soft); resize: none; font-family: 'Inter', sans-serif; line-height: 1.5; }
+.confirm-btn { display: block; margin: 16px 18px; padding: 15px; border-radius: 14px; background: var(--blue); color: white; font-size: 14px; font-weight: 800; border: none; width: calc(100% - 36px); cursor: pointer; font-family: 'Inter', sans-serif; transition: background .15s; }
+.confirm-btn:hover { background: var(--blue-light); }
+.confirm-note { text-align: center; font-size: 11px; color: var(--ink-soft); padding: 0 18px 24px; line-height: 1.5; }
+
+/* ── VIDEO SCREEN ── */
+.video-full { flex: 1; background: var(--navy); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.vf-bg-av { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -62%); width: 88px; height: 88px; border-radius: 50%; background: var(--blue); color: white; font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.vf-info { position: absolute; bottom: 190px; left: 0; right: 0; text-align: center; }
+.vf-doc-name { font-size: 19px; font-weight: 800; color: white; letter-spacing: -.4px; }
+.vf-type { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 3px; }
+.vf-timer { font-size: 13px; color: var(--teal); font-weight: 700; margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+.vf-pip { position: absolute; top: 56px; right: 14px; width: 80px; height: 110px; border-radius: 14px; background: #1A3360; border: 2px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.vf-ctrls { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,.6)); padding: 10px 14px 18px; }
+.vf-ctrl-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+.vf-btn { width: 50px; height: 50px; border-radius: 50%; border: none; background: rgba(255,255,255,.15); color: white; font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+.vf-btn:hover { background: rgba(255,255,255,.25); }
+.vf-btn.end { background: var(--red); width: 58px; height: 58px; font-size: 22px; }
+.vf-btn.end:hover { background: #EF4444; }
+.vf-chat { background: rgba(255,255,255,.12); border-radius: 24px; padding: 10px 16px; color: rgba(255,255,255,.45); font-size: 12px; display: flex; align-items: center; justify-content: space-between; }
+.vf-status-bar { background: var(--navy); padding: 8px 18px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.vf-secure { font-size: 10px; color: var(--teal); font-weight: 700; }
+
+/* ── RECORDS SCREEN ── */
+.mob-top-bar { background: white; padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.mob-top-bar h2 { font-size: 18px; font-weight: 800; letter-spacing: -.4px; }
+.rec-tabs { display: flex; background: white; padding: 0 16px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.rec-tab { padding: 10px 14px; font-size: 12px; font-weight: 600; color: var(--ink-soft); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s; }
+.rec-tab.rt-active { color: var(--blue); border-bottom-color: var(--blue); }
+.rec-full-card { background: white; border-radius: 14px; margin: 12px 14px; border: 1px solid var(--border); overflow: hidden; }
+.rfc-head { padding: 14px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.rfc-icon { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.rfc-title { font-size: 13px; font-weight: 700; }
+.rfc-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.rfc-body { padding: 12px 14px; }
+.rfc-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.rfc-row:last-child { border-bottom: none; }
+.rfc-key { color: var(--ink-soft); font-weight: 500; }
+.rfc-val { font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+.rfc-val.good { color: var(--teal); }
+.rfc-val.warn { color: var(--amber); }
+.rfc-note { background: #F0FBF6; border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; padding: 9px 12px; margin: 12px 14px; font-size: 12px; color: var(--ink-soft); font-style: italic; line-height: 1.6; }
+.dl-btn { display: block; margin: 0 14px 14px; padding: 12px; border-radius: 12px; background: var(--blue-pale); color: var(--blue); font-size: 13px; font-weight: 700; border: none; width: calc(100% - 28px); cursor: pointer; font-family: 'Inter', sans-serif; text-align: center; }
+
+/* ─ Confirm booking overlay ─ */
+.booking-success {
+  position: absolute; inset: 0; background: white; z-index: 20;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  padding: 32px; text-align: center;
+  transform: translateY(100%); transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.booking-success.show { transform: translateY(0); }
+.bs-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; font-size: 34px; }
+.bs-title { font-size: 20px; font-weight: 800; letter-spacing: -.4px; }
+.bs-sub { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+.bs-detail { background: var(--slate); border-radius: 14px; padding: 16px; width: 100%; text-align: left; }
+.bs-det-row { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; }
+.bs-det-key { color: var(--ink-soft); }
+.bs-det-val { font-weight: 700; }
+.bs-done { width: 100%; padding: 14px; border-radius: 14px; background: var(--blue); color: white; font-size: 14px; font-weight: 800; border: none; cursor: pointer; font-family: 'Inter', sans-serif; margin-top: 4px; }
+
+</style>
+</head>
+<body>
+<div id="app-view" class="active">
+  <button class="app-back-btn" onclick="switchToLauncher()">⇄ Switch view</button>
+
+  <div class="phone-shell">
+    <div class="phone-notch"></div>
+    <div class="phone-status">
+      <span>9:41</span>
+      <div class="ps-right"><span>●●●●</span><span>WiFi</span><span>🔋</span></div>
+    </div>
+
+    <div class="phone-screens">
+
+      <!-- HOME -->
+      <div class="mob-screen ms-active" id="ms-home">
+        <div class="mob-scroll">
+          <div class="mob-header">
+            <div class="mob-header-row">
+              <div>
+                <div class="mob-greeting">Good morning,</div>
+                <div class="mob-name">Maria 👋</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <div class="mob-icon-btn" onclick="mobToast('2 new notifications')">🔔<div class="mob-notif-dot"></div></div>
+                <div class="mob-icon-btn" onclick="mobToast('Messages — Phase 2')">💬</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="appt-hero" onclick="showMobScreen('video')">
+            <div class="ah-label">Next Appointment</div>
+            <div class="ah-doc">Dr. A. Kumar</div>
+            <div class="ah-reason">Chronic care review — diabetes</div>
+            <div class="ah-time">📅 Tue 17 Jun · 10:00 AM · 20 min</div>
+            <div class="ah-actions">
+              <button class="ah-btn primary" onclick="event.stopPropagation();showMobScreen('video')">🎥 Join now</button>
+              <button class="ah-btn outline" onclick="event.stopPropagation();mobToast('Reschedule — opens booking')">Reschedule</button>
+            </div>
+          </div>
+
+          <div style="font-size:10px;color:#8A9AB2;text-transform:uppercase;letter-spacing:1px;text-align:center;padding:4px 0 6px;font-family:'JetBrains Mono',monospace;">Quick Actions</div>
+          <div class="quick-grid">
+            <div class="quick-item" onclick="showMobScreen('book')"><div class="qi-icon">📅</div><div class="qi-lbl">Book Appt</div></div>
+            <div class="quick-item" onclick="showMobScreen('records')"><div class="qi-icon">🧪</div><div class="qi-lbl">My Results</div></div>
+            <div class="quick-item" onclick="mobToast('Scripts — Phase 2')"><div class="qi-icon">💊</div><div class="qi-lbl">Scripts</div></div>
+            <div class="quick-item" onclick="mobToast('Certificates — Phase 2')"><div class="qi-icon">📄</div><div class="qi-lbl">Certs</div></div>
+          </div>
+
+          <div class="mob-sec">
+            <div class="mob-sec-head">
+              <div class="mob-sec-title">Recent Results</div>
+              <div class="mob-see-all" onclick="showMobScreen('records')">See all</div>
+            </div>
+            <div class="res-card" onclick="showMobScreen('records')">
+              <div class="res-icon ri-path">🧪</div>
+              <div style="flex:1;">
+                <div class="res-title">Full Blood Count</div>
+                <div class="res-sub">City Pathology · 14 Jun 2025</div>
+                <div class="res-pill rp-new">New — unread</div>
+                <div class="res-note">"FBC within normal limits. HbA1c 6.8% — well controlled. Continue current plan." — Dr. A. Kumar</div>
+              </div>
+              <div class="res-chevron">›</div>
+            </div>
+            <div class="res-card" onclick="mobToast('Downloading medical certificate…')">
+              <div class="res-icon ri-cert">📄</div>
+              <div style="flex:1;">
+                <div class="res-title">Medical Certificate</div>
+                <div class="res-sub">2 days · Issued 10 Jun 2025</div>
+                <div class="res-pill rp-ready">Ready to download</div>
+              </div>
+              <div class="res-chevron">›</div>
+            </div>
+          </div>
+
+          <div class="mob-sec">
+            <div class="mob-sec-head">
+              <div class="mob-sec-title">Upcoming</div>
+              <div class="mob-see-all" onclick="showMobScreen('book')">Book new</div>
+            </div>
+            <div class="apt-mini" onclick="showMobScreen('video')">
+              <div class="apt-date-b"><div class="apt-day-n">17</div><div class="apt-mo">Jun</div></div>
+              <div class="apt-divider"></div>
+              <div style="flex:1;"><div class="apt-doc-n">Dr. A. Kumar</div><div class="apt-type-l">10:00 AM · Chronic care</div></div>
+              <div class="apt-badge">Telehealth</div>
+            </div>
+            <div class="apt-mini" onclick="mobToast('Appointment detail — Dr. S. Mehta')">
+              <div class="apt-date-b"><div class="apt-day-n">24</div><div class="apt-mo">Jun</div></div>
+              <div class="apt-divider"></div>
+              <div style="flex:1;"><div class="apt-doc-n">Dr. S. Mehta</div><div class="apt-type-l">2:30 PM · Endocrinology</div></div>
+              <div class="apt-badge">Telehealth</div>
+            </div>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+      </div>
+
+      <!-- VIDEO CONSULT -->
+      <div class="mob-screen ms-hidden-right" id="ms-video">
+        <div class="vf-status-bar">
+          <span style="font-size:11px;color:rgba(255,255,255,.6);">Back</span>
+          <div class="vf-secure">🔒 Secure · AWS ap-southeast-2</div>
+          <span style="font-size:11px;color:rgba(255,255,255,.6);">10:02</span>
+        </div>
+        <div class="video-full">
+          <div class="vf-bg-av">AK</div>
+          <div class="vf-info">
+            <div class="vf-doc-name">Dr. A. Kumar</div>
+            <div class="vf-type">Chronic Care Review · Telehealth</div>
+            <div class="vf-timer" id="consult-timer">⏱ 00:00</div>
+          </div>
+          <div class="vf-pip">🙍‍♀️</div>
+          <div class="vf-ctrls">
+            <div class="vf-ctrl-row">
+              <button class="vf-btn" onclick="mobToast('Microphone muted')">🎤</button>
+              <button class="vf-btn" onclick="mobToast('Camera off')">📷</button>
+              <button class="vf-btn end" onclick="endConsult()">📵</button>
+              <button class="vf-btn" onclick="mobToast('Speaker on')">🔊</button>
+              <button class="vf-btn" onclick="mobToast('Chat — Phase 2')">💬</button>
+            </div>
+            <div class="vf-chat"><span>Message Dr. Kumar…</span><span>📎</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOK APPOINTMENT -->
+      <div class="mob-screen ms-hidden-right" id="ms-book">
+        <div class="book-head">
+          <div class="back-circle" onclick="showMobScreen('home')">‹</div>
+          <div class="book-title">Book Appointment</div>
+        </div>
+        <div class="mob-scroll">
+          <div class="doc-profile">
+            <div class="doc-av">AK</div>
+            <div>
+              <div class="doc-name">Dr. A. Kumar</div>
+              <div class="doc-spec">MBBS, FRACGP · General Practice</div>
+              <div class="doc-rating">★ 4.9 <span style="color:var(--ink-soft);font-weight:400;">(128 reviews)</span></div>
+              <div class="doc-bulk">✓ Medicare bulk billing</div>
+            </div>
+          </div>
+
+          <div class="book-sec">
+            <div class="book-sec-lbl">Consultation Type</div>
+            <div class="type-row">
+              <div class="type-btn tb-selected" onclick="selectType(this)"><div class="tb-icon">🎥</div><div class="tb-lbl">Telehealth</div></div>
+              <div class="type-btn" onclick="selectType(this)"><div class="tb-icon">🏥</div><div class="tb-lbl">In-clinic</div></div>
+              <div class="type-btn" onclick="selectType(this)"><div class="tb-icon">📞</div><div class="tb-lbl">Phone</div></div>
+            </div>
+          </div>
+
+          <div class="book-sec">
+            <div class="book-sec-lbl">Select Date</div>
+            <div class="cal-strip">
+              <div class="cal-d cd-unavail"><div class="cd-name">MON</div><div class="cd-num">16</div></div>
+              <div class="cal-d cd-sel" onclick="selectDate(this)"><div class="cd-name">TUE</div><div class="cd-num">17</div></div>
+              <div class="cal-d" onclick="selectDate(this)"><div class="cd-name">WED</div><div class="cd-num">18</div></div>
+              <div class="cal-d" onclick="selectDate(this)"><div class="cd-name">THU</div><div class="cd-num">19</div></div>
+              <div class="cal-d" onclick="selectDate(this)"><div class="cd-name">FRI</div><div class="cd-num">20</div></div>
+              <div class="cal-d cd-unavail"><div class="cd-name">SAT</div><div class="cd-num">21</div></div>
+              <div class="cal-d cd-unavail"><div class="cd-name">SUN</div><div class="cd-num">22</div></div>
+            </div>
+          </div>
+
+          <div class="book-sec">
+            <div class="book-sec-lbl">Available Times</div>
+            <div class="time-grid">
+              <div class="time-s ts-unavail">9:00 AM</div>
+              <div class="time-s ts-sel" onclick="selectTime(this)">10:00 AM</div>
+              <div class="time-s" onclick="selectTime(this)">10:30 AM</div>
+              <div class="time-s" onclick="selectTime(this)">11:00 AM</div>
+              <div class="time-s ts-unavail">11:30 AM</div>
+              <div class="time-s" onclick="selectTime(this)">2:00 PM</div>
+              <div class="time-s" onclick="selectTime(this)">2:30 PM</div>
+              <div class="time-s" onclick="selectTime(this)">3:00 PM</div>
+              <div class="time-s ts-unavail">3:30 PM</div>
+            </div>
+          </div>
+
+          <div class="book-sec">
+            <div class="book-sec-lbl">Reason for visit</div>
+            <textarea class="reason-ta" rows="2" placeholder="e.g. Chronic care review, script renewal…"></textarea>
+          </div>
+
+          <button class="confirm-btn" onclick="confirmBooking()">Confirm · Telehealth · 10:00 AM</button>
+          <div class="confirm-note">Medicare bulk billing will be applied. You'll receive a confirmation SMS shortly.</div>
+
+          <!-- Booking success overlay -->
+          <div class="booking-success" id="booking-success">
+            <div class="bs-icon">✅</div>
+            <div class="bs-title">Appointment confirmed!</div>
+            <div class="bs-sub">You're booked in with Dr. A. Kumar. A confirmation SMS has been sent to your mobile.</div>
+            <div class="bs-detail">
+              <div class="bs-det-row"><span class="bs-det-key">Doctor</span><span class="bs-det-val">Dr. A. Kumar</span></div>
+              <div class="bs-det-row"><span class="bs-det-key">Date</span><span class="bs-det-val">Tue 17 Jun 2025</span></div>
+              <div class="bs-det-row"><span class="bs-det-key">Time</span><span class="bs-det-val">10:00 AM</span></div>
+              <div class="bs-det-row"><span class="bs-det-key">Type</span><span class="bs-det-val">Telehealth</span></div>
+              <div class="bs-det-row"><span class="bs-det-key">Billing</span><span class="bs-det-val" style="color:var(--teal)">Bulk billed ✓</span></div>
+            </div>
+            <button class="bs-done" onclick="showMobScreen('home')">Back to home</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECORDS -->
+      <div class="mob-screen ms-hidden-right" id="ms-records">
+        <div class="mob-top-bar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="back-circle" onclick="showMobScreen('home')">‹</div>
+            <h2>My Records</h2>
+          </div>
+        </div>
+        <div class="rec-tabs">
+          <div class="rec-tab rt-active">Results</div>
+          <div class="rec-tab" onclick="mobToast('Prescriptions — Phase 2')">Scripts</div>
+          <div class="rec-tab" onclick="mobToast('Referral letters — Phase 2')">Referrals</div>
+          <div class="rec-tab" onclick="mobToast('Certificates — Phase 2')">Certs</div>
+        </div>
+        <div class="mob-scroll">
+          <div class="rec-full-card">
+            <div class="rfc-head">
+              <div class="rfc-icon ri-path">🧪</div>
+              <div>
+                <div class="rfc-title">Full Blood Count + HbA1c</div>
+                <div class="rfc-sub">City Pathology · 14 Jun 2025</div>
+              </div>
+            </div>
+            <div class="rfc-body">
+              <div class="rfc-row"><span class="rfc-key">HbA1c</span><span class="rfc-val good">6.8% ✓</span></div>
+              <div class="rfc-row"><span class="rfc-key">Haemoglobin</span><span class="rfc-val good">138 g/L ✓</span></div>
+              <div class="rfc-row"><span class="rfc-key">White Cell Count</span><span class="rfc-val good">7.2 × 10⁹/L ✓</span></div>
+              <div class="rfc-row"><span class="rfc-key">Platelets</span><span class="rfc-val good">245 × 10⁹/L ✓</span></div>
+              <div class="rfc-row"><span class="rfc-key">Iron</span><span class="rfc-val warn">11 µmol/L ⚠</span></div>
+            </div>
+            <div class="rfc-note">"Results largely within normal limits. Iron slightly low — I've ordered a full iron study. HbA1c is excellent. Keep up the great work with your diet and exercise. No changes to your medications." — Dr. A. Kumar</div>
+            <button class="dl-btn" onclick="mobToast('Downloading Full Blood Count PDF…')">📥 Download PDF</button>
+          </div>
+
+          <div class="rec-full-card" style="margin-top:0;">
+            <div class="rfc-head">
+              <div class="rfc-icon ri-cert">📄</div>
+              <div>
+                <div class="rfc-title">Medical Certificate</div>
+                <div class="rfc-sub">Issued 10 Jun 2025 · 2 days</div>
+              </div>
+            </div>
+            <div class="rfc-body">
+              <div class="rfc-row"><span class="rfc-key">Period</span><span class="rfc-val">10–11 Jun 2025</span></div>
+              <div class="rfc-row"><span class="rfc-key">Issued by</span><span class="rfc-val">Dr. A. Kumar</span></div>
+              <div class="rfc-row"><span class="rfc-key">Reason</span><span class="rfc-val">Acute illness</span></div>
+            </div>
+            <button class="dl-btn" onclick="mobToast('Downloading Medical Certificate PDF…')">📥 Download PDF</button>
+          </div>
+          <div style="height:12px;"></div>
+        </div>
+      </div>
+
+    </div><!-- /phone-screens -->
+
+    <!-- Bottom nav -->
+    <div class="phone-nav">
+      <div class="nav-t nt-active" id="nav-home" onclick="showMobScreen('home')">
+        <div class="nt-icon">🏠</div>
+        <div class="nt-lbl">Home</div>
+        <div class="nt-dot"></div>
+      </div>
+      <div class="nav-t" id="nav-book" onclick="showMobScreen('book')">
+        <div class="nt-icon">📅</div>
+        <div class="nt-lbl">Book</div>
+      </div>
+      <div class="nav-t" id="nav-records" onclick="showMobScreen('records')">
+        <div class="nt-icon">📋</div>
+        <div class="nt-lbl">Records</div>
+      </div>
+      <div class="nav-t" onclick="mobToast('Scripts — Phase 2')">
+        <div class="nt-icon">💊</div>
+        <div class="nt-lbl">Scripts</div>
+      </div>
+      <div class="nav-t" onclick="mobToast('Profile — Phase 2')">
+        <div class="nt-icon">👤</div>
+        <div class="nt-lbl">Profile</div>
+      </div>
+    </div>
+  </div><!-- /phone-shell -->
+</div><!-- /app-view -->
+<div id="toast"></div>
+<script>
+/* ─── STATE ─── */
+let currentMobScreen = 'home';
+let timerInterval = null;
+let timerSecs = 0;
+
+/* ─── NAV BACK TO LANDING ─── */
+function switchToLauncher() {
+  stopTimer();
+  window.location.href = '../index.html';
+}
+
+/* ─── MOBILE NAV ─── */
+const mobScreenOrder = ['home','book','records','video'];
+function showMobScreen(name) {
+  const prev = currentMobScreen;
+  const screens = document.querySelectorAll('.mob-screen');
+  screens.forEach(s => {
+    s.classList.remove('ms-active','ms-hidden-right','ms-hidden-left');
+  });
+  const prevIdx = mobScreenOrder.indexOf(prev);
+  const nextIdx = mobScreenOrder.indexOf(name);
+  const dir = nextIdx >= prevIdx ? 'right' : 'left';
+  document.getElementById('ms-' + prev).classList.add(dir === 'right' ? 'ms-hidden-left' : 'ms-hidden-right');
+  document.getElementById('ms-' + name).classList.add('ms-active');
+  currentMobScreen = name;
+
+  // update nav dots
+  document.querySelectorAll('.nav-t').forEach(t => { t.classList.remove('nt-active'); t.innerHTML = t.innerHTML.replace(/<div class="nt-dot"><\/div>/g,''); });
+  const navMap = { home: 'nav-home', book: 'nav-book', records: 'nav-records' };
+  if (navMap[name]) {
+    const navEl = document.getElementById(navMap[name]);
+    if (navEl) { navEl.classList.add('nt-active'); navEl.innerHTML += '<div class="nt-dot"></div>'; }
+  }
+
+  if (name === 'video') startTimer();
+  else stopTimer();
+}
+
+function startTimer() {
+  stopTimer();
+  timerSecs = 0;
+  timerInterval = setInterval(() => {
+    timerSecs++;
+    const m = String(Math.floor(timerSecs/60)).padStart(2,'0');
+    const s = String(timerSecs%60).padStart(2,'0');
+    const el = document.getElementById('consult-timer');
+    if (el) el.textContent = '⏱ ' + m + ':' + s;
+  }, 1000);
+}
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  const el = document.getElementById('consult-timer');
+  if (el) el.textContent = '⏱ 00:00';
+}
+function endConsult() {
+  stopTimer();
+  mobToast('Consult ended · AI Scribe drafting your notes…');
+  setTimeout(() => showMobScreen('home'), 1200);
+}
+
+/* ─── BOOKING ─── */
+function selectType(el) {
+  el.closest('.type-row').querySelectorAll('.type-btn').forEach(t => t.classList.remove('tb-selected'));
+  el.classList.add('tb-selected');
+}
+function selectDate(el) {
+  if (el.classList.contains('cd-unavail')) return;
+  el.closest('.cal-strip').querySelectorAll('.cal-d').forEach(d => d.classList.remove('cd-sel'));
+  el.classList.add('cd-sel');
+}
+function selectTime(el) {
+  if (el.classList.contains('ts-unavail')) return;
+  el.closest('.time-grid').querySelectorAll('.time-s').forEach(t => t.classList.remove('ts-sel'));
+  el.classList.add('ts-sel');
+}
+function confirmBooking() {
+  const success = document.getElementById('booking-success');
+  success.classList.add('show');
+}
+
+/* ─── TOAST (portal) ─── */
+let toastTimeout;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ─── TOAST (mobile — same element) ─── */
+function mobToast(msg) { toast(msg); }
+</script>
+</body>
+</html>

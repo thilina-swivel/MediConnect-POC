@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediConnect — Australian Telehealth Platform</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ═══════════════════════════════════════
+   TOKENS  (shared with web/ and mobile/)
+═══════════════════════════════════════ */
+:root {
+  --navy:       #0C1829;
+  --navy-mid:   #132238;
+  --navy-soft:  #1A3360;
+  --blue:       #1B6FD4;
+  --blue-light: #2E8FEE;
+  --white:      #FFFFFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; background: var(--navy); }
+
+/* ═══════════════════════════════════════
+   LAUNCHER  (mode-picker)
+═══════════════════════════════════════ */
+#launcher {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--navy);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+}
+.launch-brand { color: var(--white); text-align: center; margin-bottom: 48px; }
+.launch-brand .mark { width: 56px; height: 56px; background: var(--blue); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; }
+.launch-brand h1 { font-size: 32px; font-weight: 800; letter-spacing: -1px; }
+.launch-brand p { font-size: 14px; color: rgba(255,255,255,.5); margin-top: 6px; }
+.launch-cards { display: flex; gap: 24px; }
+.launch-card {
+  width: 260px; background: var(--navy-mid); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px; padding: 32px 28px; cursor: pointer; transition: all .2s;
+  text-align: center; text-decoration: none; display: block;
+}
+.launch-card:hover { background: var(--navy-soft); border-color: var(--blue); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+.launch-card .lc-icon { font-size: 40px; margin-bottom: 16px; }
+.launch-card h2 { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.launch-card p { font-size: 12px; color: rgba(255,255,255,.45); line-height: 1.6; }
+.launch-card .lc-cta { margin-top: 20px; padding: 10px 20px; background: var(--blue); color: white; border-radius: 10px; font-size: 12px; font-weight: 600; display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     LAUNCHER
+══════════════════════════════════ -->
+<div id="launcher">
+  <div class="launch-brand">
+    <div class="mark">⚕</div>
+    <h1>MediConnect</h1>
+    <p>Australian Telehealth Platform — Interactive Prototype</p>
+  </div>
+  <div class="launch-cards">
+    <a class="launch-card" href="web/index.html">
+      <div class="lc-icon">🖥️</div>
+      <h2>Provider Portal</h2>
+      <p>Web dashboard for GPs — appointments, AI scribe, clinical notes, Medicare claims</p>
+      <div class="lc-cta">Open portal →</div>
+    </a>
+    <a class="launch-card" href="mobile/index.html">
+      <div class="lc-icon">📱</div>
+      <h2>Patient App</h2>
+      <p>Mobile app for patients — book appointments, join video consults, view results</p>
+      <div class="lc-cta">Open app →</div>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>
