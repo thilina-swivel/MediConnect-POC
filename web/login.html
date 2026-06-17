@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediConnect — Provider Sign in</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ═══════════════════════════════════════
+   TOKENS  (shared with web/index.html)
+═══════════════════════════════════════ */
+:root {
+  --navy:       #0C1829;
+  --navy-mid:   #132238;
+  --navy-soft:  #1A3360;
+  --blue:       #1B6FD4;
+  --blue-light: #2E8FEE;
+  --blue-pale:  #E6F1FC;
+  --teal:       #0EA47A;
+  --teal-pale:  #E4F5EF;
+  --amber:      #D97706;
+  --amber-pale: #FEF3E2;
+  --slate:      #F1F4F8;
+  --field:      #F3F5F8;
+  --white:      #FFFFFF;
+  --ink:        #111827;
+  --ink-mid:    #374151;
+  --ink-soft:   #6B7280;
+  --muted:      #9AA4B2;
+  --border:     #E5E9EF;
+  --shadow-glow: 0 10px 26px rgba(27,111,212,.38);
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --grad-brand: linear-gradient(135deg, #2E8FEE 0%, #1B6FD4 100%);
+
+  /* Glass */
+  --glass-strong: rgba(255,255,255,.72);
+  --glass-border: rgba(255,255,255,.78);
+  --glass-shadow: 0 24px 60px rgba(20,30,60,.12), 0 4px 16px rgba(20,30,60,.05);
+  --field-glass:  rgba(255,255,255,.55);
+  --field-border: rgba(255,255,255,.7);
+  --glass-blur:   saturate(180%) blur(22px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 14px; color: var(--ink); background: var(--white); }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.auth-wrap { display: flex; width: 100%; min-height: 100vh; }
+
+/* ═══════════════════════════════════════
+   BRAND PANEL (left) — unchanged
+═══════════════════════════════════════ */
+.brand-panel {
+  width: 46%; max-width: 620px; min-width: 420px;
+  background:
+    radial-gradient(820px 520px at 18% 8%, rgba(46,143,238,.30), transparent 58%),
+    radial-gradient(700px 640px at 100% 100%, rgba(14,164,122,.22), transparent 55%),
+    linear-gradient(180deg, #0C1829 0%, #0E1D33 55%, #112641 100%);
+  color: white; padding: 48px 52px; display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+.brand-panel::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 22px 22px; opacity: .5; pointer-events: none;
+}
+.bp-logo { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+.bp-mark { width: 42px; height: 42px; border-radius: 12px; background: var(--grad-brand); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-glow); }
+.bp-logo-name { font-size: 17px; font-weight: 500; letter-spacing: -.4px; }
+.bp-logo-sub { font-size: 9.5px; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255,255,255,.4); margin-top: 1px; font-weight: 700; }
+
+.bp-body { margin: auto 0; position: relative; z-index: 1; max-width: 440px; }
+.bp-eyebrow { font-size: 10.5px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--blue-light); font-weight: 500; margin-bottom: 16px; }
+.bp-headline { font-size: 34px; line-height: 1.12; font-weight: 500; letter-spacing: -.6px; }
+.bp-sub { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,.62); margin-top: 16px; }
+
+.bp-trust { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+.bp-trust li { display: flex; align-items: center; gap: 12px; font-size: 13px; color: rgba(255,255,255,.85); }
+.bp-trust .tk { width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--teal); }
+.bp-trust .tk.blue { color: var(--blue-light); }
+
+.bp-foot { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; }
+.bp-compat { font-size: 11.5px; color: rgba(255,255,255,.5); display: flex; align-items: center; gap: 8px; }
+.bp-copy { font-size: 10.5px; color: rgba(255,255,255,.32); }
+
+/* ═══════════════════════════════════════
+   FORM SIDE (right) — minimal, NO shadows
+═══════════════════════════════════════ */
+.auth-panel {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 32px;
+  background:
+    radial-gradient(620px 440px at 82% 6%, rgba(99,102,241,.16), transparent 60%),
+    radial-gradient(560px 540px at 8% 104%, rgba(46,143,238,.14), transparent 55%),
+    linear-gradient(158deg, #EEF1F7 0%, #E7EBF3 100%);
+}
+.form-col {
+  width: 100%; max-width: 400px; text-align: left;
+}
+
+/* mobile-only brand (when panel hides) */
+.mini-brand { display: none; align-items: center; gap: 10px; justify-content: flex-start; margin-bottom: 26px; }
+.mini-brand .bp-mark { width: 34px; height: 34px; box-shadow: none; }
+.mini-brand .bp-logo-name { color: var(--ink); }
+.mini-brand .bp-logo-sub { color: var(--ink-soft); }
+
+/* ── Screens ── */
+.scr { display: none; animation: rise .35s cubic-bezier(.4,0,.2,1); }
+.scr.active { display: block; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.scr-title { font-size: 30px; font-weight: 500; letter-spacing: -.5px; text-align: left; }
+.scr-sub { font-size: 15px; color: var(--ink-soft); line-height: 1.6; text-align: left; margin: 11px 0 0; max-width: 340px; }
+.scr-back { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: none; border: none; cursor: pointer; padding: 0; margin-bottom: 14px; font-family: inherit; }
+.scr-back:hover { color: var(--blue); }
+
+/* ── Flat minimal fields ── */
+.fields { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+.tf {
+  width: 100%; background: var(--field-glass); border: 1.5px solid var(--field-border); border-radius: var(--r-md);
+  padding: 16px 18px; font-size: 14px; color: var(--ink); font-family: inherit; outline: none;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.tf { font-size: 15px; }
+.tf::placeholder { color: var(--muted); }
+.tf:focus { background: rgba(255,255,255,.92); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(27,111,212,.14); }
+.tf.mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase; }
+.tf.mono::placeholder { letter-spacing: .5px; }
+
+.tf-phone { display: flex; align-items: center; background: var(--field-glass); border: 1.5px solid var(--field-border); border-radius: var(--r-md); padding: 0 18px; transition: background .15s, border-color .15s, box-shadow .15s; }
+.tf-phone:focus-within { background: rgba(255,255,255,.92); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(27,111,212,.14); }
+.tf-phone .pf { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-mid); font-weight: 600; font-size: 14.5px; margin-right: 10px; padding-right: 10px; border-right: 1px solid var(--field-border); }
+.tf-phone .pf .flag { font-size: 16px; line-height: 1; }
+.tf-phone input { flex: 1; border: none; background: none; outline: none; padding: 16px 0; font-size: 15px; font-family: inherit; color: var(--ink); }
+.tf-phone input::placeholder { color: var(--muted); }
+
+.inline-link { display: inline-block; margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); background: none; border: none; cursor: pointer; font-family: inherit; padding: 0; }
+.inline-link:hover { text-decoration: underline; }
+
+/* ── Button (gradient + glow, per DESIGN_GUIDELINES depth rule) ── */
+.btn {
+  width: 100%; margin-top: 22px; padding: 16px; border-radius: var(--r-md); border: none;
+  font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: white;
+  background: var(--grad-brand); transition: filter .15s, transform .12s, box-shadow .15s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 6px 18px rgba(27,111,212,.34), 0 1px 0 rgba(255,255,255,.25) inset;
+}
+.btn:hover { filter: brightness(1.05); box-shadow: 0 10px 26px rgba(27,111,212,.46), 0 1px 0 rgba(255,255,255,.3) inset; transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+
+.switch-line { text-align: left; font-size: 13.5px; color: var(--ink-soft); margin-top: 26px; }
+.switch-line button { background: none; border: none; color: var(--blue); font-weight: 700; font-size: 13.5px; cursor: pointer; font-family: inherit; }
+
+/* ── OTP ── */
+.otp-row { display: flex; gap: 10px; margin-top: 28px; justify-content: flex-start; }
+.otp-box {
+  width: 50px; height: 58px; text-align: center; border: 1.5px solid var(--field-border); background: var(--field-glass);
+  border-radius: var(--r-md); font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600;
+  color: var(--ink); outline: none; transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.otp-box:focus { background: rgba(255,255,255,.92); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(27,111,212,.14); }
+.otp-box.filled { border-color: var(--blue); background: rgba(255,255,255,.92); }
+.otp-aux { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+.checkbox { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; color: var(--ink-mid); font-weight: 500; }
+.checkbox input { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
+.resend { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.resend.ready { color: var(--blue); cursor: pointer; }
+.change-link { display: block; width: 100%; text-align: center; background: none; border: none; color: var(--ink-soft); font-size: 12px; font-weight: 600; cursor: pointer; margin-top: 16px; font-family: inherit; }
+.change-link:hover { color: var(--blue); }
+
+/* ── AHPRA verify (flat) ── */
+.ahpra-status { display: none; align-items: center; gap: 9px; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.ahpra-status.show { display: flex; }
+.spinner { width: 15px; height: 15px; border: 2px solid var(--border); border-top-color: var(--blue); border-radius: 50%; animation: spin .7s linear infinite; flex-shrink: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.id-card { display: none; margin-top: 12px; background: var(--field-glass); border: 1px solid var(--field-border); border-radius: var(--r-md); padding: 14px; }
+.id-card.show { display: block; animation: rise .35s cubic-bezier(.4,0,.2,1); }
+.id-head { display: flex; align-items: center; gap: 12px; }
+.id-av { width: 42px; height: 42px; border-radius: 50%; background: var(--grad-brand); color: white; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.id-name { font-size: 14px; font-weight: 500; letter-spacing: -.3px; }
+.id-role { font-size: 11.5px; color: var(--ink-soft); margin-top: 1px; }
+.id-verified { margin-left: auto; display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 500; color: var(--ink); flex-shrink: 0; }
+.id-rows { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.id-r { display: flex; justify-content: space-between; font-size: 12px; }
+.id-r .k { color: var(--ink-soft); }
+.id-r .v { font-weight: 700; color: var(--ink); }
+
+.mini-note { font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin-top: 16px; text-align: left; }
+.privacy-note { font-size: 12px; color: var(--muted); line-height: 1.55; margin-top: 18px; text-align: left; }
+.privacy-note a { color: var(--ink-soft); font-weight: 600; text-decoration: underline; }
+
+/* ── Success ── */
+.success-wrap { text-align: left; }
+.success-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--slate); display: flex; align-items: center; justify-content: center; margin: 0 0 18px; color: var(--ink); animation: pop .4s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ── Responsive ── */
+@media (max-width: 880px) {
+  .brand-panel { display: none; }
+  .mini-brand { display: flex; }
+  .auth-panel { padding: 32px 24px; }
+}
+
+/* ── Toast ── */
+#toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 10px 20px; border-radius: 24px; font-size: 12px; font-weight: 500; opacity: 0; transition: all .3s; z-index: 8888; pointer-events: none; white-space: nowrap; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+
+  <!-- ══════ BRAND PANEL (left) — unchanged ══════ -->
+  <aside class="brand-panel">
+    <div class="bp-logo">
+      <div class="bp-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></div>
+      <div>
+        <div class="bp-logo-name">MediConnect</div>
+        <div class="bp-logo-sub">Provider Portal</div>
+      </div>
+    </div>
+
+    <div class="bp-body">
+      <div class="bp-eyebrow">Australian Telehealth</div>
+      <h1 class="bp-headline">Telehealth, built for Australian primary care.</h1>
+      <p class="bp-sub">Run your whole day in one place — appointments, AI scribe notes, and Medicare claims — alongside the tools your practice already uses.</p>
+      <ul class="bp-trust">
+        <li><span class="tk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> AHPRA-verified onboarding — no paperwork</li>
+        <li><span class="tk"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Medicare bulk-billing built in</li>
+        <li><span class="tk blue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span> Data hosted in Australia (AWS ap-southeast-2)</li>
+        <li><span class="tk blue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8"/></svg></span> End-to-end encrypted video consults</li>
+      </ul>
+    </div>
+
+    <div class="bp-foot">
+      <div class="bp-compat">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Works alongside Best Practice &amp; Medical Director
+      </div>
+      <div class="bp-copy">© 2026 MediConnect · Privacy Act &amp; Australian Privacy Principles compliant</div>
+    </div>
+  </aside>
+
+  <!-- ══════ FORM SIDE (right) — minimal ══════ -->
+  <main class="auth-panel">
+    <div class="form-col">
+
+      <div class="mini-brand">
+        <div class="bp-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></div>
+        <div>
+          <div class="bp-logo-name">MediConnect</div>
+          <div class="bp-logo-sub">Provider Portal</div>
+        </div>
+      </div>
+
+      <!-- ── Sign in — mobile ── -->
+      <section class="scr active" id="scr-signin-phone">
+        <h2 class="scr-title">Welcome back</h2>
+        <p class="scr-sub">Enter your registered mobile and we'll text you a one-time code to sign in.</p>
+        <div class="fields">
+          <div class="tf-phone">
+            <span class="pf"><span class="flag">🇦🇺</span> +61</span>
+            <input id="signin-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="0412 345 678" oninput="formatPhone(this)">
+          </div>
+        </div>
+        <button class="inline-link" onclick="toast('We\'ll help you recover access — support@mediconnect.com.au')">Trouble signing in?</button>
+        <button class="btn" onclick="sendCode('signin')">
+          Next
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="switch-line">New to MediConnect? <button onclick="go('signup-ahpra')">Create an account</button></div>
+      </section>
+
+      <!-- ── Sign in — OTP ── -->
+      <section class="scr" id="scr-signin-otp">
+        <button class="scr-back" onclick="go('signin-phone')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button>
+        <h2 class="scr-title">Enter your code</h2>
+        <p class="scr-sub">We texted a 6-digit code to <strong id="signin-mask">your mobile</strong>.</p>
+        <div class="otp-row" id="otp-signin"></div>
+        <div class="otp-aux">
+          <label class="checkbox"><input type="checkbox" checked> Trust this device for 30 days</label>
+          <span class="resend" id="signin-resend">Resend in 0:30</span>
+        </div>
+        <button class="btn" id="signin-verify" disabled onclick="verify('signin')">Verify &amp; sign in</button>
+        <button class="change-link" onclick="go('signin-phone')">Wrong number? Change it</button>
+      </section>
+
+      <!-- ── Sign up — AHPRA ── -->
+      <section class="scr" id="scr-signup-ahpra">
+        <h2 class="scr-title">Create your account</h2>
+        <p class="scr-sub">Verified instantly against the AHPRA register — no documents to upload.</p>
+        <div class="fields">
+          <div>
+            <input id="ahpra" class="tf mono" type="text" maxlength="13" autocomplete="off" placeholder="AHPRA number" oninput="onAhpraInput(this)">
+            <button class="inline-link" type="button" onclick="fillDemoAhpra()">Use demo number</button>
+            <div class="ahpra-status" id="ahpra-status"></div>
+            <div class="id-card" id="id-card">
+              <div class="id-head">
+                <div class="id-av">AK</div>
+                <div>
+                  <div class="id-name">Dr. Anand Kumar</div>
+                  <div class="id-role">Medical Practitioner · General Practice</div>
+                </div>
+                <div class="id-verified"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> AHPRA</div>
+              </div>
+              <div class="id-rows">
+                <div class="id-r"><span class="k">Registration type</span><span class="v">General</span></div>
+                <div class="id-r"><span class="k">Status</span><span class="v" style="color:var(--teal)">Current</span></div>
+                <div class="id-r"><span class="k">Conditions / undertakings</span><span class="v">None</span></div>
+              </div>
+            </div>
+          </div>
+          <input id="signup-email" type="email" class="tf" autocomplete="email" placeholder="Work email" oninput="refreshSignup()">
+          <div class="tf-phone">
+            <span class="pf"><span class="flag">🇦🇺</span> +61</span>
+            <input id="signup-phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Mobile number" oninput="formatPhone(this); refreshSignup()">
+          </div>
+        </div>
+        <p class="mini-note">Add your Medicare provider number later — we'll prompt you on your first claim.</p>
+        <button class="btn" id="signup-continue" disabled onclick="signupContinue()">Continue</button>
+        <p class="privacy-note">By continuing, you agree to MediConnect's <a href="#" onclick="event.preventDefault()">Terms of Service</a> and <a href="#" onclick="event.preventDefault()">Privacy Policy</a>, and consent to the handling of your health information in line with the Privacy Act 1988 and the Australian Privacy Principles.</p>
+        <div class="switch-line">Already registered? <button onclick="go('signin-phone')">Sign in</button></div>
+      </section>
+
+      <!-- ── Sign up — verify mobile ── -->
+      <section class="scr" id="scr-signup-otp">
+        <button class="scr-back" onclick="go('signup-ahpra')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button>
+        <h2 class="scr-title">Verify your mobile</h2>
+        <p class="scr-sub">This number is how you'll sign in. Code sent to <strong id="signup-mask">your mobile</strong>.</p>
+        <div class="otp-row" id="otp-signup"></div>
+        <div class="otp-aux"><span></span><span class="resend" id="signup-resend">Resend in 0:30</span></div>
+        <button class="btn" id="signup-verify" disabled onclick="verify('signup')">Verify &amp; create account</button>
+      </section>
+
+      <!-- ── Success ── -->
+      <section class="scr" id="scr-success">
+        <div class="success-wrap">
+          <div class="success-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h2 class="scr-title" id="success-title">You're signed in</h2>
+          <p class="scr-sub" id="success-sub">Welcome back, Dr. Kumar. Your portal is ready.</p>
+          <button class="btn" onclick="window.location.href='index.html'">
+            Enter portal
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ─── STATE ─── */
+let flow = 'signin';
+let ahpraVerified = false;
+const phones = { signin: '', signup: '' };
+
+/* ─── SCREEN ROUTING ─── */
+const screens = ['signin-phone','signin-otp','signup-ahpra','signup-otp','success'];
+function go(name) {
+  screens.forEach(s => document.getElementById('scr-' + s).classList.remove('active'));
+  document.getElementById('scr-' + name).classList.add('active');
+  const card = document.getElementById('scr-' + name);
+  const firstInput = card.querySelector('input:not([type=checkbox])');
+  if (firstInput) setTimeout(() => firstInput.focus(), 80);
+}
+
+/* ─── AU PHONE FORMATTING ─── */
+function formatPhone(el) {
+  let d = el.value.replace(/\D/g, '').slice(0, 10);
+  let out = d;
+  if (d.length > 7)      out = d.slice(0,4) + ' ' + d.slice(4,7) + ' ' + d.slice(7);
+  else if (d.length > 4) out = d.slice(0,4) + ' ' + d.slice(4);
+  el.value = out;
+}
+function maskPhone(formatted) {
+  const d = formatted.replace(/\D/g, '');
+  return d.length >= 3 ? '•••• ••• ' + d.slice(-3) : 'your mobile';
+}
+
+/* ─── SEND CODE ─── */
+function sendCode(which) {
+  const el = document.getElementById(which + '-phone');
+  const digits = el.value.replace(/\D/g, '');
+  if (digits.length < 9) { toast('Enter a valid Australian mobile number'); el.focus(); return; }
+  phones[which] = el.value;
+  document.getElementById(which + '-mask').textContent = maskPhone(el.value);
+  go(which + '-otp');
+  startResend(which);
+  toast('📱 Code sent (demo: enter any 6 digits)');
+}
+
+/* ─── AHPRA SIMULATED LOOKUP ─── */
+function fillDemoAhpra() {
+  const el = document.getElementById('ahpra');
+  el.value = 'MED0001829473';
+  onAhpraInput(el);
+}
+function onAhpraInput(el) {
+  el.value = el.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 13);
+  const status = document.getElementById('ahpra-status');
+  const idcard = document.getElementById('id-card');
+  ahpraVerified = false;
+  idcard.classList.remove('show');
+  refreshSignup();
+
+  if (/^[A-Z]{3}\d{10}$/.test(el.value)) {
+    status.className = 'ahpra-status show';
+    status.innerHTML = '<span class="spinner"></span> Verifying with AHPRA register…';
+    setTimeout(() => {
+      status.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="#111827" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <span style="color:var(--ink)">Match found</span>';
+      idcard.classList.add('show');
+      ahpraVerified = true;
+      refreshSignup();
+    }, 950);
+  } else {
+    status.className = 'ahpra-status';
+    status.innerHTML = '';
+  }
+}
+function refreshSignup() {
+  const email = document.getElementById('signup-email').value.trim();
+  const phone = document.getElementById('signup-phone').value.replace(/\D/g, '');
+  document.getElementById('signup-continue').disabled = !(ahpraVerified && email.includes('@') && phone.length >= 9);
+}
+function signupContinue() {
+  flow = 'signup';
+  const el = document.getElementById('signup-phone');
+  phones.signup = el.value;
+  document.getElementById('signup-mask').textContent = maskPhone(el.value);
+  go('signup-otp');
+  startResend('signup');
+  toast('📱 Code sent (demo: enter any 6 digits)');
+}
+
+/* ─── OTP COMPONENT ─── */
+function buildOtp(containerId, onComplete) {
+  const wrap = document.getElementById(containerId);
+  wrap.innerHTML = '';
+  const boxes = [];
+  for (let i = 0; i < 6; i++) {
+    const inp = document.createElement('input');
+    inp.className = 'otp-box'; inp.type = 'text'; inp.inputMode = 'numeric'; inp.maxLength = 1;
+    inp.setAttribute('aria-label', 'Digit ' + (i + 1));
+    boxes.push(inp); wrap.appendChild(inp);
+    inp.addEventListener('input', () => {
+      inp.value = inp.value.replace(/\D/g, '');
+      inp.classList.toggle('filled', !!inp.value);
+      if (inp.value && i < 5) boxes[i + 1].focus();
+      onComplete(boxes.every(b => b.value));
+    });
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !inp.value && i > 0) { boxes[i - 1].focus(); boxes[i - 1].value = ''; boxes[i - 1].classList.remove('filled'); onComplete(false); }
+    });
+    inp.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const digits = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6).split('');
+      digits.forEach((d, k) => { if (boxes[k]) { boxes[k].value = d; boxes[k].classList.add('filled'); } });
+      boxes[Math.min(digits.length, 5)].focus();
+      onComplete(boxes.every(b => b.value));
+    });
+  }
+}
+buildOtp('otp-signin', (done) => { document.getElementById('signin-verify').disabled = !done; });
+buildOtp('otp-signup', (done) => { document.getElementById('signup-verify').disabled = !done; });
+
+/* ─── RESEND COUNTDOWN ─── */
+const resendTimers = {};
+function startResend(which) {
+  const el = document.getElementById(which + '-resend');
+  let t = 30; el.className = 'resend'; el.onclick = null;
+  el.textContent = 'Resend in 0:' + String(t).padStart(2, '0');
+  clearInterval(resendTimers[which]);
+  resendTimers[which] = setInterval(() => {
+    t--;
+    if (t <= 0) {
+      clearInterval(resendTimers[which]);
+      el.className = 'resend ready'; el.textContent = 'Resend code';
+      el.onclick = () => { startResend(which); toast('📱 New code sent'); };
+    } else {
+      el.textContent = 'Resend in 0:' + String(t).padStart(2, '0');
+    }
+  }, 1000);
+}
+
+/* ─── VERIFY ─── */
+function verify(which) {
+  if (which === 'signup') {
+    document.getElementById('success-title').textContent = "You're all set, Dr. Kumar";
+    document.getElementById('success-sub').textContent = 'Your AHPRA registration is verified and your account is secured. Add your Medicare provider number on your first claim.';
+  } else {
+    document.getElementById('success-title').textContent = "You're signed in";
+    document.getElementById('success-sub').textContent = 'Welcome back, Dr. Kumar. Your portal is ready.';
+  }
+  go('success');
+  setTimeout(() => { window.location.href = 'index.html'; }, 1400);
+}
+
+/* ─── TOAST ─── */
+let toastTimeout;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
