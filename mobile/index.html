@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MediConnect — Patient App</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 /* ═══════════════════════════════════════
    TOKENS
@@ -14,9 +14,9 @@
   --navy:       #0C1829;
   --navy-mid:   #132238;
   --navy-soft:  #1A3360;
-  --blue:       #1B6FD4;
-  --blue-light: #2E8FEE;
-  --blue-pale:  #E6F1FC;
+  --blue:       #1F73AE;
+  --blue-light: #2E93D2;
+  --blue-pale:  #E6F2FB;
   --teal:       #0EA47A;
   --teal-pale:  #E4F5EF;
   --amber:      #D97706;
@@ -29,6 +29,8 @@
   --ink-mid:    #374151;
   --ink-soft:   #6B7280;
   --border:     #E5E9EF;
+  --muted:      #9AA4B2;
+  --grad-brand: linear-gradient(135deg, #2E93D2 0%, #18568A 100%);
   --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
   --shadow-md:  0 4px 16px rgba(0,0,0,.10);
   --shadow-lg:  0 12px 40px rgba(0,0,0,.16);
@@ -39,15 +41,16 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--ink); background: var(--navy); }
+html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 13px; color: var(--ink); background: var(--navy); }
 /* ═══════════════════════════════════════
    TOAST
 ═══════════════════════════════════════ */
 #toast {
-  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
-  background: var(--ink); color: white; padding: 10px 20px; border-radius: 24px;
-  font-size: 12px; font-weight: 500; opacity: 0; transition: all .3s; z-index: 8888;
-  pointer-events: none; white-space: nowrap;
+  position: absolute; top: 52px; left: 50%; transform: translateX(-50%) translateY(-18px);
+  background: var(--ink); color: white; padding: 11px 18px; border-radius: 14px;
+  font-size: 12.5px; font-weight: 600; opacity: 0; transition: all .3s; z-index: 9000;
+  pointer-events: none; white-space: nowrap; max-width: 86%; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 12px 30px rgba(12,24,41,.3);
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 /* ═══════════════════════════════════════
@@ -55,18 +58,18 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
 ═══════════════════════════════════════ */
 #app-view {
   display: none; align-items: center; justify-content: center;
-  min-height: 100vh; background: linear-gradient(135deg, #0C1829 0%, #1A3360 100%);
+  min-height: 100vh; background: linear-gradient(160deg, #EDEFF3 0%, #DCE0E6 100%);
   padding: 32px 24px; position: relative;
 }
 #app-view.active { display: flex; flex-direction: column; gap: 0; }
 
 .app-back-btn {
   position: fixed; top: 24px; left: 24px; z-index: 100;
-  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.15);
-  color: white; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600;
-  cursor: pointer; backdrop-filter: blur(8px); transition: all .15s;
+  background: rgba(255,255,255,.85); border: 1px solid var(--border);
+  color: var(--ink-mid); padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  cursor: pointer; backdrop-filter: blur(8px); transition: all .15s; box-shadow: 0 2px 8px rgba(20,30,70,.08);
 }
-.app-back-btn:hover { background: rgba(255,255,255,.2); }
+.app-back-btn:hover { background: #fff; color: var(--blue); border-color: var(--blue); }
 
 /* Phone shell */
 .phone-shell {
@@ -85,182 +88,476 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
   height: 44px; background: white; display: flex; align-items: flex-end; justify-content: space-between;
   padding: 4px 20px 8px; font-size: 11.5px; font-weight: 700; color: var(--ink); flex-shrink: 0; z-index: 5; position: relative;
 }
-.ps-right { display: flex; gap: 5px; align-items: center; font-size: 10px; }
+.ps-right { display: flex; gap: 7px; align-items: center; color: var(--ink); }
+.ps-right svg { display: block; }
 
 /* Phone screens container */
 .phone-screens { flex: 1; overflow: hidden; position: relative; }
-.mob-screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: #F1F4F8; transition: transform .35s cubic-bezier(.4,0,.2,1), opacity .3s; }
+.mob-screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: #F5F7FB; transition: transform .35s cubic-bezier(.4,0,.2,1), opacity .3s; transform: translateX(100%); opacity: 0; pointer-events: none; }
 .mob-screen.ms-hidden-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
 .mob-screen.ms-hidden-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
 .mob-screen.ms-active { transform: translateX(0); opacity: 1; pointer-events: all; }
 
-/* Phone bottom nav */
+/* Phone bottom nav — minimal icons, active = filled gradient pill */
 .phone-nav {
-  height: 68px; background: white; border-top: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-around; flex-shrink: 0; padding-bottom: 8px;
+  background: #fff; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-around; flex-shrink: 0;
+  padding: 10px 12px 16px;
 }
-.nav-t { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 12px; cursor: pointer; border-radius: 12px; transition: all .12s; }
-.nav-t .nt-icon { font-size: 20px; }
-.nav-t .nt-lbl { font-size: 9px; font-weight: 600; color: var(--ink-soft); }
-.nav-t.nt-active .nt-lbl { color: var(--blue); }
-.nt-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
+.nav-t {
+  display: flex; align-items: center; gap: 8px; padding: 11px; border-radius: 999px;
+  cursor: pointer; color: var(--muted); transition: background .18s, color .18s, padding .18s; flex-shrink: 0;
+}
+.nav-t svg { width: 22px; height: 22px; flex-shrink: 0; }
+.nav-t .nt-lbl { font-size: 13px; font-weight: 700; max-width: 0; overflow: hidden; opacity: 0; transition: max-width .18s, opacity .18s; white-space: nowrap; }
+.nav-t.nt-active { background: var(--grad-brand); color: #fff; padding: 11px 17px; box-shadow: 0 6px 16px rgba(27,111,212,.34); }
+.nav-t.nt-active .nt-lbl { max-width: 80px; opacity: 1; }
 
 /* Scrollable content in phone */
-.mob-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.mob-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; background: #F5F7FB; }
 .mob-scroll::-webkit-scrollbar { display: none; }
 
-/* ── HOME SCREEN ── */
-.mob-header { background: white; padding: 12px 20px 14px; border-bottom: 1px solid var(--border); }
-.mob-greeting { font-size: 10.5px; color: var(--ink-soft); }
-.mob-name { font-size: 19px; font-weight: 800; color: var(--ink); margin-top: 1px; letter-spacing: -.4px; }
-.mob-header-row { display: flex; align-items: flex-end; justify-content: space-between; }
-.mob-icon-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--slate); display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; position: relative; }
-.mob-notif-dot { position: absolute; top: 1px; right: 1px; width: 9px; height: 9px; background: var(--red); border-radius: 50%; border: 2px solid white; }
+/* ── HOME ── */
+.mob-header { background: #F5F7FB; padding: 16px 18px 4px; }
+.mob-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mob-profile { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.mob-avatar { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(20,30,70,.12); }
+.mob-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mob-greeting { font-size: 12px; color: var(--ink-soft); }
+.mob-name { font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: -.3px; margin-top: 1px; }
+.mob-icon-btn { width: 44px; height: 44px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; color: var(--ink-mid); box-shadow: 0 2px 8px rgba(20,30,70,.06); flex-shrink: 0; }
+.mob-icon-btn svg { width: 21px; height: 21px; }
+.mob-notif-dot { position: absolute; top: 9px; right: 11px; width: 9px; height: 9px; background: var(--red); border-radius: 50%; border: 2px solid #fff; }
 
-.appt-hero {
-  margin: 14px 16px; background: linear-gradient(135deg, #1050A0, #1B6FD4 60%, #2E8FEE);
-  border-radius: 20px; padding: 18px 20px; color: white; position: relative; overflow: hidden; cursor: pointer;
-  transition: transform .15s;
-}
-.appt-hero:hover { transform: scale(1.01); }
-.appt-hero::before { content: ''; position: absolute; top: -20px; right: -20px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.07); }
-.ah-label { font-size: 10px; opacity: .7; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
-.ah-doc { font-size: 17px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -.3px; }
-.ah-reason { font-size: 12px; opacity: .75; }
-.ah-time { font-size: 12px; font-weight: 600; opacity: .85; margin-top: 10px; }
-.ah-actions { display: flex; gap: 8px; margin-top: 14px; }
-.ah-btn { flex: 1; padding: 10px; border-radius: 12px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; transition: all .12s; }
-.ah-btn.primary { background: white; color: #1050A0; }
-.ah-btn.outline { background: rgba(255,255,255,.15); color: white; border: 1px solid rgba(255,255,255,.3); }
+/* search */
+.mob-search { margin: 14px 18px 2px; display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; color: var(--muted); font-size: 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(20,30,70,.04); }
+.mob-search svg { width: 19px; height: 19px; color: var(--ink-soft); flex-shrink: 0; }
 
-.quick-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; padding: 4px 16px 0; }
-.quick-item { background: white; border-radius: 14px; padding: 14px 6px 10px; text-align: center; cursor: pointer; border: 1px solid var(--border); transition: all .12s; }
-.quick-item:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-.qi-icon { font-size: 22px; margin-bottom: 5px; }
-.qi-lbl { font-size: 10px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+/* section heads */
+.mob-sec { padding: 0 18px; }
+.mob-sec-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 12px; }
+.mob-sec-title { font-size: 17px; font-weight: 600; letter-spacing: -.3px; color: var(--ink); }
+.mob-see-all { font-size: 13px; color: var(--blue); font-weight: 600; cursor: pointer; }
 
-.mob-sec { padding: 0 16px 4px; }
-.mob-sec-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 10px; }
-.mob-sec-title { font-size: 14px; font-weight: 800; letter-spacing: -.3px; }
-.mob-see-all { font-size: 12px; color: var(--blue); font-weight: 600; cursor: pointer; }
+/* Next appointment — gradient brand hero */
+.appt-hero { margin: 6px 18px 0; background: var(--grad-brand); border-radius: 22px; padding: 18px; color: #fff; position: relative; overflow: hidden; cursor: pointer; box-shadow: 0 12px 30px rgba(24,86,138,.36); }
+.appt-hero::before { content: ''; position: absolute; top: -44px; right: -30px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,.08); }
+.ah-label { font-size: 10.5px; opacity: .82; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; position: relative; }
+.ah-row { display: flex; align-items: center; gap: 13px; margin-top: 12px; position: relative; }
+.ah-av { width: 56px; height: 56px; border-radius: 16px; overflow: hidden; flex-shrink: 0; border: 2px solid rgba(255,255,255,.3); }
+.ah-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ah-doc { font-size: 17px; font-weight: 600; letter-spacing: -.3px; }
+.ah-reason { font-size: 12.5px; opacity: .82; margin-top: 2px; }
+.ah-meta { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; opacity: .92; margin-top: 13px; position: relative; }
+.ah-meta svg { width: 15px; height: 15px; }
+.ah-actions { display: flex; gap: 9px; margin-top: 14px; position: relative; }
+.ah-btn { flex: 1; padding: 12px; border-radius: 13px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 7px; transition: transform .12s, filter .12s; }
+.ah-btn svg { width: 16px; height: 16px; }
+.ah-btn.primary { background: #fff; color: var(--blue); box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.ah-btn.primary:hover { transform: translateY(-1px); }
+.ah-btn.outline { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+.ah-btn.outline:hover { background: rgba(255,255,255,.24); }
 
-.res-card { background: white; border-radius: 14px; padding: 14px 14px; margin-bottom: 10px; border: 1px solid var(--border); display: flex; align-items: flex-start; gap: 12px; cursor: pointer; transition: all .12s; }
-.res-card:hover { border-color: var(--blue); box-shadow: var(--shadow-sm); }
-.res-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-.ri-path { background: var(--amber-pale); }
-.ri-cert { background: var(--teal-pale); }
-.ri-ref { background: var(--blue-pale); }
-.res-title { font-size: 13px; font-weight: 700; }
-.res-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
-.res-pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 10px; margin-top: 5px; }
+/* Health monitoring tiles */
+.health-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 18px; }
+.health-tile { background: #fff; border-radius: 18px; padding: 16px; cursor: pointer; box-shadow: 0 2px 10px rgba(20,30,70,.05); transition: transform .12s, box-shadow .12s; }
+.health-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,30,70,.10); }
+.ht-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+.ht-icon svg { width: 22px; height: 22px; }
+.ht-med { background: var(--blue-pale); color: var(--blue); }
+.ht-heart { background: var(--red-pale); color: var(--red); }
+.ht-lbl { font-size: 14px; font-weight: 600; color: var(--ink); }
+.ht-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.ht-val { font-size: 20px; font-weight: 600; color: var(--ink); margin-top: 8px; }
+.ht-val span { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+
+/* Quick actions */
+.quick-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; padding: 0 18px; }
+.quick-item { background: #fff; border-radius: 16px; padding: 14px 6px; text-align: center; cursor: pointer; box-shadow: 0 2px 10px rgba(20,30,70,.05); transition: transform .12s, box-shadow .12s; }
+.quick-item:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(20,30,70,.10); }
+.qi-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--blue-pale); color: var(--blue); display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+.qi-icon svg { width: 20px; height: 20px; }
+.qi-lbl { font-size: 11px; font-weight: 600; color: var(--ink-mid); line-height: 1.2; }
+
+/* Result cards */
+.res-card { background: #fff; border-radius: 18px; padding: 15px; margin-bottom: 11px; cursor: pointer; box-shadow: 0 2px 10px rgba(20,30,70,.05); transition: transform .12s, box-shadow .12s; }
+.res-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,30,70,.10); }
+.res-head { display: flex; align-items: center; gap: 12px; }
+.res-icon { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.res-icon svg { width: 22px; height: 22px; }
+.ri-path { background: var(--amber-pale); color: var(--amber); }
+.ri-cert { background: var(--teal-pale); color: var(--teal); }
+.ri-ref { background: var(--blue-pale); color: var(--blue); }
+.res-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.res-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.res-pill { align-self: flex-start; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
 .rp-new { background: var(--amber-pale); color: var(--amber); }
 .rp-ready { background: var(--teal-pale); color: var(--teal); }
-.res-note { background: #F0FBF6; border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; padding: 7px 10px; margin-top: 8px; font-size: 11px; color: var(--ink-soft); font-style: italic; line-height: 1.5; }
-.res-chevron { color: var(--ink-soft); font-size: 16px; align-self: center; flex-shrink: 0; }
+.res-summary { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 13px; }
+.res-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 9px; }
+.res-chip svg { width: 12px; height: 12px; }
+.res-chip.good { background: var(--teal-pale); color: var(--teal); }
+.res-chip.warn { background: var(--amber-pale); color: var(--amber); }
+.res-foot { display: flex; align-items: center; gap: 8px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-soft); font-weight: 500; }
+.res-foot .by-av { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+.res-foot .by-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.res-foot svg.lead { width: 16px; height: 16px; color: var(--ink-soft); flex-shrink: 0; }
+.res-view { margin-left: auto; color: var(--blue); font-weight: 700; display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.res-view svg { width: 15px; height: 15px; }
 
-.apt-mini { background: white; border-radius: 14px; padding: 14px 14px; margin-bottom: 10px; border: 1px solid var(--border); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all .12s; }
-.apt-mini:hover { border-color: var(--blue); }
-.apt-date-b { width: 44px; text-align: center; flex-shrink: 0; }
-.apt-day-n { font-size: 20px; font-weight: 900; color: var(--blue); line-height: 1; font-family: 'JetBrains Mono', monospace; }
-.apt-mo { font-size: 10px; color: var(--ink-soft); text-transform: uppercase; font-weight: 700; }
-.apt-divider { width: 1px; height: 40px; background: var(--border); flex-shrink: 0; }
-.apt-doc-n { font-size: 13px; font-weight: 700; }
-.apt-type-l { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
-.apt-badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 10px; background: var(--blue-pale); color: var(--blue); flex-shrink: 0; margin-left: auto; }
+/* Upcoming mini */
+.apt-mini { background: #fff; border-radius: 18px; padding: 14px; margin-bottom: 11px; display: flex; align-items: center; gap: 13px; cursor: pointer; box-shadow: 0 2px 10px rgba(20,30,70,.05); transition: transform .12s, box-shadow .12s; }
+.apt-mini:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,30,70,.10); }
+.apt-date-b { width: 50px; height: 54px; border-radius: 13px; background: var(--blue-pale); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+.apt-day-n { font-size: 20px; font-weight: 600; color: var(--blue); line-height: 1; }
+.apt-mo { font-size: 10px; color: var(--blue); text-transform: uppercase; font-weight: 700; margin-top: 2px; }
+.apt-doc-n { font-size: 14px; font-weight: 600; color: var(--ink); }
+.apt-type-l { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.apt-badge { font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: var(--blue-pale); color: var(--blue); flex-shrink: 0; }
 
-/* ── BOOK SCREEN ── */
-.book-head { background: white; padding: 12px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-.back-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--slate); display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; }
-.book-title { font-size: 16px; font-weight: 800; }
-.doc-profile { padding: 18px 18px 16px; background: white; display: flex; gap: 14px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-.doc-av { width: 60px; height: 60px; border-radius: 14px; background: var(--blue); color: white; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.doc-name { font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
-.doc-spec { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
-.doc-rating { font-size: 12px; color: var(--amber); font-weight: 700; margin-top: 5px; }
-.doc-bulk { font-size: 11px; color: var(--teal); font-weight: 600; margin-top: 3px; }
-.book-sec { padding: 16px 18px; background: white; border-bottom: 1px solid var(--border); }
-.book-sec-lbl { font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+/* ── BOOK ── */
+.book-head { background: #F5F7FB; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.back-circle { width: 42px; height: 42px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink-mid); box-shadow: 0 2px 8px rgba(20,30,70,.06); flex-shrink: 0; }
+.back-circle svg { width: 20px; height: 20px; }
+.book-title { font-size: 18px; font-weight: 600; letter-spacing: -.3px; }
+.doc-profile { margin: 4px 18px 0; background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 2px 10px rgba(20,30,70,.05); }
+.doc-top { display: flex; gap: 14px; }
+.doc-av { width: 64px; height: 64px; border-radius: 18px; overflow: hidden; flex-shrink: 0; }
+.doc-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.doc-name { font-size: 17px; font-weight: 600; letter-spacing: -.3px; color: var(--ink); }
+.doc-spec { font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+.doc-tags { display: flex; gap: 7px; margin-top: 9px; flex-wrap: wrap; }
+.doc-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 9px; }
+.dt-rate { background: var(--amber-pale); color: var(--amber); }
+.dt-bulk { background: var(--teal-pale); color: var(--teal); }
+.doc-tag svg { width: 12px; height: 12px; }
+.doc-stats { display: flex; margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+.doc-stat { flex: 1; text-align: center; }
+.doc-stat + .doc-stat { border-left: 1px solid var(--border); }
+.ds-val { font-size: 18px; font-weight: 600; color: var(--ink); }
+.ds-lbl { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.book-sec { padding: 0 18px; margin-top: 20px; }
+.book-sec-lbl { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
 .type-row { display: flex; gap: 10px; }
-.type-btn { flex: 1; padding: 12px 6px; border-radius: 12px; border: 2px solid var(--border); background: var(--slate); text-align: center; cursor: pointer; transition: all .15s; }
-.type-btn.tb-selected { border-color: var(--blue); background: var(--blue-pale); }
+.type-btn { flex: 1; padding: 14px 6px; border-radius: 16px; border: 1.5px solid var(--border); background: #fff; text-align: center; cursor: pointer; transition: border-color .15s; }
+.type-btn .tb-icon { width: 36px; height: 36px; border-radius: 11px; background: var(--slate); color: var(--ink-mid); display: flex; align-items: center; justify-content: center; margin: 0 auto 7px; transition: background .15s, color .15s; }
+.type-btn .tb-icon svg { width: 19px; height: 19px; }
+.type-btn.tb-selected { border-color: var(--blue); }
+.type-btn.tb-selected .tb-icon { background: var(--grad-brand); color: #fff; }
 .type-btn:hover { border-color: var(--blue); }
-.tb-icon { font-size: 20px; margin-bottom: 4px; }
-.tb-lbl { font-size: 11px; font-weight: 700; }
-.cal-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.tb-lbl { font-size: 12px; font-weight: 600; color: var(--ink); }
+.cal-strip { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 4px; }
 .cal-strip::-webkit-scrollbar { display: none; }
-.cal-d { min-width: 48px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--border); text-align: center; cursor: pointer; transition: all .15s; background: var(--slate); }
-.cal-d.cd-sel { background: var(--blue); border-color: var(--blue); }
-.cal-d.cd-unavail { opacity: .35; cursor: default; }
+.cal-d { min-width: 52px; padding: 12px 4px; border-radius: 16px; border: 1.5px solid var(--border); text-align: center; cursor: pointer; transition: border-color .15s, background .15s; background: #fff; flex-shrink: 0; }
+.cal-d.cd-sel { background: var(--grad-brand); border-color: transparent; box-shadow: 0 6px 16px rgba(27,111,212,.3); }
+.cal-d.cd-unavail { opacity: .4; cursor: default; }
 .cal-d:not(.cd-unavail):hover { border-color: var(--blue); }
-.cd-name { font-size: 10px; font-weight: 700; color: var(--ink-soft); }
-.cal-d.cd-sel .cd-name { color: rgba(255,255,255,.7); }
-.cd-num { font-size: 17px; font-weight: 900; color: var(--ink); font-family: 'JetBrains Mono', monospace; }
-.cal-d.cd-sel .cd-num { color: white; }
-.time-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
-.time-s { padding: 10px; border-radius: 10px; border: 1px solid var(--border); text-align: center; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; cursor: pointer; background: var(--slate); transition: all .15s; }
-.time-s.ts-sel { background: var(--blue); border-color: var(--blue); color: white; }
-.time-s.ts-unavail { opacity: .35; cursor: default; }
+.cd-name { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+.cal-d.cd-sel .cd-name { color: rgba(255,255,255,.8); }
+.cd-num { font-size: 17px; font-weight: 600; color: var(--ink); margin-top: 4px; }
+.cal-d.cd-sel .cd-num { color: #fff; }
+.time-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
+.time-s { padding: 12px; border-radius: 13px; border: 1.5px solid var(--border); text-align: center; font-size: 12.5px; font-weight: 600; cursor: pointer; background: #fff; color: var(--ink); transition: border-color .15s, background .15s; }
+.time-s.ts-sel { background: var(--grad-brand); border-color: transparent; color: #fff; box-shadow: 0 6px 16px rgba(27,111,212,.3); }
+.time-s.ts-unavail { opacity: .4; cursor: default; text-decoration: line-through; }
 .time-s:not(.ts-unavail):hover { border-color: var(--blue); }
-.reason-ta { width: 100%; background: var(--slate); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--ink-soft); resize: none; font-family: 'Inter', sans-serif; line-height: 1.5; }
-.confirm-btn { display: block; margin: 16px 18px; padding: 15px; border-radius: 14px; background: var(--blue); color: white; font-size: 14px; font-weight: 800; border: none; width: calc(100% - 36px); cursor: pointer; font-family: 'Inter', sans-serif; transition: background .15s; }
-.confirm-btn:hover { background: var(--blue-light); }
-.confirm-note { text-align: center; font-size: 11px; color: var(--ink-soft); padding: 0 18px 24px; line-height: 1.5; }
+.reason-ta { width: 100%; background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 13px 14px; font-size: 13px; color: var(--ink); resize: none; font-family: inherit; line-height: 1.5; outline: none; transition: border-color .15s, box-shadow .15s; }
+.reason-ta:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(27,111,212,.12); }
+.reason-ta::placeholder { color: var(--muted); }
+.confirm-btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 22px 18px 0; padding: 16px; border-radius: 16px; background: var(--grad-brand); color: #fff; font-size: 15px; font-weight: 700; border: none; width: calc(100% - 36px); cursor: pointer; font-family: inherit; box-shadow: 0 6px 18px rgba(27,111,212,.34), 0 1px 0 rgba(255,255,255,.25) inset; transition: filter .15s, transform .12s, box-shadow .15s; }
+.confirm-btn:hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 10px 26px rgba(27,111,212,.46), 0 1px 0 rgba(255,255,255,.3) inset; }
+.confirm-note { text-align: center; font-size: 11.5px; color: var(--ink-soft); padding: 12px 24px 24px; line-height: 1.55; }
 
-/* ── VIDEO SCREEN ── */
-.video-full { flex: 1; background: var(--navy); display: flex; flex-direction: column; position: relative; overflow: hidden; }
-.vf-bg-av { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -62%); width: 88px; height: 88px; border-radius: 50%; background: var(--blue); color: white; font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-.vf-info { position: absolute; bottom: 190px; left: 0; right: 0; text-align: center; }
-.vf-doc-name { font-size: 19px; font-weight: 800; color: white; letter-spacing: -.4px; }
-.vf-type { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 3px; }
-.vf-timer { font-size: 13px; color: var(--teal); font-weight: 700; margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
-.vf-pip { position: absolute; top: 56px; right: 14px; width: 80px; height: 110px; border-radius: 14px; background: #1A3360; border: 2px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 28px; }
-.vf-ctrls { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,.6)); padding: 10px 14px 18px; }
-.vf-ctrl-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
-.vf-btn { width: 50px; height: 50px; border-radius: 50%; border: none; background: rgba(255,255,255,.15); color: white; font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
-.vf-btn:hover { background: rgba(255,255,255,.25); }
-.vf-btn.end { background: var(--red); width: 58px; height: 58px; font-size: 22px; }
+/* ── VIDEO ── */
+.video-full { flex: 1; background: radial-gradient(720px 520px at 50% 28%, #15407A, #0C1829); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.vf-bg-av { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-66%); width: 96px; height: 96px; border-radius: 50%; overflow: hidden; border: 3px solid rgba(255,255,255,.18); }
+.vf-bg-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vf-info { position: absolute; bottom: 200px; left: 0; right: 0; text-align: center; }
+.vf-doc-name { font-size: 20px; font-weight: 600; color: #fff; letter-spacing: -.4px; }
+.vf-type { font-size: 12.5px; color: rgba(255,255,255,.55); margin-top: 4px; }
+.vf-timer { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #fff; font-weight: 600; margin-top: 12px; font-family: 'JetBrains Mono', monospace; background: rgba(14,164,122,.92); padding: 5px 13px; border-radius: 999px; }
+.vf-timer svg { width: 14px; height: 14px; }
+.vf-pip { position: absolute; top: 58px; right: 16px; width: 84px; height: 116px; border-radius: 16px; background: #1A3360; border: 2px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.5); overflow: hidden; }
+.vf-pip svg { width: 38px; height: 38px; }
+.vf-ctrls { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); padding: 16px 16px 22px; }
+.vf-ctrl-row { display: flex; justify-content: center; gap: 12px; margin-bottom: 14px; }
+.vf-btn { width: 52px; height: 52px; border-radius: 50%; border: none; background: rgba(255,255,255,.16); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+.vf-btn svg { width: 22px; height: 22px; }
+.vf-btn:hover { background: rgba(255,255,255,.26); }
+.vf-btn.end { background: var(--red); width: 62px; height: 62px; box-shadow: 0 6px 18px rgba(220,38,38,.4); }
 .vf-btn.end:hover { background: #EF4444; }
-.vf-chat { background: rgba(255,255,255,.12); border-radius: 24px; padding: 10px 16px; color: rgba(255,255,255,.45); font-size: 12px; display: flex; align-items: center; justify-content: space-between; }
-.vf-status-bar { background: var(--navy); padding: 8px 18px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
-.vf-secure { font-size: 10px; color: var(--teal); font-weight: 700; }
+.vf-chat { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,.12); border-radius: 999px; padding: 13px 18px; color: rgba(255,255,255,.5); font-size: 13px; }
+.vf-chat svg { width: 18px; height: 18px; }
+.vf-status-bar { background: #0C1829; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.vf-status-bar span { font-size: 11px; color: rgba(255,255,255,.55); }
+.vf-secure { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--teal); font-weight: 700; }
+.vf-secure svg { width: 13px; height: 13px; }
 
-/* ── RECORDS SCREEN ── */
-.mob-top-bar { background: white; padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
-.mob-top-bar h2 { font-size: 18px; font-weight: 800; letter-spacing: -.4px; }
-.rec-tabs { display: flex; background: white; padding: 0 16px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-.rec-tab { padding: 10px 14px; font-size: 12px; font-weight: 600; color: var(--ink-soft); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s; }
-.rec-tab.rt-active { color: var(--blue); border-bottom-color: var(--blue); }
-.rec-full-card { background: white; border-radius: 14px; margin: 12px 14px; border: 1px solid var(--border); overflow: hidden; }
-.rfc-head { padding: 14px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
-.rfc-icon { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
-.rfc-title { font-size: 13px; font-weight: 700; }
-.rfc-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
-.rfc-body { padding: 12px 14px; }
-.rfc-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+/* ── RECORDS ── */
+.mob-top-bar { background: #F5F7FB; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.mob-top-bar h2 { font-size: 19px; font-weight: 600; letter-spacing: -.3px; }
+.rec-tabs { display: flex; gap: 8px; background: #F5F7FB; padding: 4px 18px 14px; flex-shrink: 0; overflow-x: auto; }
+.rec-tabs::-webkit-scrollbar { display: none; }
+.rec-tab { padding: 9px 16px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); cursor: pointer; border-radius: 999px; background: #fff; white-space: nowrap; transition: background .15s, color .15s; }
+.rec-tab.rt-active { color: #fff; background: var(--grad-brand); box-shadow: 0 4px 12px rgba(27,111,212,.3); }
+.rec-full-card { background: #fff; border-radius: 20px; margin: 0 18px 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(20,30,70,.05); }
+.rfc-head { padding: 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+.rfc-icon { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.rfc-icon svg { width: 21px; height: 21px; }
+.rfc-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.rfc-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.rfc-body { padding: 14px 16px; }
+.rfc-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
 .rfc-row:last-child { border-bottom: none; }
-.rfc-key { color: var(--ink-soft); font-weight: 500; }
-.rfc-val { font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+.rfc-key { color: var(--ink-soft); }
+.rfc-val { font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; }
+.rfc-val svg { width: 14px; height: 14px; }
 .rfc-val.good { color: var(--teal); }
 .rfc-val.warn { color: var(--amber); }
-.rfc-note { background: #F0FBF6; border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; padding: 9px 12px; margin: 12px 14px; font-size: 12px; color: var(--ink-soft); font-style: italic; line-height: 1.6; }
-.dl-btn { display: block; margin: 0 14px 14px; padding: 12px; border-radius: 12px; background: var(--blue-pale); color: var(--blue); font-size: 13px; font-weight: 700; border: none; width: calc(100% - 28px); cursor: pointer; font-family: 'Inter', sans-serif; text-align: center; }
+.rfc-note { background: var(--teal-pale); border-radius: 12px; padding: 12px 14px; margin: 0 16px 14px; font-size: 12.5px; color: var(--ink-mid); line-height: 1.6; }
+.dl-btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 16px 16px; padding: 13px; border-radius: 13px; background: var(--blue-pale); color: var(--blue); font-size: 13.5px; font-weight: 700; border: none; width: calc(100% - 32px); cursor: pointer; font-family: inherit; transition: background .15s; }
+.dl-btn svg { width: 17px; height: 17px; }
+.dl-btn:hover { background: #D8E8FB; }
 
-/* ─ Confirm booking overlay ─ */
+/* ── PROFILE ── */
+.prof-top { background: #F5F7FB; padding: 16px 18px 8px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.prof-top h2 { font-size: 19px; font-weight: 600; letter-spacing: -.3px; }
+.prof-card { margin: 6px 18px 0; background: #fff; border-radius: 20px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(20,30,70,.05); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.prof-av { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(20,30,70,.16); }
+.prof-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.prof-name { font-size: 19px; font-weight: 600; color: var(--ink); margin-top: 12px; letter-spacing: -.3px; }
+.prof-contact { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: 9px; }
+.prof-contact span { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-soft); }
+.prof-contact svg { width: 14px; height: 14px; color: var(--ink-soft); flex-shrink: 0; }
+.prof-verified { display: inline-flex; align-items: center; gap: 6px; margin-top: 11px; font-size: 11.5px; font-weight: 700; color: var(--teal); background: var(--teal-pale); padding: 5px 12px; border-radius: 999px; }
+.prof-verified svg { width: 13px; height: 13px; }
+.prof-edit { margin-top: 15px; padding: 11px 24px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--blue); cursor: pointer; transition: border-color .15s; }
+.prof-edit:hover { border-color: var(--blue); }
+.prof-stats { display: flex; margin: 14px 18px 0; background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 2px 10px rgba(20,30,70,.05); }
+.prof-stat { flex: 1; text-align: center; }
+.prof-stat + .prof-stat { border-left: 1px solid var(--border); }
+.pst-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 9px; }
+.pst-icon svg { width: 18px; height: 18px; }
+.pst-icon.blue { background: var(--blue-pale); color: var(--blue); }
+.pst-icon.teal { background: var(--teal-pale); color: var(--teal); }
+.pst-icon.amber { background: var(--amber-pale); color: var(--amber); }
+.pst-val { font-size: 18px; font-weight: 600; color: var(--ink); }
+.pst-lbl { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.prof-group { margin: 20px 18px 0; }
+.prof-group-lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .7px; margin-bottom: 10px; padding-left: 4px; }
+.prof-menu { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 10px rgba(20,30,70,.05); }
+.prof-row { display: flex; align-items: center; gap: 13px; padding: 14px 16px; cursor: pointer; transition: background .12s; }
+.prof-row + .prof-row { border-top: 1px solid var(--border); }
+.prof-row:hover { background: #F7F9FC; }
+.pr-icon { width: 38px; height: 38px; border-radius: 11px; background: var(--blue-pale); color: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pr-icon svg { width: 19px; height: 19px; }
+.pr-icon.danger { background: var(--red-pale); color: var(--red); }
+.pr-label { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.pr-sub { font-size: 11.5px; color: var(--ink-soft); margin-top: 1px; font-weight: 400; }
+.pr-chev { color: var(--muted); display: flex; flex-shrink: 0; }
+.pr-chev svg { width: 18px; height: 18px; }
+.prof-logout { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 20px 18px 6px; padding: 15px; border-radius: 15px; background: var(--red-pale); color: var(--red); font-family: inherit; font-size: 14.5px; font-weight: 700; border: none; width: calc(100% - 36px); cursor: pointer; transition: background .15s; }
+.prof-logout svg { width: 18px; height: 18px; }
+.prof-logout:hover { background: #FBCBCB; }
+.prof-version { text-align: center; font-size: 11px; color: var(--muted); padding: 4px 0 18px; }
+
+/* ── SEARCH (find a doctor) ── */
+.search-row { display: flex; gap: 10px; padding: 4px 18px 0; }
+.dsearch { flex: 1; display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; color: var(--muted); font-size: 13.5px; box-shadow: 0 2px 8px rgba(20,30,70,.04); }
+.dsearch svg { width: 18px; height: 18px; color: var(--ink-soft); flex-shrink: 0; }
+.filter-btn { width: 48px; flex-shrink: 0; border-radius: 14px; background: var(--grad-brand); color: #fff; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 16px rgba(31,115,174,.32); }
+.filter-btn svg { width: 20px; height: 20px; }
+.cat-row { display: flex; gap: 8px; padding: 14px 18px 4px; overflow-x: auto; }
+.cat-row::-webkit-scrollbar { display: none; }
+.cat-chip { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--border); font-size: 12.5px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
+.cat-chip.cc-active { background: var(--grad-brand); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(31,115,174,.3); }
+.doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 18px 0; }
+.doc-card { background: #fff; border-radius: 18px; padding: 10px; box-shadow: 0 2px 10px rgba(20,30,70,.05); cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.doc-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,30,70,.10); }
+.doc-photo { position: relative; width: 100%; height: 104px; border-radius: 14px; overflow: hidden; background: var(--slate); }
+.doc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.doc-rate { position: absolute; top: 7px; right: 7px; display: inline-flex; align-items: center; gap: 3px; background: rgba(255,255,255,.92); backdrop-filter: blur(4px); border-radius: 999px; padding: 3px 8px; font-size: 10.5px; font-weight: 700; color: var(--ink); }
+.doc-rate svg { width: 11px; height: 11px; color: var(--amber); }
+.doc-card-name { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-top: 10px; }
+.doc-card-spec { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+.doc-consult { margin-top: 11px; width: 100%; padding: 9px; border-radius: 11px; background: var(--blue-pale); color: var(--blue); font-size: 12px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; transition: background .15s; }
+.doc-consult:hover { background: #D8E8FB; }
+
+/* ── MY BOOKINGS ── */
+.bk-sec-lbl { font-size: 12px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .7px; padding: 18px 18px 10px; }
+.booking-card { background: #fff; border-radius: 18px; padding: 15px; margin: 0 18px 12px; box-shadow: 0 2px 10px rgba(20,30,70,.05); }
+.bk-top { display: flex; align-items: center; gap: 12px; }
+.bk-av { width: 48px; height: 48px; border-radius: 14px; overflow: hidden; flex-shrink: 0; }
+.bk-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bk-name { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.bk-spec { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.bk-status { margin-left: auto; align-self: flex-start; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 10px; white-space: nowrap; }
+.bks-confirmed { background: var(--blue-pale); color: var(--blue); }
+.bks-completed { background: var(--teal-pale); color: var(--teal); }
+.bks-cancelled { background: var(--red-pale); color: var(--red); }
+.bk-meta { display: flex; gap: 18px; margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--border); }
+.bk-meta-item { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-mid); font-weight: 600; }
+.bk-meta-item svg { width: 15px; height: 15px; color: var(--ink-soft); flex-shrink: 0; }
+.bk-actions { display: flex; gap: 9px; margin-top: 13px; }
+.bk-btn { flex: 1; padding: 11px; border-radius: 12px; font-size: 12.5px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: filter .15s, background .15s, transform .12s; }
+.bk-btn svg { width: 15px; height: 15px; }
+.bk-btn.primary { background: var(--grad-brand); color: #fff; box-shadow: 0 6px 16px rgba(31,115,174,.32); }
+.bk-btn.primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.bk-btn.ghost { background: var(--slate); color: var(--ink-mid); }
+.bk-btn.ghost:hover { background: #E7ECF2; }
+
+/* Confirm booking overlay */
 .booking-success {
-  position: absolute; inset: 0; background: white; z-index: 20;
+  position: absolute; inset: 0; background: #fff; z-index: 20;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
   padding: 32px; text-align: center;
   transform: translateY(100%); transition: transform .4s cubic-bezier(.4,0,.2,1);
 }
 .booking-success.show { transform: translateY(0); }
-.bs-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; font-size: 34px; }
-.bs-title { font-size: 20px; font-weight: 800; letter-spacing: -.4px; }
+.bs-icon { width: 76px; height: 76px; border-radius: 50%; background: var(--teal-pale); color: var(--teal); display: flex; align-items: center; justify-content: center; }
+.bs-icon svg { width: 38px; height: 38px; }
+.bs-title { font-size: 21px; font-weight: 600; letter-spacing: -.4px; color: var(--ink); }
 .bs-sub { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
-.bs-detail { background: var(--slate); border-radius: 14px; padding: 16px; width: 100%; text-align: left; }
-.bs-det-row { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 0; }
+.bs-detail { background: #F5F7FB; border-radius: 16px; padding: 16px; width: 100%; text-align: left; }
+.bs-det-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; }
 .bs-det-key { color: var(--ink-soft); }
-.bs-det-val { font-weight: 700; }
-.bs-done { width: 100%; padding: 14px; border-radius: 14px; background: var(--blue); color: white; font-size: 14px; font-weight: 800; border: none; cursor: pointer; font-family: 'Inter', sans-serif; margin-top: 4px; }
+.bs-det-val { font-weight: 600; color: var(--ink); }
+.bs-done { width: 100%; padding: 15px; border-radius: 15px; background: var(--grad-brand); color: #fff; font-size: 14.5px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; box-shadow: 0 6px 18px rgba(27,111,212,.34), 0 1px 0 rgba(255,255,255,.25) inset; }
+
+/* ═══════════════════════════════════════
+   AUTH FLOW  (splash · welcome · otp)
+   per DESIGN_GUIDELINES — glass canvas, depth on buttons only, minimal icons
+═══════════════════════════════════════ */
+.auth-screen {
+  position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none; transition: opacity .45s ease;
+}
+.auth-screen.aus-active { opacity: 1; pointer-events: all; }
+
+/* ── Splash ── */
+#ms-splash {
+  align-items: center; justify-content: center; text-align: center; color: #fff;
+  background:
+    radial-gradient(700px 520px at 50% 30%, rgba(255,255,255,.16), transparent 60%),
+    var(--grad-brand);
+}
+.splash-mark {
+  display: flex; align-items: center; justify-content: center;
+  animation: splashPop .6s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes splashPop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ── Landing / onboarding ── */
+#ms-landing { display: flex; flex-direction: column; background: #F5F7FB; }
+.landing-top {
+  position: relative; flex: 1; min-height: 0; overflow: hidden;
+  background-color: #CFE3F0;
+  background-image:
+    linear-gradient(to bottom, rgba(245,247,251,0) 50%, rgba(245,247,251,.78) 82%, #F5F7FB 100%),
+    url('../freestock_65842171.jpg');
+  background-size: cover, cover;
+  background-position: center, center top;
+  background-repeat: no-repeat, no-repeat;
+}
+.landing-pill {
+  position: absolute; display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.7); border-radius: 999px; padding: 8px 13px;
+  font-size: 12px; font-weight: 700; color: var(--ink); box-shadow: 0 8px 22px rgba(20,40,70,.16);
+  animation: pillFloat 4s ease-in-out infinite;
+}
+.landing-pill svg { width: 15px; height: 15px; color: var(--blue); flex-shrink: 0; }
+.lp-1 { top: 16%; left: 18px; animation-delay: 0s; }
+.lp-2 { top: 27%; right: 20px; animation-delay: .6s; }
+.lp-3 { top: 44%; left: 30px; animation-delay: 1.2s; }
+@keyframes pillFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.landing-content { padding: 4px 26px 24px; background: #F5F7FB; }
+.landing-title { font-size: 33px; font-weight: 600; letter-spacing: -.8px; line-height: 1.08; color: var(--ink); }
+.landing-sub { font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-top: 12px; }
+
+/* ── Welcome + OTP shared canvas ── */
+#ms-welcome, #ms-otp {
+  background:
+    radial-gradient(560px 420px at 86% 4%, rgba(99,102,241,.16), transparent 60%),
+    radial-gradient(520px 520px at 6% 104%, rgba(46,143,238,.14), transparent 55%),
+    linear-gradient(158deg, #EEF1F7 0%, #E7EBF3 100%);
+}
+.auth-body { flex: 1; display: flex; flex-direction: column; padding: 38px 24px 24px; overflow-y: auto; }
+.auth-body::-webkit-scrollbar { display: none; }
+
+.auth-eyebrow { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--blue); font-weight: 700; }
+.auth-title { font-size: 27px; font-weight: 600; letter-spacing: -.6px; line-height: 1.15; margin-top: 10px; color: var(--ink); }
+.auth-sub { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; margin-top: 10px; }
+
+/* social */
+.social-row { display: flex; flex-direction: column; gap: 11px; margin-top: 26px; }
+.social-btn {
+  display: flex; align-items: center; justify-content: center; gap: 11px; width: 100%; padding: 14px;
+  border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.7);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; font-family: inherit;
+  transition: background .15s, border-color .15s;
+}
+.social-btn:hover { background: #fff; border-color: #CFD6E2; }
+.social-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+.auth-or { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
+.auth-or::before, .auth-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* form fields */
+.field-group { margin-bottom: 14px; }
+.field-lbl { font-size: 12px; font-weight: 700; color: var(--ink-mid); margin-bottom: 8px; }
+.text-field { width: 100%; background: rgba(255,255,255,.6); border: 1.5px solid var(--border); border-radius: 14px; padding: 15px 16px; font-size: 15px; font-family: inherit; color: var(--ink); outline: none; transition: border-color .15s, box-shadow .15s, background .15s; }
+.text-field:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(31,115,174,.14); }
+.text-field::placeholder { color: var(--muted); }
+.phone-field {
+  display: flex; align-items: center; background: rgba(255,255,255,.6); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 0 16px; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.phone-field:focus-within { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(31,115,174,.14); }
+.pf-cc { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; color: var(--ink-mid); margin-right: 11px; padding-right: 12px; border-right: 1px solid var(--border); }
+.pf-flag { font-size: 17px; line-height: 1; flex-shrink: 0; }
+.phone-field input { flex: 1; border: none; background: none; outline: none; padding: 15px 0; font-size: 15px; font-family: inherit; color: var(--ink); letter-spacing: .3px; }
+.phone-field input::placeholder { color: var(--muted); letter-spacing: 0; }
+
+/* primary button — depth (gradient + glow) */
+.auth-btn {
+  width: 100%; margin-top: 20px; padding: 16px; border-radius: 14px; border: none; font-family: inherit;
+  font-size: 15px; font-weight: 700; color: #fff; background: var(--grad-brand); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 6px 18px rgba(27,111,212,.34), 0 1px 0 rgba(255,255,255,.25) inset;
+  transition: filter .15s, transform .12s, box-shadow .15s;
+}
+.auth-btn:hover { filter: brightness(1.05); box-shadow: 0 10px 26px rgba(27,111,212,.46), 0 1px 0 rgba(255,255,255,.3) inset; transform: translateY(-1px); }
+.auth-btn:active { transform: translateY(1px); }
+.auth-btn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+
+.auth-legal { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 16px; text-align: center; }
+.auth-legal a { color: var(--ink-soft); font-weight: 600; text-decoration: underline; }
+.auth-switch { text-align: center; font-size: 13px; color: var(--ink-soft); margin-top: auto; padding-top: 22px; }
+.auth-switch button { background: none; border: none; color: var(--blue); font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+
+/* otp */
+.auth-back {
+  width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.6); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink-mid); margin-bottom: 20px;
+  transition: background .15s, border-color .15s;
+}
+.auth-back:hover { background: #fff; border-color: var(--blue); color: var(--blue); }
+.otp-phone { font-weight: 700; color: var(--ink); }
+.otp-row { display: flex; gap: 8px; margin-top: 26px; }
+.otp-box {
+  flex: 1 1 0; width: 0; min-width: 0; padding: 0; aspect-ratio: 47 / 58; height: auto;
+  text-align: center; border: 1.5px solid var(--border); background: rgba(255,255,255,.6);
+  border-radius: 14px; font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 600; color: var(--ink);
+  outline: none; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.otp-box:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(27,111,212,.14); }
+.otp-box.filled { border-color: var(--blue); background: #fff; }
+.otp-aux { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; font-size: 12.5px; }
+.otp-resend { color: var(--ink-soft); font-weight: 600; }
+.otp-resend.ready { color: var(--blue); cursor: pointer; }
+.otp-demo { font-size: 12px; color: var(--muted); margin-top: 16px; text-align: center; line-height: 1.5; }
 
 </style>
 </head>
@@ -272,7 +569,11 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
     <div class="phone-notch"></div>
     <div class="phone-status">
       <span>9:41</span>
-      <div class="ps-right"><span>●●●●</span><span>WiFi</span><span>🔋</span></div>
+      <div class="ps-right">
+        <svg width="17" height="11" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l-1.4 1.5A6.5 6.5 0 0 0 8 4.5c-1.7 0-3.3.7-4.6 1.8L2 4.8A8.8 8.8 0 0 1 8 2.4Zm0 3.4c1.4 0 2.7.5 3.6 1.5l-1.5 1.5A2.9 2.9 0 0 0 8 7.9c-.8 0-1.5.3-2.1.9L4.4 7.3A5 5 0 0 1 8 5.8Zm0 3.3 1.5 1.6L8 12 6.5 10.4 8 9.1Z"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.6" y="0.6" width="21" height="10.8" rx="2.7" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="currentColor"/><rect x="23" y="4" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".4"/></svg>
+      </div>
     </div>
 
     <div class="phone-screens">
@@ -282,59 +583,121 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
         <div class="mob-scroll">
           <div class="mob-header">
             <div class="mob-header-row">
-              <div>
-                <div class="mob-greeting">Good morning,</div>
-                <div class="mob-name">Maria 👋</div>
+              <div class="mob-profile">
+                <div class="mob-avatar"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+                <div>
+                  <div class="mob-greeting">Good morning,</div>
+                  <div class="mob-name">Maria Rodriguez</div>
+                </div>
               </div>
-              <div style="display:flex;gap:8px;">
-                <div class="mob-icon-btn" onclick="mobToast('2 new notifications')">🔔<div class="mob-notif-dot"></div></div>
-                <div class="mob-icon-btn" onclick="mobToast('Messages — Phase 2')">💬</div>
+              <div class="mob-icon-btn" onclick="mobToast('2 new notifications')">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.7 21a2 2 0 0 1-3.4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <div class="mob-notif-dot"></div>
               </div>
             </div>
           </div>
 
+          <div class="mob-search" onclick="mobToast('Search — coming soon')">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Search doctors, results &amp; scripts
+          </div>
+
+          <div class="mob-sec"><div class="mob-sec-head"><div class="mob-sec-title">Next appointment</div></div></div>
           <div class="appt-hero" onclick="showMobScreen('video')">
-            <div class="ah-label">Next Appointment</div>
-            <div class="ah-doc">Dr. A. Kumar</div>
-            <div class="ah-reason">Chronic care review — diabetes</div>
-            <div class="ah-time">📅 Tue 17 Jun · 10:00 AM · 20 min</div>
+            <div class="ah-label">Telehealth · Today</div>
+            <div class="ah-row">
+              <div class="ah-av"><img src="../4.png" alt=""></div>
+              <div style="flex:1;min-width:0;">
+                <div class="ah-doc">Dr. A. Kumar</div>
+                <div class="ah-reason">Chronic care review — diabetes</div>
+              </div>
+            </div>
+            <div class="ah-meta">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Tue 17 Jun · 10:00 AM · 20 min
+            </div>
             <div class="ah-actions">
-              <button class="ah-btn primary" onclick="event.stopPropagation();showMobScreen('video')">🎥 Join now</button>
+              <button class="ah-btn primary" onclick="event.stopPropagation();showMobScreen('video')">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                Join now
+              </button>
               <button class="ah-btn outline" onclick="event.stopPropagation();mobToast('Reschedule — opens booking')">Reschedule</button>
             </div>
           </div>
 
-          <div style="font-size:10px;color:#8A9AB2;text-transform:uppercase;letter-spacing:1px;text-align:center;padding:4px 0 6px;font-family:'JetBrains Mono',monospace;">Quick Actions</div>
+          <div class="mob-sec"><div class="mob-sec-head"><div class="mob-sec-title">Health monitoring</div><div class="mob-see-all" onclick="mobToast('Health dashboard — coming soon')">View all</div></div></div>
+          <div class="health-grid">
+            <div class="health-tile" onclick="mobToast('Medication reminders — coming soon')">
+              <div class="ht-icon ht-med"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.8"/></svg></div>
+              <div class="ht-lbl">Medication</div>
+              <div class="ht-sub">2 pending today</div>
+            </div>
+            <div class="health-tile" onclick="mobToast('Heart rate history — coming soon')">
+              <div class="ht-icon ht-heart"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h3l2-5 3 9 2.5-7 1.5 3H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="ht-lbl">Heart rate</div>
+              <div class="ht-val">72 <span>BPM</span></div>
+            </div>
+          </div>
+
+          <div class="mob-sec"><div class="mob-sec-head"><div class="mob-sec-title">Quick actions</div></div></div>
           <div class="quick-grid">
-            <div class="quick-item" onclick="showMobScreen('book')"><div class="qi-icon">📅</div><div class="qi-lbl">Book Appt</div></div>
-            <div class="quick-item" onclick="showMobScreen('records')"><div class="qi-icon">🧪</div><div class="qi-lbl">My Results</div></div>
-            <div class="quick-item" onclick="mobToast('Scripts — Phase 2')"><div class="qi-icon">💊</div><div class="qi-lbl">Scripts</div></div>
-            <div class="quick-item" onclick="mobToast('Certificates — Phase 2')"><div class="qi-icon">📄</div><div class="qi-lbl">Certs</div></div>
+            <div class="quick-item" onclick="showMobScreen('book')">
+              <div class="qi-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <div class="qi-lbl">Book appt</div>
+            </div>
+            <div class="quick-item" onclick="showMobScreen('records')">
+              <div class="qi-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <div class="qi-lbl">My results</div>
+            </div>
+            <div class="quick-item" onclick="mobToast('Scripts — coming soon')">
+              <div class="qi-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="13" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h5M8 12h5M8 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <div class="qi-lbl">Scripts</div>
+            </div>
+            <div class="quick-item" onclick="mobToast('Certificates — coming soon')">
+              <div class="qi-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <div class="qi-lbl">Certs</div>
+            </div>
           </div>
 
           <div class="mob-sec">
             <div class="mob-sec-head">
-              <div class="mob-sec-title">Recent Results</div>
+              <div class="mob-sec-title">Recent results</div>
               <div class="mob-see-all" onclick="showMobScreen('records')">See all</div>
             </div>
             <div class="res-card" onclick="showMobScreen('records')">
-              <div class="res-icon ri-path">🧪</div>
-              <div style="flex:1;">
-                <div class="res-title">Full Blood Count</div>
-                <div class="res-sub">City Pathology · 14 Jun 2025</div>
-                <div class="res-pill rp-new">New — unread</div>
-                <div class="res-note">"FBC within normal limits. HbA1c 6.8% — well controlled. Continue current plan." — Dr. A. Kumar</div>
+              <div class="res-head">
+                <div class="res-icon ri-path"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+                <div style="flex:1;min-width:0;">
+                  <div class="res-title">Full Blood Count</div>
+                  <div class="res-sub">City Pathology · 14 Jun 2025</div>
+                </div>
+                <span class="res-pill rp-new">New</span>
               </div>
-              <div class="res-chevron">›</div>
+              <div class="res-summary">
+                <span class="res-chip good"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> HbA1c 6.8%</span>
+                <span class="res-chip good"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Hb 138</span>
+                <span class="res-chip warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> Iron low</span>
+              </div>
+              <div class="res-foot">
+                <div class="by-av"><img src="../4.png" alt=""></div>
+                Reviewed by Dr. A. Kumar
+                <span class="res-view">View report <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
             </div>
             <div class="res-card" onclick="mobToast('Downloading medical certificate…')">
-              <div class="res-icon ri-cert">📄</div>
-              <div style="flex:1;">
-                <div class="res-title">Medical Certificate</div>
-                <div class="res-sub">2 days · Issued 10 Jun 2025</div>
-                <div class="res-pill rp-ready">Ready to download</div>
+              <div class="res-head">
+                <div class="res-icon ri-cert"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+                <div style="flex:1;min-width:0;">
+                  <div class="res-title">Medical Certificate</div>
+                  <div class="res-sub">2 days · Issued 10 Jun 2025</div>
+                </div>
+                <span class="res-pill rp-ready">Ready</span>
               </div>
-              <div class="res-chevron">›</div>
+              <div class="res-foot">
+                <svg class="lead" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v13H7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                PDF · 1 page
+                <span class="res-view">Download <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 11l5 5 5-5M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
             </div>
           </div>
 
@@ -345,14 +708,12 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
             </div>
             <div class="apt-mini" onclick="showMobScreen('video')">
               <div class="apt-date-b"><div class="apt-day-n">17</div><div class="apt-mo">Jun</div></div>
-              <div class="apt-divider"></div>
-              <div style="flex:1;"><div class="apt-doc-n">Dr. A. Kumar</div><div class="apt-type-l">10:00 AM · Chronic care</div></div>
+              <div style="flex:1;min-width:0;"><div class="apt-doc-n">Dr. A. Kumar</div><div class="apt-type-l">10:00 AM · Chronic care</div></div>
               <div class="apt-badge">Telehealth</div>
             </div>
             <div class="apt-mini" onclick="mobToast('Appointment detail — Dr. S. Mehta')">
               <div class="apt-date-b"><div class="apt-day-n">24</div><div class="apt-mo">Jun</div></div>
-              <div class="apt-divider"></div>
-              <div style="flex:1;"><div class="apt-doc-n">Dr. S. Mehta</div><div class="apt-type-l">2:30 PM · Endocrinology</div></div>
+              <div style="flex:1;min-width:0;"><div class="apt-doc-n">Dr. S. Mehta</div><div class="apt-type-l">2:30 PM · Endocrinology</div></div>
               <div class="apt-badge">Telehealth</div>
             </div>
           </div>
@@ -363,27 +724,27 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
       <!-- VIDEO CONSULT -->
       <div class="mob-screen ms-hidden-right" id="ms-video">
         <div class="vf-status-bar">
-          <span style="font-size:11px;color:rgba(255,255,255,.6);">Back</span>
-          <div class="vf-secure">🔒 Secure · AWS ap-southeast-2</div>
-          <span style="font-size:11px;color:rgba(255,255,255,.6);">10:02</span>
+          <span>Back</span>
+          <div class="vf-secure"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v6c0 4 3 7 7 8 4-1 7-4 7-8V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Secure · AWS ap-southeast-2</div>
+          <span>10:02</span>
         </div>
         <div class="video-full">
-          <div class="vf-bg-av">AK</div>
+          <div class="vf-bg-av"><img src="../4.png" alt=""></div>
           <div class="vf-info">
             <div class="vf-doc-name">Dr. A. Kumar</div>
             <div class="vf-type">Chronic Care Review · Telehealth</div>
-            <div class="vf-timer" id="consult-timer">⏱ 00:00</div>
+            <div class="vf-timer"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="consult-timer">00:00</span></div>
           </div>
-          <div class="vf-pip">🙍‍♀️</div>
+          <div class="vf-pip"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
           <div class="vf-ctrls">
             <div class="vf-ctrl-row">
-              <button class="vf-btn" onclick="mobToast('Microphone muted')">🎤</button>
-              <button class="vf-btn" onclick="mobToast('Camera off')">📷</button>
-              <button class="vf-btn end" onclick="endConsult()">📵</button>
-              <button class="vf-btn" onclick="mobToast('Speaker on')">🔊</button>
-              <button class="vf-btn" onclick="mobToast('Chat — Phase 2')">💬</button>
+              <button class="vf-btn" onclick="mobToast('Microphone muted')" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+              <button class="vf-btn" onclick="mobToast('Camera off')" aria-label="Camera"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+              <button class="vf-btn end" onclick="endConsult()" aria-label="End call"><svg viewBox="0 0 24 24" fill="none" style="transform:rotate(135deg)"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+              <button class="vf-btn" onclick="mobToast('Speaker on')" aria-label="Speaker"><svg viewBox="0 0 24 24" fill="none"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+              <button class="vf-btn" onclick="mobToast('Chat — coming soon')" aria-label="Chat"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
             </div>
-            <div class="vf-chat"><span>Message Dr. Kumar…</span><span>📎</span></div>
+            <div class="vf-chat"><span>Message Dr. Kumar…</span><svg viewBox="0 0 24 24" fill="none"><path d="M21 8l-9 9a4 4 0 0 1-5.7-5.7l9-9a2.7 2.7 0 0 1 3.8 3.8l-8.7 8.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           </div>
         </div>
       </div>
@@ -391,31 +752,40 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
       <!-- BOOK APPOINTMENT -->
       <div class="mob-screen ms-hidden-right" id="ms-book">
         <div class="book-head">
-          <div class="back-circle" onclick="showMobScreen('home')">‹</div>
+          <div class="back-circle" onclick="showMobScreen('search')"><svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="book-title">Book Appointment</div>
         </div>
         <div class="mob-scroll">
           <div class="doc-profile">
-            <div class="doc-av">AK</div>
-            <div>
-              <div class="doc-name">Dr. A. Kumar</div>
-              <div class="doc-spec">MBBS, FRACGP · General Practice</div>
-              <div class="doc-rating">★ 4.9 <span style="color:var(--ink-soft);font-weight:400;">(128 reviews)</span></div>
-              <div class="doc-bulk">✓ Medicare bulk billing</div>
+            <div class="doc-top">
+              <div class="doc-av"><img id="book-doc-av" src="../4.png" alt=""></div>
+              <div style="flex:1;min-width:0;">
+                <div class="doc-name" id="book-doc-name">Dr. A. Kumar</div>
+                <div class="doc-spec" id="book-doc-spec">MBBS, FRACGP · General Practice</div>
+                <div class="doc-tags">
+                  <span class="doc-tag dt-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.9 (128)</span>
+                  <span class="doc-tag dt-bulk"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Bulk billing</span>
+                </div>
+              </div>
+            </div>
+            <div class="doc-stats">
+              <div class="doc-stat"><div class="ds-val">12 yrs</div><div class="ds-lbl">Experience</div></div>
+              <div class="doc-stat"><div class="ds-val">3,400+</div><div class="ds-lbl">Patients</div></div>
+              <div class="doc-stat"><div class="ds-val">4.9</div><div class="ds-lbl">Rating</div></div>
             </div>
           </div>
 
           <div class="book-sec">
-            <div class="book-sec-lbl">Consultation Type</div>
+            <div class="book-sec-lbl">Consultation type</div>
             <div class="type-row">
-              <div class="type-btn tb-selected" onclick="selectType(this)"><div class="tb-icon">🎥</div><div class="tb-lbl">Telehealth</div></div>
-              <div class="type-btn" onclick="selectType(this)"><div class="tb-icon">🏥</div><div class="tb-lbl">In-clinic</div></div>
-              <div class="type-btn" onclick="selectType(this)"><div class="tb-icon">📞</div><div class="tb-lbl">Phone</div></div>
+              <div class="type-btn tb-selected" onclick="selectType(this)"><div class="tb-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="tb-lbl">Telehealth</div></div>
+              <div class="type-btn" onclick="selectType(this)"><div class="tb-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 21V8l8-5 8 5v13" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-5h6v5M10 9h4M12 7v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="tb-lbl">In-clinic</div></div>
+              <div class="type-btn" onclick="selectType(this)"><div class="tb-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div class="tb-lbl">Phone</div></div>
             </div>
           </div>
 
           <div class="book-sec">
-            <div class="book-sec-lbl">Select Date</div>
+            <div class="book-sec-lbl">Select date</div>
             <div class="cal-strip">
               <div class="cal-d cd-unavail"><div class="cd-name">MON</div><div class="cd-num">16</div></div>
               <div class="cal-d cd-sel" onclick="selectDate(this)"><div class="cd-name">TUE</div><div class="cd-num">17</div></div>
@@ -428,7 +798,7 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
           </div>
 
           <div class="book-sec">
-            <div class="book-sec-lbl">Available Times</div>
+            <div class="book-sec-lbl">Available times</div>
             <div class="time-grid">
               <div class="time-s ts-unavail">9:00 AM</div>
               <div class="time-s ts-sel" onclick="selectTime(this)">10:00 AM</div>
@@ -447,20 +817,23 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
             <textarea class="reason-ta" rows="2" placeholder="e.g. Chronic care review, script renewal…"></textarea>
           </div>
 
-          <button class="confirm-btn" onclick="confirmBooking()">Confirm · Telehealth · 10:00 AM</button>
+          <button class="confirm-btn" onclick="confirmBooking()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Confirm · Telehealth · 10:00 AM
+          </button>
           <div class="confirm-note">Medicare bulk billing will be applied. You'll receive a confirmation SMS shortly.</div>
 
           <!-- Booking success overlay -->
           <div class="booking-success" id="booking-success">
-            <div class="bs-icon">✅</div>
-            <div class="bs-title">Appointment confirmed!</div>
+            <div class="bs-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="m8 12 2.5 2.5 5.5-5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="bs-title">Appointment confirmed</div>
             <div class="bs-sub">You're booked in with Dr. A. Kumar. A confirmation SMS has been sent to your mobile.</div>
             <div class="bs-detail">
-              <div class="bs-det-row"><span class="bs-det-key">Doctor</span><span class="bs-det-val">Dr. A. Kumar</span></div>
+              <div class="bs-det-row"><span class="bs-det-key">Doctor</span><span class="bs-det-val" id="bs-doctor">Dr. A. Kumar</span></div>
               <div class="bs-det-row"><span class="bs-det-key">Date</span><span class="bs-det-val">Tue 17 Jun 2025</span></div>
               <div class="bs-det-row"><span class="bs-det-key">Time</span><span class="bs-det-val">10:00 AM</span></div>
               <div class="bs-det-row"><span class="bs-det-key">Type</span><span class="bs-det-val">Telehealth</span></div>
-              <div class="bs-det-row"><span class="bs-det-key">Billing</span><span class="bs-det-val" style="color:var(--teal)">Bulk billed ✓</span></div>
+              <div class="bs-det-row"><span class="bs-det-key">Billing</span><span class="bs-det-val" style="color:var(--teal)">Bulk billed</span></div>
             </div>
             <button class="bs-done" onclick="showMobScreen('home')">Back to home</button>
           </div>
@@ -470,40 +843,38 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
       <!-- RECORDS -->
       <div class="mob-screen ms-hidden-right" id="ms-records">
         <div class="mob-top-bar">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="back-circle" onclick="showMobScreen('home')">‹</div>
-            <h2>My Records</h2>
-          </div>
+          <div class="back-circle" onclick="showMobScreen('home')"><svg viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h2>My Records</h2>
         </div>
         <div class="rec-tabs">
           <div class="rec-tab rt-active">Results</div>
-          <div class="rec-tab" onclick="mobToast('Prescriptions — Phase 2')">Scripts</div>
-          <div class="rec-tab" onclick="mobToast('Referral letters — Phase 2')">Referrals</div>
-          <div class="rec-tab" onclick="mobToast('Certificates — Phase 2')">Certs</div>
+          <div class="rec-tab" onclick="mobToast('Prescriptions — coming soon')">Scripts</div>
+          <div class="rec-tab" onclick="mobToast('Referral letters — coming soon')">Referrals</div>
+          <div class="rec-tab" onclick="mobToast('Certificates — coming soon')">Certs</div>
         </div>
         <div class="mob-scroll">
           <div class="rec-full-card">
             <div class="rfc-head">
-              <div class="rfc-icon ri-path">🧪</div>
+              <div class="rfc-icon ri-path"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
               <div>
                 <div class="rfc-title">Full Blood Count + HbA1c</div>
                 <div class="rfc-sub">City Pathology · 14 Jun 2025</div>
               </div>
             </div>
             <div class="rfc-body">
-              <div class="rfc-row"><span class="rfc-key">HbA1c</span><span class="rfc-val good">6.8% ✓</span></div>
-              <div class="rfc-row"><span class="rfc-key">Haemoglobin</span><span class="rfc-val good">138 g/L ✓</span></div>
-              <div class="rfc-row"><span class="rfc-key">White Cell Count</span><span class="rfc-val good">7.2 × 10⁹/L ✓</span></div>
-              <div class="rfc-row"><span class="rfc-key">Platelets</span><span class="rfc-val good">245 × 10⁹/L ✓</span></div>
-              <div class="rfc-row"><span class="rfc-key">Iron</span><span class="rfc-val warn">11 µmol/L ⚠</span></div>
+              <div class="rfc-row"><span class="rfc-key">HbA1c</span><span class="rfc-val good">6.8% <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              <div class="rfc-row"><span class="rfc-key">Haemoglobin</span><span class="rfc-val good">138 g/L <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              <div class="rfc-row"><span class="rfc-key">White Cell Count</span><span class="rfc-val good">7.2 ×10⁹/L <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              <div class="rfc-row"><span class="rfc-key">Platelets</span><span class="rfc-val good">245 ×10⁹/L <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              <div class="rfc-row"><span class="rfc-key">Iron</span><span class="rfc-val warn">11 µmol/L <svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10.3 4 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
             </div>
             <div class="rfc-note">"Results largely within normal limits. Iron slightly low — I've ordered a full iron study. HbA1c is excellent. Keep up the great work with your diet and exercise. No changes to your medications." — Dr. A. Kumar</div>
-            <button class="dl-btn" onclick="mobToast('Downloading Full Blood Count PDF…')">📥 Download PDF</button>
+            <button class="dl-btn" onclick="mobToast('Downloading Full Blood Count PDF…')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 11l5 5 5-5M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Download PDF</button>
           </div>
 
-          <div class="rec-full-card" style="margin-top:0;">
+          <div class="rec-full-card">
             <div class="rfc-head">
-              <div class="rfc-icon ri-cert">📄</div>
+              <div class="rfc-icon ri-cert"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
               <div>
                 <div class="rfc-title">Medical Certificate</div>
                 <div class="rfc-sub">Issued 10 Jun 2025 · 2 days</div>
@@ -514,41 +885,398 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; co
               <div class="rfc-row"><span class="rfc-key">Issued by</span><span class="rfc-val">Dr. A. Kumar</span></div>
               <div class="rfc-row"><span class="rfc-key">Reason</span><span class="rfc-val">Acute illness</span></div>
             </div>
-            <button class="dl-btn" onclick="mobToast('Downloading Medical Certificate PDF…')">📥 Download PDF</button>
+            <button class="dl-btn" onclick="mobToast('Downloading Medical Certificate PDF…')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 11l5 5 5-5M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Download PDF</button>
           </div>
           <div style="height:12px;"></div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="mob-screen ms-hidden-right" id="ms-profile">
+        <div class="prof-top">
+          <h2>Profile</h2>
+          <div class="mob-icon-btn" onclick="mobToast('Settings — coming soon')">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h11M19 7h1M4 12h1M9 12h11M4 17h7M15 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="7" r="2.2" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="12" r="2.2" stroke="currentColor" stroke-width="1.8"/><circle cx="13" cy="17" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>
+          </div>
+        </div>
+        <div class="mob-scroll">
+          <div class="prof-card">
+            <div class="prof-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+            <div class="prof-name">Maria Rodriguez</div>
+            <div class="prof-contact">
+              <span><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> maria.rodriguez@email.com</span>
+              <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> +61 412 345 678</span>
+            </div>
+            <div class="prof-verified"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v6c0 4 3 7 7 8 4-1 7-4 7-8V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Medicare verified</div>
+            <button class="prof-edit" onclick="mobToast('Edit profile — coming soon')">Edit profile</button>
+          </div>
+
+          <div class="prof-stats">
+            <div class="prof-stat">
+              <div class="pst-icon blue"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <div class="pst-val">8</div><div class="pst-lbl">Appointments</div>
+            </div>
+            <div class="prof-stat">
+              <div class="pst-icon teal"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.8"/></svg></div>
+              <div class="pst-val">3</div><div class="pst-lbl">Active scripts</div>
+            </div>
+            <div class="prof-stat">
+              <div class="pst-icon amber"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <div class="pst-val">12</div><div class="pst-lbl">Results</div>
+            </div>
+          </div>
+
+          <div class="prof-group">
+            <div class="prof-group-lbl">Account</div>
+            <div class="prof-menu">
+              <div class="prof-row" onclick="mobToast('Personal details — coming soon')">
+                <div class="pr-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div class="pr-label">Personal details</div>
+                <div class="pr-chev"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="prof-row" onclick="mobToast('Medicare &amp; concessions — coming soon')">
+                <div class="pr-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M6.5 14.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div class="pr-label">Medicare &amp; concessions<div class="pr-sub">Card verified · expires 08/29</div></div>
+                <div class="pr-chev"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="prof-row" onclick="mobToast('Payment methods — coming soon')">
+                <div class="pr-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 9.5h19M6 15h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div class="pr-label">Payment methods</div>
+                <div class="pr-chev"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prof-group">
+            <div class="prof-group-lbl">Preferences</div>
+            <div class="prof-menu">
+              <div class="prof-row" onclick="mobToast('Notifications — coming soon')">
+                <div class="pr-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.7 21a2 2 0 0 1-3.4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div class="pr-label">Notifications</div>
+                <div class="pr-chev"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="prof-row" onclick="mobToast('Privacy &amp; security — coming soon')">
+                <div class="pr-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+                <div class="pr-label">Privacy &amp; security</div>
+                <div class="pr-chev"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prof-group">
+            <div class="prof-group-lbl">Support</div>
+            <div class="prof-menu">
+              <div class="prof-row" onclick="mobToast('Help &amp; support — coming soon')">
+                <div class="pr-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1.9-1.1 1.7M12 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="pr-label">Help &amp; support</div>
+                <div class="pr-chev"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="prof-row" onclick="mobToast('About MediConnect — coming soon')">
+                <div class="pr-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 7.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div class="pr-label">About MediConnect</div>
+                <div class="pr-chev"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="prof-logout" onclick="mobLogout()">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Log out
+          </button>
+          <div class="prof-version">MediConnect · v1.0.0 (Prototype)</div>
+        </div>
+      </div>
+
+      <!-- SEARCH — Doctors List -->
+      <div class="mob-screen ms-hidden-right" id="ms-search">
+        <div class="prof-top">
+          <h2>Doctors List</h2>
+          <div class="mob-icon-btn" onclick="mobToast('Sort &amp; options — coming soon')">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg>
+          </div>
+        </div>
+        <div class="mob-scroll">
+          <div class="search-row">
+            <div class="dsearch">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Search doctors, specialties…
+            </div>
+            <button class="filter-btn" onclick="mobToast('Filters — coming soon')" aria-label="Filters">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h11M19 7h1M4 12h1M9 12h11M4 17h7M15 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="7" r="2.2" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="12" r="2.2" stroke="currentColor" stroke-width="1.8"/><circle cx="13" cy="17" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>
+            </button>
+          </div>
+          <div class="cat-row">
+            <div class="cat-chip cc-active" onclick="selectCat(this)">All</div>
+            <div class="cat-chip" onclick="selectCat(this)">General</div>
+            <div class="cat-chip" onclick="selectCat(this)">Cardiologist</div>
+            <div class="cat-chip" onclick="selectCat(this)">Endocrinology</div>
+            <div class="cat-chip" onclick="selectCat(this)">Skin</div>
+          </div>
+          <div class="doc-grid">
+            <div class="doc-card" onclick="selectDoctor('Dr. Loring Leclair','General Practice','52')">
+              <div class="doc-photo"><img src="../1.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.3</span></div>
+              <div class="doc-card-name">Dr. Loring Leclair</div>
+              <div class="doc-card-spec">General Practice</div>
+              <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. Loring Leclair','General Practice','52')">Consult Now</button>
+            </div>
+            <div class="doc-card" onclick="selectDoctor('Dr. Iva Pelland','General Physician','45')">
+              <div class="doc-photo"><img src="../6.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 3.5</span></div>
+              <div class="doc-card-name">Dr. Iva Pelland</div>
+              <div class="doc-card-spec">General Physician</div>
+              <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. Iva Pelland','General Physician','45')">Consult Now</button>
+            </div>
+            <div class="doc-card" onclick="selectDoctor('Dr. Vedette Gadbois','Endocrinologist','49')">
+              <div class="doc-photo"><img src="../2.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.4</span></div>
+              <div class="doc-card-name">Dr. Vedette Gadbois</div>
+              <div class="doc-card-spec">Endocrinologist</div>
+              <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. Vedette Gadbois','Endocrinologist','49')">Consult Now</button>
+            </div>
+            <div class="doc-card" onclick="selectDoctor('Dr. Guy Rouze','Cardiologist','60')">
+              <div class="doc-photo"><img src="../5.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.5</span></div>
+              <div class="doc-card-name">Dr. Guy Rouze</div>
+              <div class="doc-card-spec">Cardiologist</div>
+              <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. Guy Rouze','Cardiologist','60')">Consult Now</button>
+            </div>
+            <div class="doc-card" onclick="selectDoctor('Dr. A. Kumar','General Practice','33')">
+              <div class="doc-photo"><img src="../4.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.9</span></div>
+              <div class="doc-card-name">Dr. A. Kumar</div>
+              <div class="doc-card-spec">General Practice</div>
+              <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. A. Kumar','General Practice','33')">Consult Now</button>
+            </div>
+            <div class="doc-card" onclick="selectDoctor('Dr. Sarah Mehta','Dermatologist','16')">
+              <div class="doc-photo"><img src="../3.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.8</span></div>
+              <div class="doc-card-name">Dr. Sarah Mehta</div>
+              <div class="doc-card-spec">Dermatologist</div>
+              <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. Sarah Mehta','Dermatologist','16')">Consult Now</button>
+            </div>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+      </div>
+
+      <!-- MY BOOKINGS -->
+      <div class="mob-screen ms-hidden-right" id="ms-bookings">
+        <div class="prof-top"><h2>My Bookings</h2></div>
+        <div class="mob-scroll">
+          <div class="bk-sec-lbl">Upcoming</div>
+
+          <div class="booking-card">
+            <div class="bk-top">
+              <div class="bk-av"><img src="../4.png" alt=""></div>
+              <div style="flex:1;min-width:0;">
+                <div class="bk-name">Dr. A. Kumar</div>
+                <div class="bk-spec">General Practice · Telehealth</div>
+              </div>
+              <span class="bk-status bks-confirmed">Confirmed</span>
+            </div>
+            <div class="bk-meta">
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Tue 17 Jun</span>
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 10:00 AM</span>
+            </div>
+            <div class="bk-actions">
+              <button class="bk-btn primary" onclick="showMobScreen('video')"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="m15.5 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg> Join</button>
+              <button class="bk-btn ghost" onclick="mobToast('Reschedule — coming soon')">Reschedule</button>
+            </div>
+          </div>
+
+          <div class="booking-card">
+            <div class="bk-top">
+              <div class="bk-av"><img src="../3.png" alt=""></div>
+              <div style="flex:1;min-width:0;">
+                <div class="bk-name">Dr. Sarah Mehta</div>
+                <div class="bk-spec">Endocrinology · Telehealth</div>
+              </div>
+              <span class="bk-status bks-confirmed">Confirmed</span>
+            </div>
+            <div class="bk-meta">
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Mon 24 Jun</span>
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 2:30 PM</span>
+            </div>
+            <div class="bk-actions">
+              <button class="bk-btn primary" onclick="mobToast('Consult opens at appointment time')"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="m15.5 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg> Join</button>
+              <button class="bk-btn ghost" onclick="mobToast('Reschedule — coming soon')">Reschedule</button>
+            </div>
+          </div>
+
+          <div class="bk-sec-lbl">Past</div>
+
+          <div class="booking-card">
+            <div class="bk-top">
+              <div class="bk-av"><img src="../5.png" alt=""></div>
+              <div style="flex:1;min-width:0;">
+                <div class="bk-name">Dr. Guy Rouze</div>
+                <div class="bk-spec">Cardiology · Telehealth</div>
+              </div>
+              <span class="bk-status bks-completed">Completed</span>
+            </div>
+            <div class="bk-meta">
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> 02 Jun</span>
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 9:00 AM</span>
+            </div>
+            <div class="bk-actions">
+              <button class="bk-btn ghost" onclick="showMobScreen('records')">View summary</button>
+              <button class="bk-btn ghost" onclick="selectDoctor('Dr. Guy Rouze','Cardiologist','60')">Book again</button>
+            </div>
+          </div>
+
+          <div class="booking-card">
+            <div class="bk-top">
+              <div class="bk-av"><img src="../6.png" alt=""></div>
+              <div style="flex:1;min-width:0;">
+                <div class="bk-name">Dr. Iva Pelland</div>
+                <div class="bk-spec">General Physician · Phone</div>
+              </div>
+              <span class="bk-status bks-completed">Completed</span>
+            </div>
+            <div class="bk-meta">
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> 21 May</span>
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 11:00 AM</span>
+            </div>
+            <div class="bk-actions">
+              <button class="bk-btn ghost" onclick="showMobScreen('records')">View summary</button>
+              <button class="bk-btn ghost" onclick="selectDoctor('Dr. Iva Pelland','General Physician','45')">Book again</button>
+            </div>
+          </div>
+          <div style="height:16px;"></div>
+        </div>
+      </div>
+
+      <!-- ══════ SPLASH ══════ -->
+      <div class="auth-screen aus-active" id="ms-splash">
+        <div class="splash-mark">
+          <svg width="118" height="118" viewBox="0 0 100 100" fill="none"><rect x="35" y="11" width="30" height="78" rx="15" stroke="#fff" stroke-width="9"/><rect x="11" y="35" width="78" height="30" rx="15" stroke="#fff" stroke-width="9"/><circle cx="82" cy="18" r="5.5" fill="#fff"/><circle cx="18" cy="82" r="5.5" fill="#fff"/></svg>
+        </div>
+      </div>
+
+      <!-- ══════ LANDING / ONBOARDING ══════ -->
+      <div class="auth-screen" id="ms-landing">
+        <div class="landing-top">
+          <div class="landing-pill lp-1">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            Video consults
+          </div>
+          <div class="landing-pill lp-2">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Bulk-billed
+          </div>
+          <div class="landing-pill lp-3">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="13" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h5M8 12h5M8 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            e-Scripts
+          </div>
+        </div>
+        <div class="landing-content">
+          <h1 class="landing-title">Healthcare,<br>reimagined</h1>
+          <p class="landing-sub">See an Australian GP by video, get scripts and referrals, and view your results — all from your phone, bulk-billed where you're eligible.</p>
+          <button class="auth-btn" onclick="authGo('welcome')">
+            Continue
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ══════ WELCOME / SIGN-UP ══════ -->
+      <div class="auth-screen" id="ms-welcome">
+        <div class="auth-body">
+          <div class="auth-eyebrow">Get started</div>
+          <h1 class="auth-title" id="welcome-title">Create your account</h1>
+          <p class="auth-sub" id="welcome-sub">Book GP video consults, manage your scripts and see your results — bulk-billed where you're eligible.</p>
+
+          <div class="social-row">
+            <button class="social-btn" onclick="authSocial('Google')">
+              <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.52 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.57-5.17 3.57-8.87Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.76-2.11-6.7-4.94H1.29v3.09A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.31a7.2 7.2 0 0 1 0-4.62V6.6H1.29a12 12 0 0 0 0 10.8l4.01-3.09Z"/><path fill="#EA4335" d="M12 4.74c1.76 0 3.34.6 4.59 1.79l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.6l4.01 3.09C6.24 6.85 8.88 4.74 12 4.74Z"/></svg>
+              Continue with Google
+            </button>
+            <button class="social-btn" onclick="authSocial('Facebook')">
+              <svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.51c-1.49 0-1.96.93-1.96 1.87V12h3.33l-.53 3.47h-2.8v8.38A12 12 0 0 0 24 12Z"/></svg>
+              Continue with Facebook
+            </button>
+          </div>
+
+          <div class="auth-or">or with mobile</div>
+
+          <div class="field-group" id="name-field">
+            <div class="field-lbl">Full name</div>
+            <input id="name-input" class="text-field" type="text" autocomplete="name" placeholder="e.g. Maria Rodriguez">
+          </div>
+
+          <div class="field-group">
+            <div class="field-lbl">Mobile number</div>
+            <div class="phone-field">
+              <span class="pf-cc">
+                <span class="pf-flag">🇦🇺</span> +61
+              </span>
+              <input id="phone-input" type="tel" inputmode="numeric" placeholder="412 345 678" oninput="formatAuInput(this)">
+            </div>
+          </div>
+
+          <button class="auth-btn" id="welcome-cta" onclick="authPhoneContinue()">
+            <span id="welcome-cta-label">Continue</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <p class="auth-legal">We'll text you a verification code. By continuing you agree to our <a href="#" onclick="mobToast('Terms — coming soon');return false;">Terms</a> &amp; <a href="#" onclick="mobToast('Privacy — coming soon');return false;">Privacy Policy</a>.</p>
+
+          <div class="auth-switch">
+            <span id="switch-q">Already have an account?</span>
+            <button id="switch-a" onclick="toggleAuthMode()">Log in</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════ VERIFY — OTP ══════ -->
+      <div class="auth-screen" id="ms-otp">
+        <div class="auth-body">
+          <button class="auth-back" onclick="authGo('welcome')" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="auth-eyebrow">Verify</div>
+          <h1 class="auth-title">Enter your code</h1>
+          <p class="auth-sub">We sent a 6-digit code to <span class="otp-phone" id="otp-phone-label">+61 412 345 678</span>. Enter it below to continue — no password needed.</p>
+
+          <div class="otp-row" id="otp-mobile"></div>
+
+          <div class="otp-aux">
+            <span></span>
+            <span class="otp-resend" id="mob-resend">Resend in 0:30</span>
+          </div>
+
+          <button class="auth-btn" id="otp-verify" onclick="verifyOtp()" disabled>
+            Verify &amp; continue
+          </button>
+
+          <p class="otp-demo">Demo prototype — enter any 6 digits to continue.</p>
         </div>
       </div>
 
     </div><!-- /phone-screens -->
 
     <!-- Bottom nav -->
-    <div class="phone-nav">
+    <div class="phone-nav" id="phoneNav" style="display:none;">
       <div class="nav-t nt-active" id="nav-home" onclick="showMobScreen('home')">
-        <div class="nt-icon">🏠</div>
-        <div class="nt-lbl">Home</div>
-        <div class="nt-dot"></div>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 11 12 4l9 7M5 9.5V20h5v-5h4v5h5V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nt-lbl">Home</span>
       </div>
-      <div class="nav-t" id="nav-book" onclick="showMobScreen('book')">
-        <div class="nt-icon">📅</div>
-        <div class="nt-lbl">Book</div>
+      <div class="nav-t" id="nav-search" onclick="showMobScreen('search')">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="nt-lbl">Search</span>
+      </div>
+      <div class="nav-t" id="nav-bookings" onclick="showMobScreen('bookings')">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="nt-lbl">Bookings</span>
       </div>
       <div class="nav-t" id="nav-records" onclick="showMobScreen('records')">
-        <div class="nt-icon">📋</div>
-        <div class="nt-lbl">Records</div>
+        <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="nt-lbl">Records</span>
       </div>
-      <div class="nav-t" onclick="mobToast('Scripts — Phase 2')">
-        <div class="nt-icon">💊</div>
-        <div class="nt-lbl">Scripts</div>
-      </div>
-      <div class="nav-t" onclick="mobToast('Profile — Phase 2')">
-        <div class="nt-icon">👤</div>
-        <div class="nt-lbl">Profile</div>
+      <div class="nav-t" id="nav-profile" onclick="showMobScreen('profile')">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="nt-lbl">Profile</span>
       </div>
     </div>
+    <div id="toast"></div>
   </div><!-- /phone-shell -->
 </div><!-- /app-view -->
-<div id="toast"></div>
 <script>
 /* ─── STATE ─── */
 let currentMobScreen = 'home';
@@ -562,26 +1290,31 @@ function switchToLauncher() {
 }
 
 /* ─── MOBILE NAV ─── */
-const mobScreenOrder = ['home','book','records','video'];
+const mobScreenOrder = ['home','search','bookings','records','profile','book','video'];
 function showMobScreen(name) {
   const prev = currentMobScreen;
-  const screens = document.querySelectorAll('.mob-screen');
-  screens.forEach(s => {
-    s.classList.remove('ms-active','ms-hidden-right','ms-hidden-left');
-  });
   const prevIdx = mobScreenOrder.indexOf(prev);
   const nextIdx = mobScreenOrder.indexOf(name);
   const dir = nextIdx >= prevIdx ? 'right' : 'left';
-  document.getElementById('ms-' + prev).classList.add(dir === 'right' ? 'ms-hidden-left' : 'ms-hidden-right');
-  document.getElementById('ms-' + name).classList.add('ms-active');
+  // every screen gets exactly one state class so none is ever left visible on top
+  document.querySelectorAll('.mob-screen').forEach(s => {
+    s.classList.remove('ms-active','ms-hidden-right','ms-hidden-left');
+    if (s.id === 'ms-' + name) {
+      s.classList.add('ms-active');
+    } else if (s.id === 'ms-' + prev && prev !== name) {
+      s.classList.add(dir === 'right' ? 'ms-hidden-left' : 'ms-hidden-right');
+    } else {
+      s.classList.add('ms-hidden-right');
+    }
+  });
   currentMobScreen = name;
 
-  // update nav dots
-  document.querySelectorAll('.nav-t').forEach(t => { t.classList.remove('nt-active'); t.innerHTML = t.innerHTML.replace(/<div class="nt-dot"><\/div>/g,''); });
-  const navMap = { home: 'nav-home', book: 'nav-book', records: 'nav-records' };
+  // update nav active state
+  document.querySelectorAll('.nav-t').forEach(t => t.classList.remove('nt-active'));
+  const navMap = { home: 'nav-home', search: 'nav-search', bookings: 'nav-bookings', records: 'nav-records', profile: 'nav-profile', book: 'nav-search' };
   if (navMap[name]) {
     const navEl = document.getElementById(navMap[name]);
-    if (navEl) { navEl.classList.add('nt-active'); navEl.innerHTML += '<div class="nt-dot"></div>'; }
+    if (navEl) navEl.classList.add('nt-active');
   }
 
   if (name === 'video') startTimer();
@@ -596,19 +1329,40 @@ function startTimer() {
     const m = String(Math.floor(timerSecs/60)).padStart(2,'0');
     const s = String(timerSecs%60).padStart(2,'0');
     const el = document.getElementById('consult-timer');
-    if (el) el.textContent = '⏱ ' + m + ':' + s;
+    if (el) el.textContent = m + ':' + s;
   }, 1000);
 }
 function stopTimer() {
   clearInterval(timerInterval);
   timerInterval = null;
   const el = document.getElementById('consult-timer');
-  if (el) el.textContent = '⏱ 00:00';
+  if (el) el.textContent = '00:00';
 }
 function endConsult() {
   stopTimer();
   mobToast('Consult ended · AI Scribe drafting your notes…');
   setTimeout(() => showMobScreen('home'), 1200);
+}
+
+/* ─── SEARCH → DOCTOR ─── */
+function selectCat(el) {
+  el.closest('.cat-row').querySelectorAll('.cat-chip').forEach(c => c.classList.remove('cc-active'));
+  el.classList.add('cc-active');
+}
+const docPhotos = {
+  '33': '4.png',
+  '16': '3.png',
+  '60': '5.png',
+  '45': '6.png',
+  '52': '1.png',
+  '49': '2.png'
+};
+function selectDoctor(name, spec, img) {
+  document.getElementById('book-doc-name').textContent = name;
+  document.getElementById('book-doc-spec').textContent = 'MBBS, FRACGP · ' + spec;
+  document.getElementById('book-doc-av').src = '../' + (docPhotos[img] || '4.png');
+  document.getElementById('bs-doctor').textContent = name;
+  showMobScreen('book');
 }
 
 /* ─── BOOKING ─── */
@@ -643,6 +1397,132 @@ function toast(msg) {
 
 /* ─── TOAST (mobile — same element) ─── */
 function mobToast(msg) { toast(msg); }
+
+/* ═══════════════════════════════════════
+   AUTH FLOW  (splash · welcome · otp)
+═══════════════════════════════════════ */
+let authMode = 'signup';
+
+function authGo(name) {
+  document.querySelectorAll('.auth-screen').forEach(s => s.classList.remove('aus-active'));
+  document.getElementById('ms-' + name).classList.add('aus-active');
+}
+
+function setAuthMode(m) {
+  authMode = m;
+  const signup = m === 'signup';
+  document.getElementById('welcome-title').textContent = signup ? 'Create your account' : 'Welcome back';
+  document.getElementById('welcome-sub').textContent = signup
+    ? "Book GP video consults, manage your scripts and see your results — bulk-billed where you're eligible."
+    : 'Sign in to MediConnect to pick up your appointments, scripts and results.';
+  document.getElementById('welcome-cta-label').textContent = signup ? 'Continue' : 'Log in';
+  document.getElementById('switch-q').textContent = signup ? 'Already have an account?' : 'New to MediConnect?';
+  document.getElementById('switch-a').textContent = signup ? 'Log in' : 'Create account';
+  document.getElementById('name-field').style.display = signup ? 'block' : 'none';
+}
+function toggleAuthMode() { setAuthMode(authMode === 'signup' ? 'login' : 'signup'); }
+
+function authSocial(provider) {
+  mobToast('Connecting to ' + provider + '…');
+  setTimeout(finishAuth, 1100);
+}
+
+/* AU mobile formatting → 4xx xxx xxx */
+function formatAuPhone(d) {
+  d = d.replace(/\D/g, '').slice(0, 9);
+  const p = [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean);
+  return p.join(' ');
+}
+function formatAuInput(el) {
+  el.value = formatAuPhone(el.value);
+}
+
+function authPhoneContinue() {
+  if (authMode === 'signup' && document.getElementById('name-input').value.trim().length < 2) {
+    mobToast('Please enter your name'); return;
+  }
+  const digits = document.getElementById('phone-input').value.replace(/\D/g, '');
+  if (digits.length < 9) { mobToast('Enter a valid mobile number'); return; }
+  document.getElementById('otp-phone-label').textContent = '+61 ' + formatAuPhone(digits);
+  authGo('otp');
+  startMobResend();
+  setTimeout(() => { const f = document.querySelector('#otp-mobile .otp-box'); if (f) f.focus(); }, 450);
+}
+
+function verifyOtp() {
+  mobToast('✓ Verified — welcome, Maria');
+  setTimeout(finishAuth, 600);
+}
+
+function finishAuth() {
+  document.querySelectorAll('.auth-screen').forEach(s => s.classList.remove('aus-active'));
+  document.getElementById('phoneNav').style.display = 'flex';
+  showMobScreen('home');
+}
+
+function mobLogout() {
+  // reset to home underneath, hide nav, return to the login screen
+  showMobScreen('home');
+  document.getElementById('phoneNav').style.display = 'none';
+  document.querySelectorAll('#otp-mobile .otp-box').forEach(b => { b.value = ''; b.classList.remove('filled'); });
+  document.getElementById('otp-verify').disabled = true;
+  setAuthMode('login');
+  authGo('welcome');
+  mobToast('Logged out');
+}
+
+/* OTP component */
+function buildOtp(containerId, onComplete) {
+  const wrap = document.getElementById(containerId);
+  wrap.innerHTML = '';
+  const boxes = [];
+  for (let i = 0; i < 6; i++) {
+    const inp = document.createElement('input');
+    inp.className = 'otp-box'; inp.type = 'text'; inp.inputMode = 'numeric'; inp.maxLength = 1;
+    inp.setAttribute('aria-label', 'Digit ' + (i + 1));
+    boxes.push(inp); wrap.appendChild(inp);
+    inp.addEventListener('input', () => {
+      inp.value = inp.value.replace(/\D/g, '');
+      inp.classList.toggle('filled', !!inp.value);
+      if (inp.value && i < 5) boxes[i + 1].focus();
+      onComplete(boxes.every(b => b.value));
+    });
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !inp.value && i > 0) { boxes[i - 1].focus(); boxes[i - 1].value = ''; boxes[i - 1].classList.remove('filled'); onComplete(false); }
+    });
+    inp.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const digits = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6).split('');
+      digits.forEach((d, k) => { if (boxes[k]) { boxes[k].value = d; boxes[k].classList.add('filled'); } });
+      boxes[Math.min(digits.length, 5)].focus();
+      onComplete(boxes.every(b => b.value));
+    });
+  }
+}
+buildOtp('otp-mobile', (done) => { document.getElementById('otp-verify').disabled = !done; });
+
+/* Resend countdown */
+let mobResendTimer = null;
+function startMobResend() {
+  const el = document.getElementById('mob-resend');
+  let t = 30; el.className = 'otp-resend'; el.onclick = null;
+  el.textContent = 'Resend in 0:' + String(t).padStart(2, '0');
+  clearInterval(mobResendTimer);
+  mobResendTimer = setInterval(() => {
+    t--;
+    if (t <= 0) {
+      clearInterval(mobResendTimer);
+      el.className = 'otp-resend ready'; el.textContent = 'Resend code';
+      el.onclick = () => { startMobResend(); mobToast('New code sent'); };
+    } else {
+      el.textContent = 'Resend in 0:' + String(t).padStart(2, '0');
+    }
+  }, 1000);
+}
+
+/* Boot into splash → landing → sign in */
+setAuthMode('login');
+setTimeout(() => authGo('landing'), 1900);
 </script>
 </body>
 </html>

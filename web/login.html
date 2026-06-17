@@ -14,8 +14,8 @@
   --navy:       #0C1829;
   --navy-mid:   #132238;
   --navy-soft:  #1A3360;
-  --blue:       #1B6FD4;
-  --blue-light: #2E8FEE;
+  --blue:       #1F73AE;
+  --blue-light: #2E93D2;
   --blue-pale:  #E6F1FC;
   --teal:       #0EA47A;
   --teal-pale:  #E4F5EF;
@@ -29,11 +29,11 @@
   --ink-soft:   #6B7280;
   --muted:      #9AA4B2;
   --border:     #E5E9EF;
-  --shadow-glow: 0 10px 26px rgba(27,111,212,.38);
+  --shadow-glow: 0 10px 26px rgba(31,115,174,.38);
   --r-md: 14px;
   --r-lg: 18px;
   --r-xl: 24px;
-  --grad-brand: linear-gradient(135deg, #2E8FEE 0%, #1B6FD4 100%);
+  --grad-brand: linear-gradient(135deg, #2E93D2 0%, #18568A 100%);
 
   /* Glass */
   --glass-strong: rgba(255,255,255,.72);
@@ -57,7 +57,7 @@ svg { display: block; }
 .brand-panel {
   width: 46%; max-width: 620px; min-width: 420px;
   background:
-    radial-gradient(820px 520px at 18% 8%, rgba(46,143,238,.30), transparent 58%),
+    radial-gradient(820px 520px at 18% 8%, rgba(46,147,210,.30), transparent 58%),
     radial-gradient(700px 640px at 100% 100%, rgba(14,164,122,.22), transparent 55%),
     linear-gradient(180deg, #0C1829 0%, #0E1D33 55%, #112641 100%);
   color: white; padding: 48px 52px; display: flex; flex-direction: column;
@@ -94,7 +94,7 @@ svg { display: block; }
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 32px;
   background:
     radial-gradient(620px 440px at 82% 6%, rgba(99,102,241,.16), transparent 60%),
-    radial-gradient(560px 540px at 8% 104%, rgba(46,143,238,.14), transparent 55%),
+    radial-gradient(560px 540px at 8% 104%, rgba(46,147,210,.14), transparent 55%),
     linear-gradient(158deg, #EEF1F7 0%, #E7EBF3 100%);
 }
 .form-col {
@@ -126,12 +126,12 @@ svg { display: block; }
 }
 .tf { font-size: 15px; }
 .tf::placeholder { color: var(--muted); }
-.tf:focus { background: rgba(255,255,255,.92); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(27,111,212,.14); }
+.tf:focus { background: rgba(255,255,255,.92); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(31,115,174,.14); }
 .tf.mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase; }
 .tf.mono::placeholder { letter-spacing: .5px; }
 
 .tf-phone { display: flex; align-items: center; background: var(--field-glass); border: 1.5px solid var(--field-border); border-radius: var(--r-md); padding: 0 18px; transition: background .15s, border-color .15s, box-shadow .15s; }
-.tf-phone:focus-within { background: rgba(255,255,255,.92); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(27,111,212,.14); }
+.tf-phone:focus-within { background: rgba(255,255,255,.92); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(31,115,174,.14); }
 .tf-phone .pf { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-mid); font-weight: 600; font-size: 14.5px; margin-right: 10px; padding-right: 10px; border-right: 1px solid var(--field-border); }
 .tf-phone .pf .flag { font-size: 16px; line-height: 1; }
 .tf-phone input { flex: 1; border: none; background: none; outline: none; padding: 16px 0; font-size: 15px; font-family: inherit; color: var(--ink); }
@@ -146,9 +146,9 @@ svg { display: block; }
   font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: white;
   background: var(--grad-brand); transition: filter .15s, transform .12s, box-shadow .15s;
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  box-shadow: 0 6px 18px rgba(27,111,212,.34), 0 1px 0 rgba(255,255,255,.25) inset;
+  box-shadow: 0 6px 18px rgba(31,115,174,.34), 0 1px 0 rgba(255,255,255,.25) inset;
 }
-.btn:hover { filter: brightness(1.05); box-shadow: 0 10px 26px rgba(27,111,212,.46), 0 1px 0 rgba(255,255,255,.3) inset; transform: translateY(-1px); }
+.btn:hover { filter: brightness(1.05); box-shadow: 0 10px 26px rgba(31,115,174,.46), 0 1px 0 rgba(255,255,255,.3) inset; transform: translateY(-1px); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
 
@@ -162,7 +162,7 @@ svg { display: block; }
   border-radius: var(--r-md); font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600;
   color: var(--ink); outline: none; transition: background .15s, border-color .15s, box-shadow .15s;
 }
-.otp-box:focus { background: rgba(255,255,255,.92); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(27,111,212,.14); }
+.otp-box:focus { background: rgba(255,255,255,.92); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(31,115,174,.14); }
 .otp-box.filled { border-color: var(--blue); background: rgba(255,255,255,.92); }
 .otp-aux { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
 .checkbox { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; color: var(--ink-mid); font-weight: 500; }
@@ -218,7 +218,7 @@ svg { display: block; }
   <!-- ══════ BRAND PANEL (left) — unchanged ══════ -->
   <aside class="brand-panel">
     <div class="bp-logo">
-      <div class="bp-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></div>
+      <div class="bp-mark"><svg width="24" height="24" viewBox="0 0 100 100" fill="none"><rect x="35" y="11" width="30" height="78" rx="15" stroke="#fff" stroke-width="9"/><rect x="11" y="35" width="78" height="30" rx="15" stroke="#fff" stroke-width="9"/><circle cx="82" cy="18" r="5.5" fill="#fff"/><circle cx="18" cy="82" r="5.5" fill="#fff"/></svg></div>
       <div>
         <div class="bp-logo-name">MediConnect</div>
         <div class="bp-logo-sub">Provider Portal</div>
@@ -251,7 +251,7 @@ svg { display: block; }
     <div class="form-col">
 
       <div class="mini-brand">
-        <div class="bp-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></div>
+        <div class="bp-mark"><svg width="20" height="20" viewBox="0 0 100 100" fill="none"><rect x="35" y="11" width="30" height="78" rx="15" stroke="#fff" stroke-width="9"/><rect x="11" y="35" width="78" height="30" rx="15" stroke="#fff" stroke-width="9"/><circle cx="82" cy="18" r="5.5" fill="#fff"/><circle cx="18" cy="82" r="5.5" fill="#fff"/></svg></div>
         <div>
           <div class="bp-logo-name">MediConnect</div>
           <div class="bp-logo-sub">Provider Portal</div>

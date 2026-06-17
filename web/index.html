@@ -12,9 +12,9 @@
 ═══════════════════════════════════════ */
 :root {
   /* brand */
-  --blue:#1B6FD4; --blue-light:#2E8FEE; --teal:#0EA47A; --amber:#D97706; --violet:#6D5BE0; --red:#DC2626;
+  --blue:#1F73AE; --blue-light:#2E93D2; --teal:#0EA47A; --amber:#D97706; --violet:#6D5BE0; --red:#DC2626;
   /* translucent tints — adapt to either theme */
-  --blue-pale:rgba(27,111,212,.12); --teal-pale:rgba(14,164,122,.14);
+  --blue-pale:rgba(31,115,174,.12); --teal-pale:rgba(14,164,122,.14);
   --amber-pale:rgba(217,119,6,.15); --violet-pale:rgba(109,91,224,.15); --red-pale:rgba(220,38,38,.13);
 
   /* semantic — LIGHT (default) */
@@ -22,7 +22,7 @@
   --surface:rgba(255,255,255,.62); --surface-solid:#FFFFFF; --soft-fill:#F1F4F8;
   --sidebar-bg:rgba(255,255,255,.74); --topbar-bg:rgba(255,255,255,.72);
   --hair:#E9EBF2; --glass-border:rgba(255,255,255,.75);
-  --nav-hover:rgba(15,20,36,.05); --nav-active-bg:rgba(27,111,212,.12); --nav-active-fg:#1B6FD4;
+  --nav-hover:rgba(15,20,36,.05); --nav-active-bg:rgba(31,115,174,.12); --nav-active-fg:#1F73AE;
   --shadow-card:0 16px 40px rgba(20,30,70,.07); --shadow-hover:0 22px 50px rgba(20,30,70,.10);
 
   /* legacy aliases (used in CSS + inline styles) — resolve through semantic tokens */
@@ -30,7 +30,7 @@
   --white:var(--surface-solid); --border:var(--hair); --slate:var(--soft-fill);
   --navy:#0C1829; --navy-soft:#1A3360;
   --glass:var(--surface); --glass-strong:var(--surface); --glass-blur:saturate(180%) blur(20px);
-  --grad-brand:linear-gradient(135deg,#2E8FEE 0%,#1B6FD4 100%);
+  --grad-brand:linear-gradient(135deg,#2E93D2 0%,#18568A 100%);
   --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:24px;
 }
 [data-theme="dark"] {
@@ -38,7 +38,7 @@
   --surface:rgba(30,38,64,.55); --surface-solid:#19203A; --soft-fill:rgba(255,255,255,.05);
   --sidebar-bg:rgba(13,18,34,.82); --topbar-bg:rgba(13,18,34,.55);
   --hair:rgba(255,255,255,.09); --glass-border:rgba(255,255,255,.10);
-  --nav-hover:rgba(255,255,255,.06); --nav-active-bg:rgba(46,143,238,.20); --nav-active-fg:#86B9FF;
+  --nav-hover:rgba(255,255,255,.06); --nav-active-bg:rgba(46,147,210,.20); --nav-active-fg:#86B9FF;
   --shadow-card:0 16px 40px rgba(0,0,0,.38); --shadow-hover:0 22px 50px rgba(0,0,0,.46);
 }
 
@@ -64,20 +64,20 @@ svg { display: block; }
 #portal {
   flex-direction: row; height: 100vh; overflow: hidden;
   background:
-    radial-gradient(1200px 620px at 10% -12%, rgba(46,143,238,.18), transparent 60%),
+    radial-gradient(1200px 620px at 10% -12%, rgba(46,147,210,.18), transparent 60%),
     radial-gradient(1000px 560px at 102% 2%,  rgba(109,91,224,.16), transparent 55%),
     linear-gradient(168deg, #EEF0FB 0%, #E7EAF6 100%);
 }
 [data-theme="dark"] #portal {
   background:
-    radial-gradient(1200px 620px at 10% -12%, rgba(46,143,238,.16), transparent 60%),
+    radial-gradient(1200px 620px at 10% -12%, rgba(46,147,210,.16), transparent 60%),
     radial-gradient(1000px 560px at 102% 2%,  rgba(109,91,224,.18), transparent 55%),
     linear-gradient(168deg, #0B1020 0%, #0E1530 100%);
 }
 
 /* Sidebar — light, Re.trading style */
 .p-sidebar {
-  width: 224px; min-width: 224px; display: flex; flex-direction: column;
+  width: 264px; min-width: 264px; display: flex; flex-direction: column;
   height: 100vh; overflow-y: auto; overflow-x: hidden;
   background: var(--sidebar-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
   border-right: 1px solid var(--hair);
@@ -101,6 +101,7 @@ svg { display: block; }
 .p-nav-item .ni svg { width: 18px; height: 18px; }
 .p-badge { margin-left: auto; background: var(--blue); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
 .p-badge.amber { background: var(--amber); }
+.p-badge.soon { background: none; color: var(--text-soft); border: 1px solid var(--hair); font-weight: 600; font-size: 9px; letter-spacing: .3px; text-transform: uppercase; }
 
 .p-nav-bottom { margin-top: auto; padding: 6px 0; }
 .p-nav-item.danger { color: var(--red); }
@@ -134,14 +135,14 @@ svg { display: block; }
 .ts-thumb svg { width: 13px; height: 13px; }
 [data-theme="dark"] .theme-switch { background: var(--navy-soft); }
 [data-theme="dark"] .ts-thumb { transform: translateX(24px); }
-.p-search { display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(46,143,238,.14), rgba(27,111,212,.06)); border: 1px solid rgba(27,111,212,.22); border-radius: var(--r-sm); padding: 10px 16px; font-size: 13.5px; color: var(--text-soft); width: 460px; cursor: pointer; transition: box-shadow .15s, border-color .15s; box-shadow: 0 4px 14px rgba(27,111,212,.10); }
+.p-search { display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(46,147,210,.14), rgba(31,115,174,.06)); border: 1px solid rgba(31,115,174,.22); border-radius: var(--r-sm); padding: 10px 16px; font-size: 13.5px; color: var(--text-soft); width: 460px; cursor: pointer; transition: box-shadow .15s, border-color .15s; box-shadow: 0 4px 14px rgba(31,115,174,.10); }
 .p-search svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--blue); }
-.p-search:hover { border-color: var(--blue); box-shadow: 0 8px 22px rgba(27,111,212,.20); }
+.p-search:hover { border-color: var(--blue); box-shadow: 0 8px 22px rgba(31,115,174,.20); }
 .p-btn { padding: 8px 15px; border-radius: var(--r-sm); border: 1px solid var(--hair); background: linear-gradient(180deg, var(--surface-solid), var(--soft-fill)); font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-soft); font-family: inherit; transition: all .15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; box-shadow: 0 2px 5px rgba(20,30,70,.08), 0 1px 0 rgba(255,255,255,.5) inset; }
 .p-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-.p-btn:hover { color: var(--text); border-color: var(--blue); box-shadow: 0 4px 12px rgba(20,30,70,.12), 0 0 0 3px rgba(27,111,212,.10); transform: translateY(-1px); }
-.p-btn.primary { background: var(--grad-brand); color: white; border-color: transparent; box-shadow: 0 6px 18px rgba(27,111,212,.34), 0 1px 0 rgba(255,255,255,.25) inset; }
-.p-btn.primary:hover { background: var(--grad-brand); filter: brightness(1.05); color: white; box-shadow: 0 10px 26px rgba(27,111,212,.46), 0 0 0 3px rgba(27,111,212,.16), 0 1px 0 rgba(255,255,255,.3) inset; transform: translateY(-1px); }
+.p-btn:hover { color: var(--text); border-color: var(--blue); box-shadow: 0 4px 12px rgba(20,30,70,.12), 0 0 0 3px rgba(31,115,174,.10); transform: translateY(-1px); }
+.p-btn.primary { background: var(--grad-brand); color: white; border-color: transparent; box-shadow: 0 6px 18px rgba(31,115,174,.34), 0 1px 0 rgba(255,255,255,.25) inset; }
+.p-btn.primary:hover { background: var(--grad-brand); filter: brightness(1.05); color: white; box-shadow: 0 10px 26px rgba(31,115,174,.46), 0 0 0 3px rgba(31,115,174,.16), 0 1px 0 rgba(255,255,255,.3) inset; transform: translateY(-1px); }
 
 .p-content { flex: 1; overflow-y: auto; padding: 26px 28px; display: flex; flex-direction: column; gap: 30px; }
 .p-content::-webkit-scrollbar { width: 4px; }
@@ -204,8 +205,8 @@ svg { display: block; }
 .appt-btn-s { padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; border: 1px solid var(--hair); background: linear-gradient(180deg, var(--surface-solid), var(--soft-fill)); cursor: pointer; font-family: inherit; transition: all .12s; display: inline-flex; align-items: center; gap: 5px; color: var(--text-soft); box-shadow: 0 1px 3px rgba(20,30,70,.07); }
 .appt-btn-s svg { width: 12px; height: 12px; }
 .appt-btn-s:hover { color: var(--text); border-color: var(--blue); box-shadow: 0 3px 9px rgba(20,30,70,.12); transform: translateY(-1px); }
-.appt-btn-s.start { background: var(--grad-brand); color: white; border-color: transparent; box-shadow: 0 4px 12px rgba(27,111,212,.32); }
-.appt-btn-s.start:hover { filter: brightness(1.05); color: white; box-shadow: 0 7px 18px rgba(27,111,212,.44); transform: translateY(-1px); }
+.appt-btn-s.start { background: var(--grad-brand); color: white; border-color: transparent; box-shadow: 0 4px 12px rgba(31,115,174,.32); }
+.appt-btn-s.start:hover { filter: brightness(1.05); color: white; box-shadow: 0 7px 18px rgba(31,115,174,.44); transform: translateY(-1px); }
 
 .p-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
 .p-right { display: flex; flex-direction: column; gap: 22px; }
@@ -237,8 +238,6 @@ svg { display: block; }
 .v-av { width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: white; font-size: 20px; font-weight: 500; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .v-name { font-size: 12px; color: rgba(255,255,255,.8); font-weight: 600; }
 .v-status { font-size: 10px; color: var(--teal); font-weight: 700; }
-.v-pip { position: absolute; bottom: 8px; right: 8px; width: 46px; height: 34px; background: var(--navy-soft); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.15); }
-.v-pip svg { width: 18px; height: 18px; }
 .v-ctrls { display: flex; justify-content: center; gap: 8px; padding: 10px; background: rgba(0,0,0,.25); }
 .v-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(255,255,255,.12); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
 .v-btn svg { width: 16px; height: 16px; }
@@ -382,7 +381,7 @@ svg { display: block; }
   <aside class="p-sidebar" id="sidebar">
     <div class="p-logo">
       <div class="p-logo-row">
-        <div class="p-logo-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></div>
+        <div class="p-logo-icon"><svg width="21" height="21" viewBox="0 0 100 100" fill="none"><rect x="35" y="11" width="30" height="78" rx="15" stroke="#fff" stroke-width="9"/><rect x="11" y="35" width="78" height="30" rx="15" stroke="#fff" stroke-width="9"/><circle cx="82" cy="18" r="5.5" fill="#fff"/><circle cx="18" cy="82" r="5.5" fill="#fff"/></svg></div>
         <div>
           <div class="p-logo-name">MediConnect</div>
           <div class="p-logo-sub">Provider Portal</div>
@@ -401,18 +400,18 @@ svg { display: block; }
       <span class="ni"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 4h6v3H9zM8.5 11.5h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Clinical Notes
     </div>
     <div class="p-nav-item" onclick="toast('e-Prescriptions coming in Phase 2')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></span> e-Prescriptions
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></span> e-Prescriptions <span class="p-badge soon">Soon</span>
     </div>
     <div class="p-nav-item" onclick="toast('Referrals coming in Phase 2')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Referrals
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Referrals <span class="p-badge soon">Soon</span>
     </div>
 
     <div class="p-nav-section">Requests</div>
     <div class="p-nav-item" onclick="toast('Pathology requests — Phase 2')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span> Pathology
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span> Pathology <span class="p-badge soon">Soon</span>
     </div>
     <div class="p-nav-item" onclick="toast('Radiology requests — Phase 2')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Radiology
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Radiology <span class="p-badge soon">Soon</span>
     </div>
 
     <div class="p-nav-section">Admin</div>
@@ -420,18 +419,18 @@ svg { display: block; }
       <span class="ni"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.7"/></svg></span> Medicare Claims <span class="p-badge amber">3</span>
     </div>
     <div class="p-nav-item" onclick="toast('Patient directory — Phase 2')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.2a3 3 0 0 1 0 5.6M16.8 19a5.5 5.5 0 0 0-1.9-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Patients
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.2a3 3 0 0 1 0 5.6M16.8 19a5.5 5.5 0 0 0-1.9-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Patients <span class="p-badge soon">Soon</span>
     </div>
     <div class="p-nav-item" onclick="toast('Reports — Phase 2')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M5 21V10M12 21V4M19 21v-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span> Reports
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M5 21V10M12 21V4M19 21v-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span> Reports <span class="p-badge soon">Soon</span>
     </div>
 
     <div class="p-nav-bottom">
-      <div class="p-nav-item" onclick="switchToLauncher()">
-        <span class="ni"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1.9-1.1 1.7M12 17h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Support
+      <div class="p-nav-item" style="cursor:default;">
+        <span class="ni"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1.9-1.1 1.7M12 17h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Support <span class="p-badge soon">Soon</span>
       </div>
       <div class="p-nav-item" onclick="toast('Settings — Phase 2')">
-        <span class="ni"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.5a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V19.5a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 17.85a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H2.5a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.15 7a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.5 2.6a1.7 1.7 0 0 0 1.04-1.56V1a2 2 0 1 1 4 0v.09c0 .69.4 1.31 1.04 1.56.66.27 1.4.13 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 7c.27.66.86 1.04 1.56 1.04h.09a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.46Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span> Settings
+        <span class="ni"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.5a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V19.5a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 17.85a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H2.5a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.15 7a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.5 2.6a1.7 1.7 0 0 0 1.04-1.56V1a2 2 0 1 1 4 0v.09c0 .69.4 1.31 1.04 1.56.66.27 1.4.13 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 7c.27.66.86 1.04 1.56 1.04h.09a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.46Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span> Settings <span class="p-badge soon">Soon</span>
       </div>
       <div class="p-nav-item danger" onclick="logout()">
         <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Log out
@@ -494,7 +493,6 @@ svg { display: block; }
                 <div class="v-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
                 <div class="v-name">Maria Rodriguez</div>
                 <div class="v-status">● Waiting to join</div>
-                <div class="v-pip"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
               </div>
               <div class="v-ctrls">
                 <button class="v-btn" onclick="toast('Microphone muted')" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>

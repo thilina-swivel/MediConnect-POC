@@ -5,46 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MediConnect — Australian Telehealth Platform</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 /* ═══════════════════════════════════════
    TOKENS  (shared with web/ and mobile/)
 ═══════════════════════════════════════ */
 :root {
-  --navy:       #0C1829;
-  --navy-mid:   #132238;
-  --navy-soft:  #1A3360;
-  --blue:       #1B6FD4;
-  --blue-light: #2E8FEE;
-  --white:      #FFFFFF;
+  --blue:       #1F73AE;
+  --blue-light: #2E93D2;
+  --grad-brand: linear-gradient(135deg, #2E93D2 0%, #18568A 100%);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; background: var(--navy); }
+html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 13px; }
 
 /* ═══════════════════════════════════════
    LAUNCHER  (mode-picker)
 ═══════════════════════════════════════ */
 #launcher {
   position: fixed; inset: 0; z-index: 9999;
-  background: var(--navy);
+  background:
+    radial-gradient(1200px 620px at 10% -12%, rgba(46,147,210,.18), transparent 60%),
+    radial-gradient(1000px 560px at 102% 2%,  rgba(109,91,224,.16), transparent 55%),
+    linear-gradient(168deg, #EEF0FB 0%, #E7EAF6 100%);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
 }
-.launch-brand { color: var(--white); text-align: center; margin-bottom: 48px; }
-.launch-brand .mark { width: 56px; height: 56px; background: var(--blue); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; }
-.launch-brand h1 { font-size: 32px; font-weight: 800; letter-spacing: -1px; }
-.launch-brand p { font-size: 14px; color: rgba(255,255,255,.5); margin-top: 6px; }
+.launch-brand { color: #0F1424; text-align: center; margin-bottom: 48px; }
+.launch-brand .mark { width: 56px; height: 56px; background: var(--grad-brand); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; box-shadow: 0 6px 18px rgba(31,115,174,.34), 0 1px 0 rgba(255,255,255,.25) inset; }
+.launch-brand h1 { font-size: 32px; font-weight: 500; letter-spacing: -.6px; }
+.launch-brand p { font-size: 14px; color: #6B7280; margin-top: 6px; }
 .launch-cards { display: flex; gap: 24px; }
 .launch-card {
-  width: 260px; background: var(--navy-mid); border: 1px solid rgba(255,255,255,.08);
-  border-radius: 20px; padding: 32px 28px; cursor: pointer; transition: all .2s;
+  width: 260px; background: rgba(255,255,255,.66); border: 1px solid rgba(255,255,255,.75);
+  backdrop-filter: saturate(180%) blur(22px); -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-radius: 20px; padding: 32px 28px; cursor: pointer; transition: background .2s, box-shadow .2s;
   text-align: center; text-decoration: none; display: block;
 }
-.launch-card:hover { background: var(--navy-soft); border-color: var(--blue); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.3); }
-.launch-card .lc-icon { font-size: 40px; margin-bottom: 16px; }
-.launch-card h2 { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
-.launch-card p { font-size: 12px; color: rgba(255,255,255,.45); line-height: 1.6; }
-.launch-card .lc-cta { margin-top: 20px; padding: 10px 20px; background: var(--blue); color: white; border-radius: 10px; font-size: 12px; font-weight: 600; display: inline-block; }
+.launch-card:hover { background: rgba(255,255,255,.85); box-shadow: 0 20px 50px rgba(20,30,70,.12); }
+.launch-card .lc-icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(31,115,174,.10); color: var(--blue); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+.launch-card .lc-icon svg { width: 26px; height: 26px; }
+.launch-card h2 { font-size: 18px; font-weight: 700; color: #0F1424; margin-bottom: 8px; }
+.launch-card p { font-size: 12px; color: #6B7280; line-height: 1.6; }
+.launch-card .lc-cta {
+  margin-top: 20px; padding: 10px 20px; background: var(--grad-brand); color: white; border-radius: 10px;
+  font-size: 12px; font-weight: 600; display: inline-block; transition: filter .15s, transform .12s, box-shadow .15s;
+  box-shadow: 0 6px 18px rgba(31,115,174,.34), 0 1px 0 rgba(255,255,255,.25) inset;
+}
+.launch-card:hover .lc-cta { filter: brightness(1.05); box-shadow: 0 10px 26px rgba(31,115,174,.46), 0 1px 0 rgba(255,255,255,.3) inset; transform: translateY(-1px); }
 </style>
 </head>
 <body>
@@ -54,19 +61,19 @@ html, body { height: 100%; font-family: 'Inter', sans-serif; font-size: 13px; ba
 ══════════════════════════════════ -->
 <div id="launcher">
   <div class="launch-brand">
-    <div class="mark">⚕</div>
+    <div class="mark"><svg width="32" height="32" viewBox="0 0 100 100" fill="none"><rect x="35" y="11" width="30" height="78" rx="15" stroke="#fff" stroke-width="9"/><rect x="11" y="35" width="78" height="30" rx="15" stroke="#fff" stroke-width="9"/><circle cx="82" cy="18" r="5.5" fill="#fff"/><circle cx="18" cy="82" r="5.5" fill="#fff"/></svg></div>
     <h1>MediConnect</h1>
     <p>Australian Telehealth Platform — Interactive Prototype</p>
   </div>
   <div class="launch-cards">
     <a class="launch-card" href="web/login.html">
-      <div class="lc-icon">🖥️</div>
+      <div class="lc-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 20.5h8M12 17v3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
       <h2>Provider Portal</h2>
       <p>Web dashboard for GPs — appointments, AI scribe, clinical notes, Medicare claims</p>
       <div class="lc-cta">Open portal →</div>
     </a>
     <a class="launch-card" href="mobile/index.html">
-      <div class="lc-icon">📱</div>
+      <div class="lc-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
       <h2>Patient App</h2>
       <p>Mobile app for patients — book appointments, join video consults, view results</p>
       <div class="lc-cta">Open app →</div>

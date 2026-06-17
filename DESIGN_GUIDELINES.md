@@ -18,17 +18,19 @@ Derived from the Figma inspiration board (8 references: Carelink, Prodify, Bcupt
 ## 2. Colour
 
 ### Brand & action
-**Accent locked to MediConnect brand blue.** The moodboard's violet energy is honoured through the glassy lavender-blue canvas and pastel tints, not the primary.
+**Accent locked to MediConnect brand blue — an azure → deep-blue gradient.** The moodboard's violet energy is honoured through the glassy canvas and pastel tints, not the primary. The brand gradient runs from a bright azure (`#2E93D2`) into a deep ocean blue (`#18568A`); angle is contextual (135° on buttons/cards) but the two stops are fixed.
 
 | Token | Value | Use |
 |---|---|---|
-| `--primary` | `#1B6FD4` | Primary actions, active states, links |
-| `--primary-strong` | `#1556A8` | Pressed / gradient end |
-| `--primary-light` | `#2E8FEE` | Gradient start / hover |
-| `--primary-grad` | `linear-gradient(135deg,#2E8FEE,#1B6FD4)` | Primary buttons |
+| `--primary` | `#1F73AE` | Primary actions, active states, links |
+| `--primary-strong` | `#18568A` | Pressed / gradient deep end |
+| `--primary-light` | `#2E93D2` | Gradient bright start / hover |
+| `--primary-grad` | `linear-gradient(135deg, #2E93D2, #18568A)` | Primary buttons, hero, active nav |
 | `--teal` | `#0EA47A` | Positive: verified, success, bulk-billing |
 | `--red` | `#DC2626` | Alerts / negative only |
 | `--amber` | `#D97706` | Pending / caution |
+
+Glow / focus rings derive from the primary: `rgba(31,115,174, …)` (e.g. button glow `0 6px 18px rgba(31,115,174,.34)`, focus ring `0 0 0 4px rgba(31,115,174,.16)`).
 
 ### Pastel tints (stat tiles, pills, soft fills)
 `--t-violet #ECEBFD` · `--t-sky #E6F0FE` · `--t-mint #E4F5EF` · `--t-peach #FEF1E6` · `--t-rose #FCE9F1`
@@ -46,7 +48,7 @@ Derived from the Figma inspiration board (8 references: Carelink, Prodify, Bcupt
 ```css
 background:
   radial-gradient(640px 460px at 82% 6%, rgba(99,102,241,.16), transparent 60%),
-  radial-gradient(580px 540px at 8% 104%, rgba(46,143,238,.12), transparent 55%),
+  radial-gradient(580px 540px at 8% 104%, rgba(46,147,210,.12), transparent 55%),
   linear-gradient(158deg, #EEF0FB 0%, #E7EAF6 100%);
 ```
 
@@ -86,11 +88,11 @@ Body copy uses `--ink-soft`; headings use `--ink`.
 | Radius — card | `20–24px` |
 | Radius — pill | `999px` |
 | Ambient shadow (use sparingly) | `0 20px 50px rgba(20,30,70,.08)` |
-| Focus ring | `0 0 0 4px rgba(27,111,212,.16)` |
+| Focus ring | `0 0 0 4px rgba(31,115,174,.16)` |
 
-**Depth rule — buttons only.** Elevation (drop shadow, glow, gradient fill) is reserved for **buttons** — they are the one element allowed to lift off the surface, so actions feel tactile and clickable. Primary buttons get a brand-blue glow (`0 6px 18px rgba(27,111,212,.34)`) that intensifies on hover; secondary buttons get a soft neutral shadow + subtle top-light gradient. Everything else — **cards, tiles, inputs, nav, pills** — stays flat: at most the single ambient card shadow, or none when sitting on glass. Never stack shadows on non-button surfaces. **This rule applies platform-wide** — Provider Portal, Patient App, and authentication/login screens all use the same gradient + glow treatment on buttons.
+**Depth rule — buttons only.** Elevation (drop shadow, glow, gradient fill) is reserved for **buttons** — they are the one element allowed to lift off the surface, so actions feel tactile and clickable. Primary buttons get a brand-blue glow (`0 6px 18px rgba(31,115,174,.34)`) that intensifies on hover; secondary buttons get a soft neutral shadow + subtle top-light gradient. Everything else — **cards, tiles, inputs, nav, pills** — stays flat: at most the single ambient card shadow, or none when sitting on glass. Never stack shadows on non-button surfaces. **This rule applies platform-wide** — Provider Portal, Patient App, and authentication/login screens all use the same gradient + glow treatment on buttons.
 
-**Highlight exception — search/discovery fields.** A search field is the one input allowed to break flat-and-plain, since it's a primary discovery action competing for attention in a busy topbar. Give it a soft brand-blue gradient fill (`linear-gradient(135deg, rgba(46,143,238,.14), rgba(27,111,212,.06))`), a blue-tinted hairline border, a faint resting glow (`0 4px 14px rgba(27,111,212,.10)`), and a blue icon — strengthening to a deeper glow + solid blue border on hover. Regular text inputs stay flat per the rule above.
+**Highlight exception — search/discovery fields.** A search field is the one input allowed to break flat-and-plain, since it's a primary discovery action competing for attention in a busy topbar. Give it a soft brand-blue gradient fill (`linear-gradient(135deg, rgba(46,147,210,.14), rgba(31,115,174,.06))`), a blue-tinted hairline border, a faint resting glow (`0 4px 14px rgba(31,115,174,.10)`), and a blue icon — strengthening to a deeper glow + solid blue border on hover. Regular text inputs stay flat per the rule above.
 
 ---
 
