@@ -51,10 +51,10 @@ svg { display: block; }
 .view.active { display: flex; }
 
 #toast {
-  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+  position: fixed; top: 24px; left: 50%; transform: translateX(-50%) translateY(-16px);
   background: var(--text); color: var(--surface-solid); padding: 10px 20px; border-radius: 24px;
   font-size: 12px; font-weight: 600; opacity: 0; transition: all .3s; z-index: 8888;
-  pointer-events: none; white-space: nowrap;
+  pointer-events: none; white-space: nowrap; box-shadow: 0 12px 30px rgba(20,30,70,.22);
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -360,6 +360,178 @@ svg { display: block; }
   *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
   .stat-c:hover { transform: none; }
 }
+
+/* ═══════════════════════════════════════
+   NEW APPOINTMENT — side drawer
+═══════════════════════════════════════ */
+.p-drawer-backdrop { position: fixed; inset: 0; background: rgba(8,12,24,.45); z-index: 95; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.p-drawer-backdrop.show { opacity: 1; pointer-events: auto; }
+.p-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 440px; max-width: 92vw; z-index: 96;
+  background: var(--surface-solid); border-left: 1px solid var(--hair); display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform .3s cubic-bezier(.4,0,.2,1); box-shadow: -20px 0 50px rgba(20,30,70,.18);
+}
+.p-drawer.show { transform: translateX(0); }
+.dw-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--hair); flex-shrink: 0; }
+.dw-title { font-size: 17px; font-weight: 700; color: var(--text); }
+.dw-sub { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; }
+.dw-close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--hair); background: var(--surface-solid); color: var(--text-soft); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; flex-shrink: 0; }
+.dw-close:hover { color: var(--text); border-color: var(--blue); }
+.dw-close svg { width: 18px; height: 18px; }
+.dw-body { flex: 1; overflow-y: auto; padding: 22px 24px; display: flex; flex-direction: column; gap: 20px; }
+.dw-field { display: flex; flex-direction: column; gap: 9px; }
+.dw-label { font-size: 12.5px; font-weight: 700; color: var(--text); }
+.dw-input, .dw-textarea, .dw-select {
+  width: 100%; background: var(--soft-fill); border: 1px solid var(--hair); border-radius: var(--r-sm);
+  padding: 12px 14px; font-size: 13.5px; color: var(--text); font-family: inherit; outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.dw-input:focus, .dw-textarea:focus, .dw-select:focus { border-color: var(--blue); background: var(--surface-solid); box-shadow: 0 0 0 3px rgba(31,115,174,.14); }
+.dw-textarea { resize: none; line-height: 1.5; }
+.dw-input-icon { position: relative; }
+.dw-input-icon svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-mut); pointer-events: none; }
+.dw-input-icon .dw-input { padding-left: 38px; }
+.dw-seg { display: flex; gap: 8px; }
+.dw-seg-btn { flex: 1; padding: 12px 6px; border-radius: var(--r-sm); border: 1.5px solid var(--hair); background: var(--surface-solid); cursor: pointer; text-align: center; transition: all .15s; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.dw-seg-btn svg { width: 18px; height: 18px; color: var(--text-soft); }
+.dw-seg-btn span { font-size: 12px; font-weight: 600; color: var(--text); }
+.dw-seg-btn.sel { border-color: var(--blue); background: var(--blue-pale); }
+.dw-seg-btn.sel svg { color: var(--blue); }
+.dw-seg-btn:hover { border-color: var(--blue); }
+.dw-times { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+.dw-time { padding: 9px 4px; border-radius: var(--r-sm); border: 1px solid var(--hair); background: var(--surface-solid); text-align: center; font-size: 12.5px; font-weight: 600; color: var(--text); cursor: pointer; font-family: 'JetBrains Mono', monospace; transition: all .15s; }
+.dw-time.sel { background: var(--grad-brand); border-color: transparent; color: #fff; box-shadow: 0 4px 12px rgba(31,115,174,.3); }
+.dw-time.off { opacity: .4; cursor: default; }
+.dw-time:not(.off):hover { border-color: var(--blue); }
+.dw-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--soft-fill); border: 1px solid var(--hair); border-radius: var(--r-sm); padding: 12px 14px; }
+.dw-toggle-row .tg-lbl { font-size: 13px; font-weight: 600; color: var(--text); }
+.dw-toggle-row .tg-sub { font-size: 11.5px; color: var(--text-soft); margin-top: 1px; }
+.dw-switch { width: 44px; height: 26px; border-radius: 999px; border: none; background: var(--grad-brand); padding: 3px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; transition: background .2s; }
+.dw-switch .kn { width: 20px; height: 20px; border-radius: 50%; background: #fff; margin-left: 18px; transition: margin .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.dw-switch.off { background: var(--hair); }
+.dw-switch.off .kn { margin-left: 0; }
+.dw-foot { padding: 16px 24px; border-top: 1px solid var(--hair); display: flex; gap: 10px; flex-shrink: 0; }
+.dw-foot .p-btn { flex: 1; height: 46px; }
+
+/* ═══════════════════════════════════════
+   PATIENTS directory
+═══════════════════════════════════════ */
+.pt-row { padding: 14px 18px; border-bottom: 1px solid var(--hair); display: flex; align-items: center; gap: 14px; cursor: pointer; transition: background .12s; }
+.pt-row:hover { background: var(--nav-hover); }
+.pt-row:last-child { border-bottom: none; }
+.pt-av { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--blue-pale); }
+.pt-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pt-id { min-width: 0; flex: 1; }
+.pt-row-nm { font-size: 14.5px; font-weight: 600; color: var(--text); }
+.pt-row-meta { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+.pt-conds { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; flex: 1.2; }
+.cond-pill { font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 8px; background: var(--soft-fill); color: var(--text-soft); white-space: nowrap; }
+.pt-last { font-size: 12.5px; color: var(--text-soft); width: 120px; flex-shrink: 0; }
+.pt-last .v { color: var(--text); font-weight: 600; }
+.pt-col-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.pt-list-head { display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-bottom: 1px solid var(--hair); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--text-mut); }
+.pt-list-head .c-name { flex: 1; }
+.pt-list-head .c-cond { flex: 1.2; }
+.pt-list-head .c-last { width: 120px; }
+.pt-list-head .c-act { width: 92px; text-align: right; }
+@media (max-width: 760px) { .pt-conds, .pt-last, .pt-list-head { display: none; } }
+
+/* ═══════════════════════════════════════
+   REPORTS — analytics
+═══════════════════════════════════════ */
+.chart-bars { display: flex; align-items: flex-end; gap: 12px; height: 180px; padding: 8px 4px 0; }
+.cbar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+.cbar .track { width: 100%; max-width: 34px; display: flex; align-items: flex-end; height: 100%; }
+.cbar .fill { width: 100%; border-radius: 8px 8px 4px 4px; background: var(--grad-brand); transition: height .5s cubic-bezier(.4,0,.2,1); }
+.cbar.muted .fill { background: var(--soft-fill); }
+.cbar .x { font-size: 11px; color: var(--text-soft); font-weight: 600; }
+.cbar .val { font-size: 11px; font-weight: 700; color: var(--text); }
+.breakdown { display: flex; flex-direction: column; gap: 16px; padding: 18px; }
+.bd-row .bd-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+.bd-row .bd-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.bd-row .bd-val { font-size: 12.5px; font-weight: 700; color: var(--text-soft); }
+.bd-track { height: 9px; border-radius: 999px; background: var(--soft-fill); overflow: hidden; }
+.bd-fill { height: 100%; border-radius: 999px; }
+.bd-fill.blue { background: var(--blue); } .bd-fill.teal { background: var(--teal); } .bd-fill.violet { background: var(--violet); } .bd-fill.amber { background: var(--amber); }
+.mbs-row { display: flex; align-items: center; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--hair); }
+.mbs-row:last-child { border-bottom: none; }
+.mbs-row .mbs-c { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; background: var(--blue-pale); color: var(--blue); padding: 4px 9px; border-radius: 6px; flex-shrink: 0; }
+.mbs-row .mbs-desc { flex: 1; min-width: 0; font-size: 13px; color: var(--text); font-weight: 500; }
+.mbs-row .mbs-meter { width: 130px; height: 8px; border-radius: 999px; background: var(--soft-fill); overflow: hidden; flex-shrink: 0; }
+.mbs-row .mbs-meter .f { height: 100%; background: var(--teal); border-radius: 999px; }
+.mbs-row .mbs-amt { width: 86px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--text); flex-shrink: 0; }
+@media (max-width: 760px) { .mbs-row .mbs-meter { display: none; } }
+
+/* ═══════════════════════════════════════
+   IN-CARD SEARCH (Patients / Claims) — sits in card head, near the action button
+═══════════════════════════════════════ */
+.p-card-head { flex-wrap: wrap; gap: 10px; }
+.p-card-head-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+.card-search { display: flex; align-items: center; gap: 8px; background: var(--soft-fill); border: 1px solid var(--hair); border-radius: var(--r-sm); padding: 8px 12px; width: 220px; flex-shrink: 0; transition: border-color .15s, box-shadow .15s, background .15s, width .15s; }
+.card-search:focus-within { background: var(--surface-solid); border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31,115,174,.12); width: 250px; }
+.card-search svg { width: 15px; height: 15px; color: var(--text-mut); flex-shrink: 0; }
+.card-search input { flex: 1; min-width: 0; border: none; background: none; outline: none; font-size: 12.5px; color: var(--text); font-family: inherit; }
+.card-search input::placeholder { color: var(--text-mut); }
+.card-search .clear-x { width: 16px; height: 16px; border-radius: 50%; color: var(--text-mut); cursor: pointer; display: none; align-items: center; justify-content: center; flex-shrink: 0; }
+.card-search .clear-x svg { width: 12px; height: 12px; }
+.card-search .clear-x:hover { color: var(--text); }
+.card-search.has-val .clear-x { display: flex; }
+.no-results { padding: 28px 18px; text-align: center; font-size: 13px; color: var(--text-soft); display: none; }
+@media (max-width: 720px) { .p-card-head-actions { width: 100%; margin-left: 0; } .card-search { width: 100%; } .card-search:focus-within { width: 100%; } }
+.no-results.show { display: block; }
+
+/* ═══════════════════════════════════════
+   AI SUPPORT — floating chat
+═══════════════════════════════════════ */
+.ai-fab {
+  position: fixed; bottom: 28px; right: 28px; width: 58px; height: 58px; border-radius: 50%;
+  background: var(--grad-brand); border: none; color: #fff; cursor: pointer; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 28px rgba(31,115,174,.4), 0 1px 0 rgba(255,255,255,.25) inset;
+  transition: transform .15s, box-shadow .15s;
+}
+.ai-fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 34px rgba(31,115,174,.5), 0 1px 0 rgba(255,255,255,.25) inset; }
+.ai-fab svg { width: 26px; height: 26px; }
+.ai-fab .fab-dot { position: absolute; top: 8px; right: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--teal); border: 2px solid var(--surface-solid); }
+.ai-fab.chat-open svg.icon-chat { display: none; }
+.ai-fab svg.icon-close { display: none; width: 22px; height: 22px; }
+.ai-fab.chat-open svg.icon-close { display: block; }
+.ai-fab.chat-open .fab-dot { display: none; }
+
+.ai-panel {
+  position: fixed; bottom: 100px; right: 28px; width: 360px; max-width: calc(100vw - 40px); height: 520px; max-height: 70vh;
+  background: var(--surface-solid); border: 1px solid var(--glass-border); border-radius: var(--r-lg);
+  box-shadow: 0 30px 70px rgba(20,30,70,.28); z-index: 199; display: flex; flex-direction: column; overflow: hidden;
+  transform: translateY(16px) scale(.97); opacity: 0; pointer-events: none; transition: transform .22s cubic-bezier(.4,0,.2,1), opacity .2s;
+}
+.ai-panel.show { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+.ai-head { display: flex; align-items: center; gap: 11px; padding: 16px 18px; border-bottom: 1px solid var(--hair); background: var(--grad-brand); color: #fff; flex-shrink: 0; }
+.ai-head-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ai-head-icon svg { width: 19px; height: 19px; }
+.ai-head-title { font-size: 14px; font-weight: 700; }
+.ai-head-sub { font-size: 11.5px; opacity: .85; display: flex; align-items: center; gap: 5px; margin-top: 1px; }
+.ai-head-sub .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+.ai-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: var(--soft-fill); }
+.ai-msg { display: flex; gap: 9px; max-width: 88%; }
+.ai-msg .ai-av { width: 28px; height: 28px; border-radius: 50%; background: var(--grad-brand); color: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ai-msg .ai-av svg { width: 15px; height: 15px; }
+.ai-msg .bubble { background: var(--surface-solid); border: 1px solid var(--hair); border-radius: 14px 14px 14px 4px; padding: 10px 13px; font-size: 12.5px; line-height: 1.55; color: var(--text); }
+.ai-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+.ai-msg.user .bubble { background: var(--grad-brand); color: #fff; border-color: transparent; border-radius: 14px 14px 4px 14px; }
+.ai-suggest-row { display: flex; gap: 7px; flex-wrap: wrap; padding: 0 2px; }
+.ai-suggest { font-size: 11.5px; font-weight: 600; color: var(--blue); background: var(--blue-pale); border: none; padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: filter .15s; }
+.ai-suggest:hover { filter: brightness(.96); }
+.ai-foot { display: flex; align-items: center; gap: 9px; padding: 12px 14px; border-top: 1px solid var(--hair); flex-shrink: 0; background: var(--surface-solid); }
+.ai-foot input { flex: 1; border: 1px solid var(--hair); background: var(--soft-fill); border-radius: 999px; padding: 10px 16px; font-size: 13px; color: var(--text); outline: none; font-family: inherit; transition: border-color .15s, box-shadow .15s; }
+.ai-foot input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31,115,174,.12); }
+.ai-foot button { width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--grad-brand); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: filter .15s; }
+.ai-foot button:hover { filter: brightness(1.05); }
+.ai-foot button svg { width: 16px; height: 16px; }
+.ai-typing { display: flex; gap: 4px; padding: 11px 13px; background: var(--surface-solid); border: 1px solid var(--hair); border-radius: 14px 14px 14px 4px; width: fit-content; }
+.ai-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--text-mut); animation: aiTyping 1.2s infinite ease-in-out; }
+.ai-typing span:nth-child(2) { animation-delay: .15s; } .ai-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes aiTyping { 0%,60%,100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-3px); opacity: 1; } }
+@media (max-width: 480px) { .ai-panel { right: 16px; left: 16px; width: auto; bottom: 92px; } .ai-fab { right: 18px; bottom: 18px; } }
 </style>
 </head>
 <body>
@@ -399,18 +571,18 @@ svg { display: block; }
     <div class="p-nav-item" onclick="showPortalScreen('notes')">
       <span class="ni"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 4h6v3H9zM8.5 11.5h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Clinical Notes
     </div>
-    <div class="p-nav-item" onclick="toast('e-Prescriptions coming in Phase 2')">
+    <div class="p-nav-item" onclick="toast('e-Prescriptions coming soon')">
       <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></span> e-Prescriptions <span class="p-badge soon">Soon</span>
     </div>
-    <div class="p-nav-item" onclick="toast('Referrals coming in Phase 2')">
+    <div class="p-nav-item" onclick="toast('Referrals coming soon')">
       <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Referrals <span class="p-badge soon">Soon</span>
     </div>
 
     <div class="p-nav-section">Requests</div>
-    <div class="p-nav-item" onclick="toast('Pathology requests — Phase 2')">
+    <div class="p-nav-item" onclick="toast('Pathology requests — coming soon')">
       <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span> Pathology <span class="p-badge soon">Soon</span>
     </div>
-    <div class="p-nav-item" onclick="toast('Radiology requests — Phase 2')">
+    <div class="p-nav-item" onclick="toast('Radiology requests — coming soon')">
       <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Radiology <span class="p-badge soon">Soon</span>
     </div>
 
@@ -418,18 +590,18 @@ svg { display: block; }
     <div class="p-nav-item" onclick="showPortalScreen('claims')">
       <span class="ni"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.7"/></svg></span> Medicare Claims <span class="p-badge amber">3</span>
     </div>
-    <div class="p-nav-item" onclick="toast('Patient directory — Phase 2')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.2a3 3 0 0 1 0 5.6M16.8 19a5.5 5.5 0 0 0-1.9-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Patients <span class="p-badge soon">Soon</span>
+    <div class="p-nav-item" onclick="showPortalScreen('patients')">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.2a3 3 0 0 1 0 5.6M16.8 19a5.5 5.5 0 0 0-1.9-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Patients
     </div>
-    <div class="p-nav-item" onclick="toast('Reports — Phase 2')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M5 21V10M12 21V4M19 21v-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span> Reports <span class="p-badge soon">Soon</span>
+    <div class="p-nav-item" onclick="showPortalScreen('reports')">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M5 21V10M12 21V4M19 21v-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span> Reports
     </div>
 
     <div class="p-nav-bottom">
       <div class="p-nav-item" style="cursor:default;">
         <span class="ni"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1.9-1.1 1.7M12 17h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Support <span class="p-badge soon">Soon</span>
       </div>
-      <div class="p-nav-item" onclick="toast('Settings — Phase 2')">
+      <div class="p-nav-item" onclick="toast('Settings — coming soon')">
         <span class="ni"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.5a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V19.5a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 17.85a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H2.5a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.15 7a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.5 2.6a1.7 1.7 0 0 0 1.04-1.56V1a2 2 0 1 1 4 0v.09c0 .69.4 1.31 1.04 1.56.66.27 1.4.13 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 7c.27.66.86 1.04 1.56 1.04h.09a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.46Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span> Settings <span class="p-badge soon">Soon</span>
       </div>
       <div class="p-nav-item danger" onclick="logout()">
@@ -439,7 +611,7 @@ svg { display: block; }
 
     <div class="p-sidebar-foot">
       <div class="p-dr-row">
-        <div class="p-dr-av"><img src="https://i.pravatar.cc/100?img=33" alt=""></div>
+        <div class="p-dr-av"><img src="../5.png" alt=""></div>
         <div>
           <div class="p-dr-name">Dr. A. Kumar</div>
           <div class="p-dr-role">@a.kumar</div>
@@ -467,7 +639,7 @@ svg { display: block; }
           <span class="ts-thumb" id="themeThumb"></span>
           <svg class="ts-icon ts-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 14.7A8.6 8.6 0 0 1 9.3 3.2a.7.7 0 0 0-.85-.96A9.5 9.5 0 1 0 21.76 15.5a.7.7 0 0 0-.96-.8Z"/></svg>
         </button>
-        <button class="p-btn primary" onclick="toast('New appointment flow — Phase 2')">
+        <button class="p-btn primary" onclick="openApptDrawer()">
           <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <span>New Appointment</span>
         </button>
@@ -531,8 +703,8 @@ svg { display: block; }
               </div>
               <div class="pt-action-row">
                 <button class="p-btn" onclick="toast('Opening full record…')"><svg viewBox="0 0 24 24" fill="none"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Record</button>
-                <button class="p-btn" onclick="toast('e-Prescribe — Phase 2')"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg> Prescribe</button>
-                <button class="p-btn" onclick="toast('Referral — Phase 2')"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Refer</button>
+                <button class="p-btn" onclick="toast('e-Prescribe — coming soon')"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg> Prescribe</button>
+                <button class="p-btn" onclick="toast('Referral — coming soon')"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Refer</button>
               </div>
             </div>
           </div>
@@ -549,7 +721,7 @@ svg { display: block; }
                   </span>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;">
-                  <span class="p-card-action" onclick="toast('Week view — Phase 2')">Week view</span>
+                  <span class="p-card-action" onclick="toast('Week view — coming soon')">Week view</span>
                 </div>
               </div>
 
@@ -665,7 +837,7 @@ svg { display: block; }
                 <div class="p-card-title"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> AI Scribe — Maria Rodriguez</div>
                 <span class="rec-badge"><span class="pulse"></span> Recording</span>
               </div>
-              <span class="p-card-action" onclick="toast('Full transcript view — Phase 2')">View full transcript</span>
+              <span class="p-card-action" onclick="toast('Full transcript view — coming soon')">View full transcript</span>
             </div>
             <div class="scribe-body">
               <div class="scribe-transcript">"Patient reports HbA1c stable at 6.8% since last visit. Experiencing some fatigue in afternoons. No hypoglycaemic episodes. Diet compliance good, exercise 3× per week. Metformin 500mg BD continued, no side effects reported…"</div>
@@ -677,7 +849,7 @@ svg { display: block; }
               </div>
               <div class="scribe-acts">
                 <button class="p-btn" onclick="toast('Opening note editor…')">Edit note</button>
-                <button class="p-btn" onclick="toast('Pathology request form — Phase 2')">Request pathology</button>
+                <button class="p-btn" onclick="toast('Pathology request form — coming soon')">Request pathology</button>
                 <button class="p-btn primary" onclick="toast('SOAP note approved and saved to Maria Rodriguez\'s record')">Approve &amp; save</button>
               </div>
             </div>
@@ -722,7 +894,7 @@ svg { display: block; }
       <!-- ── NOTES SCREEN ── -->
       <div class="p-screen" id="ps-notes">
         <div class="p-card">
-          <div class="p-card-head"><div class="p-card-title">Clinical Notes</div><button class="p-btn primary" onclick="toast('New note — Phase 2')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> New note</button></div>
+          <div class="p-card-head"><div class="p-card-title">Clinical Notes</div><button class="p-btn primary" onclick="toast('New note — coming soon')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> New note</button></div>
           <div class="p-tabs">
             <div class="p-tab p-tab-active">Recent</div>
             <div class="p-tab" onclick="toast('Filtered by AI-generated')">AI-generated</div>
@@ -759,7 +931,17 @@ svg { display: block; }
           <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 21V10M12 21V4M19 21v-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div><div class="stat-lbl">Month to date</div><div class="stat-val">$8,620</div><div class="stat-sub">↑ 12% vs last month</div></div>
         </div>
         <div class="p-card">
-          <div class="p-card-head"><div class="p-card-title">Medicare Claims</div><button class="p-btn primary" onclick="toast('Submit new claim — Phase 2')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Submit claim</button></div>
+          <div class="p-card-head">
+            <div class="p-card-title">Medicare Claims</div>
+            <div class="p-card-head-actions">
+              <div class="card-search" id="claimsSearchWrap">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input type="text" placeholder="Search claims…" oninput="filterRows(this, '.claim-row', '#claimsNoResults', ['.claim-name','.claim-sub','.mbs-code'])">
+                <span class="clear-x" onclick="clearCardSearch(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              </div>
+              <button class="p-btn primary" onclick="toast('Submit new claim — coming soon')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Submit claim</button>
+            </div>
+          </div>
           <div class="p-tabs">
             <div class="p-tab p-tab-active">All claims</div>
             <div class="p-tab" onclick="toast('3 pending claims')">Pending (3)</div>
@@ -795,11 +977,225 @@ svg { display: block; }
             <div class="claim-amt">$80.10</div>
             <span class="status-badge sb-pending">Pending</span>
           </div>
+          <div class="no-results" id="claimsNoResults">No claims match your search.</div>
+        </div>
+      </div>
+
+      <!-- ── PATIENTS SCREEN ── -->
+      <div class="p-screen" id="ps-patients">
+        <div class="p-stats">
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.2a3 3 0 0 1 0 5.6M16.8 19a5.5 5.5 0 0 0-1.9-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="stat-lbl">Total Patients</div><div class="stat-val">1,284</div><div class="stat-sub">↑ 38 this month</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/></svg></div><div class="stat-lbl">New This Month</div><div class="stat-val">38</div><div class="stat-sub" style="color:var(--teal)">Onboarded</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h4l2-6 3 12 2-6h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Active Care Plans</div><div class="stat-val">216</div><div class="stat-sub" style="color:var(--text-soft)">Chronic disease mgmt</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Bulk-billed</div><div class="stat-val">92%</div><div class="stat-sub" style="color:var(--teal)">of consults</div></div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title">All Patients</div>
+            <div class="p-card-head-actions">
+              <div class="card-search" id="patientsSearchWrap">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input type="text" placeholder="Search patients…" oninput="filterRows(this, '.pt-row', '#patientsNoResults', ['.pt-row-nm','.pt-row-meta','.cond-pill'])">
+                <span class="clear-x" onclick="clearCardSearch(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              </div>
+              <button class="p-btn primary" onclick="openApptDrawer()"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> New appointment</button>
+            </div>
+          </div>
+          <div class="p-tabs">
+            <div class="p-tab p-tab-active">All</div>
+            <div class="p-tab" onclick="toast('Active care plans')">Care plans (216)</div>
+            <div class="p-tab" onclick="toast('Review due')">Review due (9)</div>
+            <div class="p-tab" onclick="toast('New patients')">New (38)</div>
+          </div>
+          <div class="pt-list-head"><span class="c-name">Patient</span><span class="c-cond">Conditions</span><span class="c-last">Last visit</span><span class="c-act"></span></div>
+
+          <div class="pt-row" onclick="showPortalScreen('notes')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Maria Rodriguez</div><div class="pt-row-meta">34 F · Medicare ···· 4821 · Active</div></div>
+            <div class="pt-conds"><span class="cond-pill">Type 2 Diabetes</span><span class="cond-pill">Iron deficiency</span></div>
+            <div class="pt-last">Today · <span class="v">10:00 AM</span></div>
+            <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('Maria Rodriguez')">Book</button></div>
+          </div>
+          <div class="pt-row" onclick="showPortalScreen('notes')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=14" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">James Liang</div><div class="pt-row-meta">52 M · Medicare ···· 7193 · Active</div></div>
+            <div class="pt-conds"><span class="cond-pill">Hypertension</span></div>
+            <div class="pt-last">Today · <span class="v">9:45 AM</span></div>
+            <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('James Liang')">Book</button></div>
+          </div>
+          <div class="pt-row" onclick="showPortalScreen('notes')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Ben Thompson</div><div class="pt-row-meta">29 M · Medicare ···· 3360 · Review due</div></div>
+            <div class="pt-conds"><span class="cond-pill">Anxiety</span><span class="cond-pill">MH care plan</span></div>
+            <div class="pt-last">Yesterday</div>
+            <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('Ben Thompson')">Book</button></div>
+          </div>
+          <div class="pt-row" onclick="showPortalScreen('notes')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=29" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Sunita Patel</div><div class="pt-row-meta">41 F · Medicare ···· 5582 · Active</div></div>
+            <div class="pt-conds"><span class="cond-pill">Asthma</span></div>
+            <div class="pt-last">16 Jun 2025</div>
+            <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('Sunita Patel')">Book</button></div>
+          </div>
+          <div class="pt-row" onclick="showPortalScreen('notes')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=37" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Anne-Claire Dubois</div><div class="pt-row-meta">63 F · Medicare ···· 9014 · Care plan</div></div>
+            <div class="pt-conds"><span class="cond-pill">Osteoarthritis</span><span class="cond-pill">Hypertension</span></div>
+            <div class="pt-last">15 Jun 2025</div>
+            <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('Anne-Claire Dubois')">Book</button></div>
+          </div>
+          <div class="pt-row" onclick="showPortalScreen('notes')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=12" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">David Chen</div><div class="pt-row-meta">47 M · Medicare ···· 2207 · Active</div></div>
+            <div class="pt-conds"><span class="cond-pill">High cholesterol</span></div>
+            <div class="pt-last">11 Jun 2025</div>
+            <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('David Chen')">Book</button></div>
+          </div>
+          <div class="no-results" id="patientsNoResults">No patients match your search.</div>
+        </div>
+      </div>
+
+      <!-- ── REPORTS SCREEN ── -->
+      <div class="p-screen" id="ps-reports">
+        <div class="p-stats">
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="stat-lbl">Consults (Jun)</div><div class="stat-val">248</div><div class="stat-sub">↑ 12% vs May</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.7"/></svg></div><div class="stat-lbl">Medicare Billed</div><div class="stat-val">$8,620</div><div class="stat-sub" style="color:var(--teal)">Month to date</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Avg Consult</div><div class="stat-val">14m</div><div class="stat-sub" style="color:var(--text-soft)">−2m with AI Scribe</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="m8 12 2.5 2.5 5.5-5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/></svg></div><div class="stat-lbl">Bulk-bill Rate</div><div class="stat-val">92%</div><div class="stat-sub" style="color:var(--teal)">↑ 3%</div></div>
+        </div>
+
+        <div class="p-2col">
+          <div class="p-card">
+            <div class="p-card-head"><div class="p-card-title">Consults — last 7 days</div><span class="p-card-action" onclick="toast('Export CSV — coming soon')">Export</span></div>
+            <div class="chart-bars">
+              <div class="cbar"><span class="val">32</span><div class="track"><div class="fill" style="height:64%"></div></div><span class="x">Mon</span></div>
+              <div class="cbar"><span class="val">41</span><div class="track"><div class="fill" style="height:82%"></div></div><span class="x">Tue</span></div>
+              <div class="cbar"><span class="val">28</span><div class="track"><div class="fill" style="height:56%"></div></div><span class="x">Wed</span></div>
+              <div class="cbar"><span class="val">45</span><div class="track"><div class="fill" style="height:90%"></div></div><span class="x">Thu</span></div>
+              <div class="cbar"><span class="val">38</span><div class="track"><div class="fill" style="height:76%"></div></div><span class="x">Fri</span></div>
+              <div class="cbar muted"><span class="val">12</span><div class="track"><div class="fill" style="height:24%"></div></div><span class="x">Sat</span></div>
+              <div class="cbar muted"><span class="val">6</span><div class="track"><div class="fill" style="height:12%"></div></div><span class="x">Sun</span></div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card-head"><div class="p-card-title">Consult types</div><span class="p-card-action" onclick="toast('Filter by period')">This month</span></div>
+            <div class="breakdown">
+              <div class="bd-row"><div class="bd-top"><span class="bd-name">Telehealth — video</span><span class="bd-val">61%</span></div><div class="bd-track"><div class="bd-fill blue" style="width:61%"></div></div></div>
+              <div class="bd-row"><div class="bd-top"><span class="bd-name">In-clinic</span><span class="bd-val">24%</span></div><div class="bd-track"><div class="bd-fill teal" style="width:24%"></div></div></div>
+              <div class="bd-row"><div class="bd-top"><span class="bd-name">Phone</span><span class="bd-val">11%</span></div><div class="bd-track"><div class="bd-fill violet" style="width:11%"></div></div></div>
+              <div class="bd-row"><div class="bd-top"><span class="bd-name">After-hours</span><span class="bd-val">4%</span></div><div class="bd-track"><div class="bd-fill amber" style="width:4%"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-head"><div class="p-card-title">Top MBS items billed</div><span class="p-card-action" onclick="showPortalScreen('claims')">View claims</span></div>
+          <div class="mbs-row"><span class="mbs-c">MBS 91890</span><span class="mbs-desc">Telehealth GP consult — Level B</span><span class="mbs-meter"><span class="f" style="width:88%"></span></span><span class="mbs-amt">$3,180</span></div>
+          <div class="mbs-row"><span class="mbs-c">MBS 23</span><span class="mbs-desc">Standard surgery consult — Level B</span><span class="mbs-meter"><span class="f" style="width:64%"></span></span><span class="mbs-amt">$2,240</span></div>
+          <div class="mbs-row"><span class="mbs-c">MBS 36</span><span class="mbs-desc">Long consult — Level C</span><span class="mbs-meter"><span class="f" style="width:47%"></span></span><span class="mbs-amt">$1,610</span></div>
+          <div class="mbs-row"><span class="mbs-c">MBS 721</span><span class="mbs-desc">Chronic disease GP management plan</span><span class="mbs-meter"><span class="f" style="width:33%"></span></span><span class="mbs-amt">$980</span></div>
+          <div class="mbs-row"><span class="mbs-c">MBS 10997</span><span class="mbs-desc">Nurse chronic disease service</span><span class="mbs-meter"><span class="f" style="width:18%"></span></span><span class="mbs-amt">$610</span></div>
         </div>
       </div>
 
     </div><!-- /p-content -->
   </div><!-- /p-main -->
+
+  <!-- ══════ NEW APPOINTMENT — side drawer ══════ -->
+  <div class="p-drawer-backdrop" id="apptBackdrop" onclick="closeApptDrawer()"></div>
+  <aside class="p-drawer" id="apptDrawer" aria-label="New appointment">
+    <div class="dw-head">
+      <div>
+        <div class="dw-title">New appointment</div>
+        <div class="dw-sub">Schedule a consult and bulk-bill where eligible</div>
+      </div>
+      <button class="dw-close" onclick="closeApptDrawer()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dw-body">
+      <div class="dw-field">
+        <label class="dw-label" for="dwPatient">Patient</label>
+        <div class="dw-input-icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input id="dwPatient" class="dw-input" type="text" placeholder="Search patient by name or Medicare no.">
+        </div>
+      </div>
+
+      <div class="dw-field">
+        <span class="dw-label">Consultation type</span>
+        <div class="dw-seg">
+          <div class="dw-seg-btn sel" onclick="dwSeg(this)"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Telehealth</span></div>
+          <div class="dw-seg-btn" onclick="dwSeg(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M4 21V8l8-5 8 5v13" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-5h6v5M10 9h4M12 7v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>In-clinic</span></div>
+          <div class="dw-seg-btn" onclick="dwSeg(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Phone</span></div>
+        </div>
+      </div>
+
+      <div class="dw-field">
+        <label class="dw-label" for="dwDate">Date</label>
+        <input id="dwDate" class="dw-input" type="date" value="2026-06-17">
+      </div>
+
+      <div class="dw-field">
+        <span class="dw-label">Time</span>
+        <div class="dw-times">
+          <div class="dw-time off">9:00</div>
+          <div class="dw-time sel" onclick="dwTime(this)">10:00</div>
+          <div class="dw-time" onclick="dwTime(this)">10:30</div>
+          <div class="dw-time" onclick="dwTime(this)">11:00</div>
+          <div class="dw-time off">11:30</div>
+          <div class="dw-time" onclick="dwTime(this)">2:00</div>
+          <div class="dw-time" onclick="dwTime(this)">2:30</div>
+          <div class="dw-time" onclick="dwTime(this)">3:00</div>
+        </div>
+      </div>
+
+      <div class="dw-field">
+        <label class="dw-label" for="dwReason">Reason for visit</label>
+        <textarea id="dwReason" class="dw-textarea" rows="3" placeholder="e.g. Chronic care review, script renewal…"></textarea>
+      </div>
+
+      <div class="dw-toggle-row">
+        <div><div class="tg-lbl">Bulk bill this consult</div><div class="tg-sub">Apply Medicare rebate, no out-of-pocket</div></div>
+        <button class="dw-switch" id="dwBulk" onclick="this.classList.toggle('off')" aria-label="Toggle bulk billing"><span class="kn"></span></button>
+      </div>
+    </div>
+    <div class="dw-foot">
+      <button class="p-btn" onclick="closeApptDrawer()">Cancel</button>
+      <button class="p-btn primary" onclick="scheduleAppt()"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Schedule</button>
+    </div>
+  </aside>
+
+  <!-- ══════ AI SUPPORT — floating chat ══════ -->
+  <div class="ai-panel" id="aiPanel" role="dialog" aria-label="AI Support chat">
+    <div class="ai-head">
+      <div class="ai-head-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="ai-head-title">MediConnect AI Support</div>
+        <div class="ai-head-sub"><span class="dot"></span> Online — usually replies instantly</div>
+      </div>
+    </div>
+    <div class="ai-body" id="aiBody">
+      <div class="ai-msg">
+        <div class="ai-av"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <div class="bubble">Hi Dr. Kumar 👋 I'm your MediConnect assistant. I can help with billing, Medicare items, AI Scribe, or technical issues. What do you need?</div>
+      </div>
+      <div class="ai-suggest-row">
+        <button class="ai-suggest" onclick="aiAsk('How do I submit a Medicare claim?')">Submit a claim</button>
+        <button class="ai-suggest" onclick="aiAsk('What MBS item should I use for telehealth?')">Telehealth MBS item</button>
+        <button class="ai-suggest" onclick="aiAsk('My AI Scribe note didn\'t save')">AI Scribe issue</button>
+      </div>
+    </div>
+    <div class="ai-foot">
+      <input type="text" id="aiInput" placeholder="Ask MediConnect AI…" onkeydown="if(event.key==='Enter') aiSend();">
+      <button onclick="aiSend()" aria-label="Send"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <button class="ai-fab" id="aiFab" onclick="toggleAiChat()" aria-label="Open AI support chat">
+    <svg class="icon-chat" viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M19 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    <svg class="icon-close" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span class="fab-dot"></span>
+  </button>
 </div><!-- /portal -->
 <div id="toast"></div>
 <script>
@@ -826,7 +1222,7 @@ function confirmLogout() {
   window.location.href = 'login.html';
 }
 
-const portalTitles = { schedule: "Today's Schedule", scribe: "AI Scribe", notes: "Clinical Notes", claims: "Medicare Claims" };
+const portalTitles = { schedule: "Today's Schedule", scribe: "AI Scribe", notes: "Clinical Notes", claims: "Medicare Claims", patients: "Patients", reports: "Reports" };
 function showPortalScreen(name) {
   document.querySelectorAll('.p-screen').forEach(s => s.classList.remove('p-active'));
   document.querySelectorAll('.p-nav-item').forEach(n => n.classList.remove('p-active'));
@@ -837,6 +1233,61 @@ function showPortalScreen(name) {
   });
   closeSidebar();
 }
+
+/* ─── IN-CARD SEARCH (Patients / Claims) ─── */
+function filterRows(input, rowSelector, noResultsSelector, fieldSelectors) {
+  const wrap = input.closest('.card-search');
+  wrap.classList.toggle('has-val', !!input.value);
+  const q = input.value.trim().toLowerCase();
+  const rows = document.querySelectorAll(rowSelector);
+  let visible = 0;
+  rows.forEach(row => {
+    const text = fieldSelectors.map(sel => {
+      const els = row.querySelectorAll(sel);
+      return Array.from(els).map(e => e.textContent).join(' ');
+    }).join(' ').toLowerCase();
+    const match = !q || text.includes(q);
+    row.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  const noRes = document.querySelector(noResultsSelector);
+  if (noRes) noRes.classList.toggle('show', visible === 0);
+}
+function clearCardSearch(el) {
+  const wrap = el.closest('.card-search');
+  const input = wrap.querySelector('input');
+  input.value = '';
+  input.dispatchEvent(new Event('input'));
+  input.focus();
+}
+
+/* ─── NEW APPOINTMENT DRAWER ─── */
+function openApptDrawer(patient) {
+  document.getElementById('apptBackdrop').classList.add('show');
+  document.getElementById('apptDrawer').classList.add('show');
+  const inp = document.getElementById('dwPatient');
+  if (patient) { inp.value = patient; } else { inp.value = ''; }
+  closeSidebar();
+}
+function closeApptDrawer() {
+  document.getElementById('apptBackdrop').classList.remove('show');
+  document.getElementById('apptDrawer').classList.remove('show');
+}
+function dwSeg(el) {
+  el.parentNode.querySelectorAll('.dw-seg-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function dwTime(el) {
+  if (el.classList.contains('off')) return;
+  el.parentNode.querySelectorAll('.dw-time').forEach(t => t.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function scheduleAppt() {
+  const name = document.getElementById('dwPatient').value.trim() || 'patient';
+  closeApptDrawer();
+  toast('Appointment scheduled with ' + name);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeApptDrawer(); });
 
 /* ─── START CONSULT ─── */
 function startConsult() {
@@ -870,6 +1321,65 @@ function toast(msg) {
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => t.classList.remove('show'), 2400);
 }
+
+/* ─── AI SUPPORT CHAT ─── */
+const aiFab = () => document.getElementById('aiFab');
+const aiPanel = () => document.getElementById('aiPanel');
+const aiBody = () => document.getElementById('aiBody');
+
+function toggleAiChat() {
+  const open = aiPanel().classList.toggle('show');
+  aiFab().classList.toggle('chat-open', open);
+  if (open) setTimeout(() => document.getElementById('aiInput').focus(), 250);
+}
+function closeAiChat() {
+  aiPanel().classList.remove('show');
+  aiFab().classList.remove('chat-open');
+}
+const aiIconSvg = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+function aiAppend(text, who) {
+  const wrap = document.createElement('div');
+  wrap.className = 'ai-msg' + (who === 'user' ? ' user' : '');
+  if (who !== 'user') wrap.innerHTML = '<div class="ai-av">' + aiIconSvg + '</div>';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = text;
+  wrap.appendChild(bubble);
+  aiBody().appendChild(wrap);
+  aiBody().scrollTop = aiBody().scrollHeight;
+}
+const aiReplies = {
+  claim: "To submit a claim: open Medicare Claims → Submit claim, pick the MBS item, and confirm the patient's Medicare number. Bulk-billed claims process automatically overnight.",
+  telehealth: "For a standard telehealth GP consult use MBS 91890 (Level B) or 91891 (Level C, 20+ min). Use the same item as the in-person equivalent — telehealth doesn't change the consult level, only the delivery method.",
+  scribe: "If an AI Scribe note didn't save: open AI Scribe → the draft is usually still in the Draft queue. Click it, then Approve & save. If it's missing entirely, start a new recording — drafts only discard if a consult ends before any transcript is captured.",
+  default: "Got it — I've logged that for our support team. In the meantime, you can check the Help articles, or try rephrasing your question and I'll do my best to answer directly."
+};
+function aiAsk(text) {
+  document.getElementById('aiInput').value = text;
+  aiSend();
+}
+function aiSend() {
+  const input = document.getElementById('aiInput');
+  const text = input.value.trim();
+  if (!text) return;
+  aiAppend(text, 'user');
+  input.value = '';
+  const typing = document.createElement('div');
+  typing.className = 'ai-typing';
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  aiBody().appendChild(typing);
+  aiBody().scrollTop = aiBody().scrollHeight;
+  setTimeout(() => {
+    typing.remove();
+    const lower = text.toLowerCase();
+    let reply = aiReplies.default;
+    if (lower.includes('claim') || lower.includes('billing')) reply = aiReplies.claim;
+    else if (lower.includes('telehealth') || lower.includes('mbs')) reply = aiReplies.telehealth;
+    else if (lower.includes('scribe') || lower.includes('note')) reply = aiReplies.scribe;
+    aiAppend(reply, 'ai');
+  }, 1100);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAiChat(); });
 </script>
 </body>
 </html>
