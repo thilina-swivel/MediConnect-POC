@@ -156,7 +156,7 @@ svg { display: block; }
 .p-scrim.show { opacity: 1; pointer-events: auto; }
 
 /* Confirm modal — flat glass component, per DESIGN_GUIDELINES */
-.p-modal-backdrop { position: fixed; inset: 0; background: rgba(8,12,24,.45); z-index: 90; opacity: 0; pointer-events: none; transition: opacity .2s; display: flex; align-items: center; justify-content: center; }
+.p-modal-backdrop { position: fixed; inset: 0; background: rgba(8,12,24,.45); z-index: 130; opacity: 0; pointer-events: none; transition: opacity .2s; display: flex; align-items: center; justify-content: center; }
 .p-modal-backdrop.show { opacity: 1; pointer-events: auto; }
 .p-modal { width: 320px; background: var(--surface-solid); border: 1px solid var(--glass-border); border-radius: var(--r-lg); padding: 22px; transform: translateY(8px) scale(.98); opacity: 0; transition: transform .2s, opacity .2s; }
 .p-modal-backdrop.show .p-modal { transform: translateY(0) scale(1); opacity: 1; }
@@ -164,6 +164,40 @@ svg { display: block; }
 .p-modal-body { font-size: 12.5px; color: var(--text-soft); line-height: 1.55; margin-top: 8px; }
 .p-modal-actions { display: flex; gap: 8px; margin-top: 20px; }
 .p-modal-actions .p-btn { flex: 1; }
+.p-modal-actions .p-btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+.consent-list { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+.consent-item { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text); cursor: pointer; }
+.consent-item input { margin-top: 2px; accent-color: var(--blue); }
+.consent-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--blue-pale); color: var(--blue); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 10px; }
+.consent-badge svg { width: 11px; height: 11px; }
+.p-modal.wide { width: 400px; }
+.p-modal .dw-field { margin-top: 12px; }
+.p-modal .dw-field:first-of-type { margin-top: 14px; }
+
+/* Full-screen consult stage */
+.consult-stage {
+  position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column;
+  opacity: 0; pointer-events: none; transition: opacity .22s;
+  background:
+    radial-gradient(1200px 620px at 10% -12%, rgba(46,147,210,.18), transparent 60%),
+    radial-gradient(1000px 560px at 102% 2%,  rgba(109,91,224,.16), transparent 55%),
+    linear-gradient(168deg, #EEF0FB 0%, #E7EAF6 100%);
+}
+[data-theme="dark"] .consult-stage {
+  background:
+    radial-gradient(1200px 620px at 10% -12%, rgba(46,147,210,.16), transparent 60%),
+    radial-gradient(1000px 560px at 102% 2%,  rgba(109,91,224,.18), transparent 55%),
+    linear-gradient(168deg, #0B1020 0%, #0E1530 100%);
+}
+.consult-stage.show { opacity: 1; pointer-events: auto; }
+.cs-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; border-bottom: 1px solid var(--hair); flex-shrink: 0; }
+.cs-title { font-size: 17px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 10px; }
+.cs-body { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; padding: 24px 28px; overflow: hidden; min-height: 0; }
+.cs-left { display: flex; flex-direction: column; min-height: 0; }
+.cs-left .video-w { flex: 1; display: flex; flex-direction: column; }
+.cs-left .video-main { flex: 1; height: auto; }
+.cs-right { display: flex; flex-direction: column; gap: 20px; overflow-y: auto; min-height: 0; padding-right: 2px; }
+.cs-right .p-card { flex-shrink: 0; }
 
 /* Stats */
 .p-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; flex-shrink: 0; }
@@ -197,10 +231,6 @@ svg { display: block; }
 .appt-av { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-pale); color: var(--blue); font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
 .appt-name { font-size: 14px; font-weight: 600; color: var(--text); }
 .appt-rsn { font-size: 12.5px; color: var(--text-soft); margin-top: 1px; }
-.pill-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; flex-shrink: 0; }
-.pt-tele { background: var(--blue-pale); color: var(--blue); }
-.pt-check { background: var(--teal-pale); color: var(--teal); }
-.pt-new { background: var(--amber-pale); color: var(--amber); }
 .appt-btns { display: flex; gap: 6px; flex-shrink: 0; margin-left: auto; }
 .appt-btn-s { padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; border: 1px solid var(--hair); background: linear-gradient(180deg, var(--surface-solid), var(--soft-fill)); cursor: pointer; font-family: inherit; transition: all .12s; display: inline-flex; align-items: center; gap: 5px; color: var(--text-soft); box-shadow: 0 1px 3px rgba(20,30,70,.07); }
 .appt-btn-s svg { width: 12px; height: 12px; }
@@ -208,7 +238,9 @@ svg { display: block; }
 .appt-btn-s.start { background: var(--grad-brand); color: white; border-color: transparent; box-shadow: 0 4px 12px rgba(31,115,174,.32); }
 .appt-btn-s.start:hover { filter: brightness(1.05); color: white; box-shadow: 0 7px 18px rgba(31,115,174,.44); transform: translateY(-1px); }
 
-.p-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+.p-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+.p-2col.full-width { grid-template-columns: 1fr; }
+.p-2col.full-width .p-right { display: none; }
 .p-right { display: flex; flex-direction: column; gap: 22px; }
 .tl-col { display: flex; flex-direction: column; gap: 22px; }
 
@@ -274,6 +306,8 @@ svg { display: block; }
 .sb-submitted { background: var(--blue-pale); color: var(--blue); }
 .sb-approved { background: var(--teal-pale); color: var(--teal); }
 .sb-pending { background: var(--amber-pale); color: var(--amber); }
+.sb-rejected { background: var(--red-pale); color: var(--red); }
+.claim-reject-reason { font-size: 12px; color: var(--red); margin-top: 1px; }
 
 /* Notes */
 .note-row { padding: 16px 18px; border-bottom: 1px solid var(--hair); cursor: pointer; transition: background .12s; }
@@ -297,18 +331,35 @@ svg { display: block; }
 .ontime.late { background: var(--amber-pale); color: var(--amber); }
 .ontime.ahead { background: var(--teal-pale); color: var(--teal); }
 
-/* Capacity meter */
-.cap-wrap { padding: 13px 18px; border-bottom: 1px solid var(--hair); }
-.cap-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 9px; }
-.cap-ttl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .8px; color: var(--text-soft); font-weight: 700; }
-.cap-num { font-size: 12.5px; color: var(--text-soft); font-weight: 500; }
-.cap-num b { color: var(--text); font-weight: 700; }
-.cap-bar { height: 8px; border-radius: 6px; background: var(--soft-fill); display: flex; overflow: hidden; gap: 2px; }
-.cap-seg { height: 100%; transition: flex-basis .3s; }
-.cap-booked { background: var(--blue); } .cap-admin { background: var(--violet); } .cap-free { background: var(--hair); }
-.cap-legend { display: flex; gap: 16px; margin-top: 9px; }
-.cap-leg { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-soft); font-weight: 500; }
-.cap-leg i { width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0; }
+/* Timeline view filter */
+.tl-seg { display: flex; gap: 3px; background: var(--soft-fill); border-radius: 999px; padding: 3px; flex-shrink: 0; }
+.tl-seg-btn { padding: 7px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--text-soft); cursor: pointer; border: none; background: transparent; font-family: inherit; transition: all .15s; }
+.tl-seg-btn:hover { color: var(--text); }
+.tl-seg-btn.sel { background: var(--surface-solid); color: var(--blue); box-shadow: 0 2px 6px rgba(20,30,70,.10); }
+
+/* Weekly calendar */
+.tl-week-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 10px; padding: 16px 18px; }
+.tl-week-day { background: var(--soft-fill); border: 1px solid var(--hair); border-radius: 12px; padding: 10px; min-height: 220px; display: flex; flex-direction: column; gap: 6px; }
+.tl-week-day.today { border-color: var(--blue); background: var(--blue-pale); }
+.tl-week-day.muted { opacity: .5; }
+.tl-week-day-hd { font-size: 11px; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: .5px; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+.tl-week-day-hd .dnum { font-size: 16px; font-weight: 700; color: var(--text); text-transform: none; }
+.tl-week-chip { background: var(--surface-solid); border: 1px solid var(--hair); border-radius: 8px; padding: 6px 8px; cursor: pointer; transition: all .12s; }
+.tl-week-chip:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 3px 9px rgba(20,30,70,.10); }
+.tl-week-chip .t { font-weight: 700; color: var(--blue); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+.tl-week-chip .n { color: var(--text); font-weight: 600; font-size: 12px; margin-top: 1px; }
+
+/* Monthly calendar */
+.tl-month-grid { padding: 16px 18px; }
+.tl-month-dow { display: grid; grid-template-columns: repeat(7,1fr); gap: 8px; margin-bottom: 8px; }
+.tl-month-dow span { font-size: 11px; font-weight: 700; color: var(--text-mut); text-transform: uppercase; text-align: center; }
+.tl-month-cells { display: grid; grid-template-columns: repeat(7,1fr); gap: 8px; }
+.tl-month-cell { background: var(--soft-fill); border: 1px solid var(--hair); border-radius: 10px; padding: 8px; min-height: 78px; cursor: pointer; transition: all .12s; display: flex; flex-direction: column; gap: 4px; }
+.tl-month-cell:hover { border-color: var(--blue); }
+.tl-month-cell.today { border-color: var(--blue); background: var(--blue-pale); }
+.tl-month-cell.muted { opacity: .4; cursor: default; }
+.tl-month-cell .dnum { font-size: 13px; font-weight: 700; color: var(--text); }
+.tl-month-count { font-size: 10.5px; color: var(--blue); font-weight: 700; margin-top: auto; }
 
 /* Compact appointment list */
 .tl { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 9px; }
@@ -364,14 +415,18 @@ svg { display: block; }
 /* ═══════════════════════════════════════
    NEW APPOINTMENT — side drawer
 ═══════════════════════════════════════ */
-.p-drawer-backdrop { position: fixed; inset: 0; background: rgba(8,12,24,.45); z-index: 95; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.p-drawer-backdrop { position: fixed; inset: 0; background: rgba(8,12,24,.45); z-index: 140; opacity: 0; pointer-events: none; transition: opacity .25s; }
 .p-drawer-backdrop.show { opacity: 1; pointer-events: auto; }
 .p-drawer {
-  position: fixed; top: 0; right: 0; bottom: 0; width: 440px; max-width: 92vw; z-index: 96;
+  position: fixed; top: 0; right: 0; bottom: 0; width: 440px; max-width: 92vw; z-index: 141;
   background: var(--surface-solid); border-left: 1px solid var(--hair); display: flex; flex-direction: column;
   transform: translateX(100%); transition: transform .3s cubic-bezier(.4,0,.2,1); box-shadow: -20px 0 50px rgba(20,30,70,.18);
 }
 .p-drawer.show { transform: translateX(0); }
+.p-drawer.wide { width: 560px; }
+.p-drawer.wide .soap-grid { grid-template-columns: 1fr; }
+.p-drawer.wide .dw-foot { flex-wrap: wrap; }
+.p-drawer.wide .dw-foot .p-btn { flex: 1 1 auto; }
 .dw-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--hair); flex-shrink: 0; }
 .dw-title { font-size: 17px; font-weight: 700; color: var(--text); }
 .dw-sub { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; }
@@ -380,6 +435,12 @@ svg { display: block; }
 .dw-close svg { width: 18px; height: 18px; }
 .dw-body { flex: 1; overflow-y: auto; padding: 22px 24px; display: flex; flex-direction: column; gap: 20px; }
 .dw-field { display: flex; flex-direction: column; gap: 9px; }
+.dw-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rx-med-entry { border: 1px solid var(--hair); border-radius: var(--r-md); padding: 14px; margin-bottom: 10px; position: relative; display: flex; flex-direction: column; gap: 10px; background: var(--soft-fill); }
+.rx-med-entry:last-child { margin-bottom: 0; }
+.rx-med-remove { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; border: none; background: var(--surface-solid); color: var(--text-soft); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(20,30,70,.1); }
+.rx-med-remove svg { width: 12px; height: 12px; }
+.rx-med-remove:hover { color: var(--red); }
 .dw-label { font-size: 12.5px; font-weight: 700; color: var(--text); }
 .dw-input, .dw-textarea, .dw-select {
   width: 100%; background: var(--soft-fill); border: 1px solid var(--hair); border-radius: var(--r-sm);
@@ -416,36 +477,81 @@ svg { display: block; }
 /* ═══════════════════════════════════════
    PATIENTS directory
 ═══════════════════════════════════════ */
-.pt-row { padding: 14px 18px; border-bottom: 1px solid var(--hair); display: flex; align-items: center; gap: 14px; cursor: pointer; transition: background .12s; }
+.pt-row {
+  padding: 14px 18px; border-bottom: 1px solid var(--hair); cursor: pointer; transition: background .12s;
+  display: grid; grid-template-columns: 44px 2fr 1fr 1fr var(--act-w, 100px); align-items: center; gap: 14px;
+}
 .pt-row:hover { background: var(--nav-hover); }
 .pt-row:last-child { border-bottom: none; }
-.pt-av { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--blue-pale); }
+.pt-av { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--blue-pale); }
 .pt-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.pt-id { min-width: 0; flex: 1; }
+.pt-id { min-width: 0; }
 .pt-row-nm { font-size: 14.5px; font-weight: 600; color: var(--text); }
 .pt-row-meta { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
-.pt-conds { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; flex: 1.2; }
+.pt-conds { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; align-items: center; }
 .cond-pill { font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 8px; background: var(--soft-fill); color: var(--text-soft); white-space: nowrap; }
-.pt-last { font-size: 12.5px; color: var(--text-soft); width: 120px; flex-shrink: 0; }
+.pt-last { font-size: 12.5px; color: var(--text-soft); min-width: 0; }
 .pt-last .v { color: var(--text); font-weight: 600; }
-.pt-col-actions { display: flex; gap: 8px; flex-shrink: 0; }
-.pt-list-head { display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-bottom: 1px solid var(--hair); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--text-mut); }
-.pt-list-head .c-name { flex: 1; }
-.pt-list-head .c-cond { flex: 1.2; }
-.pt-list-head .c-last { width: 120px; }
-.pt-list-head .c-act { width: 92px; text-align: right; }
+.pt-col-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.icon-act-btn {
+  width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--hair);
+  background: linear-gradient(180deg, var(--surface-solid), var(--soft-fill)); color: var(--text-soft);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  position: relative; transition: all .15s; box-shadow: 0 2px 5px rgba(20,30,70,.08);
+}
+.icon-act-btn svg { width: 16px; height: 16px; }
+.icon-act-btn:hover { color: var(--blue); border-color: var(--blue); box-shadow: 0 4px 12px rgba(20,30,70,.12), 0 0 0 3px rgba(31,115,174,.10); transform: translateY(-1px); }
+.icon-act-btn::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(-4px);
+  background: var(--text); color: var(--surface-solid); font-size: 11px; font-weight: 600; padding: 5px 9px;
+  border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; z-index: 20;
+}
+.icon-act-btn::before {
+  content: ''; position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%) translateY(-4px);
+  border: 5px solid transparent; border-bottom-color: var(--text); opacity: 0; transition: opacity .15s, transform .15s; pointer-events: none;
+}
+.icon-act-btn:hover::after, .icon-act-btn:hover::before { opacity: 1; transform: translateX(-50%) translateY(0); }
+.pt-list-head {
+  display: grid; grid-template-columns: 44px 2fr 1fr 1fr var(--act-w, 100px); align-items: center; gap: 14px;
+  padding: 10px 18px; border-bottom: 1px solid var(--hair); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--text-mut);
+}
+.pt-list-head .c-spacer { width: 44px; }
+.pt-list-head .c-act { text-align: right; }
 @media (max-width: 760px) { .pt-conds, .pt-last, .pt-list-head { display: none; } }
 
 /* ═══════════════════════════════════════
    REPORTS — analytics
 ═══════════════════════════════════════ */
-.chart-bars { display: flex; align-items: flex-end; gap: 12px; height: 180px; padding: 8px 4px 0; }
-.cbar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
-.cbar .track { width: 100%; max-width: 34px; display: flex; align-items: flex-end; height: 100%; }
-.cbar .fill { width: 100%; border-radius: 8px 8px 4px 4px; background: var(--grad-brand); transition: height .5s cubic-bezier(.4,0,.2,1); }
-.cbar.muted .fill { background: var(--soft-fill); }
-.cbar .x { font-size: 11px; color: var(--text-soft); font-weight: 600; }
-.cbar .val { font-size: 11px; font-weight: 700; color: var(--text); }
+.chart-legend { display: flex; gap: 18px; padding: 14px 18px 18px; border-top: 1px solid var(--hair); margin-top: 16px; }
+.chart-legend-item { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-soft); font-weight: 600; }
+.chart-legend-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+.chart-legend-dot.completed { background: var(--grad-brand); }
+.chart-legend-dot.cancelled { background: var(--red); opacity: .82; }
+.line-chart-wrap { padding: 18px 18px 26px; position: relative; }
+.line-chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.line-chart-svg .dot-completed, .line-chart-svg .dot-cancelled { cursor: pointer; transition: r .12s; }
+.line-chart-svg .dot-completed:hover, .line-chart-svg .dot-cancelled:hover { r: 5.5; }
+.chart-card-grow { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.chart-card-grow .line-chart-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.chart-card-grow .line-chart-svg { flex: 1; min-height: 0; height: 100%; }
+.line-chart-svg .grid-ln { stroke: var(--hair); stroke-width: 1; }
+.line-chart-svg .grad-stop-1 { stop-color: var(--blue); stop-opacity: .22; }
+.line-chart-svg .grad-stop-2 { stop-color: var(--blue); stop-opacity: 0; }
+.chart-tooltip {
+  position: fixed; transform: translate(-50%, -100%); background: var(--text); color: var(--surface-solid);
+  font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 7px; white-space: nowrap;
+  pointer-events: none; opacity: 0; transition: opacity .12s; z-index: 999;
+}
+.chart-tooltip.show { opacity: 1; }
+.line-chart-svg .hover-band { fill: transparent; cursor: pointer; }
+.line-chart-svg .hover-guideline { stroke: var(--text-mut); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; opacity: 0; transition: opacity .12s; }
+.line-chart-svg circle.dot-active { r: 5.5; }
+.line-chart-svg .ln-completed { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.line-chart-svg .ln-cancelled { fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 3; opacity: .82; }
+.line-chart-svg .dot-completed { fill: var(--surface-solid); stroke: var(--blue); stroke-width: 2.2; }
+.line-chart-svg .dot-cancelled { fill: var(--surface-solid); stroke: var(--red); stroke-width: 2; opacity: .82; }
+.line-chart-labels { display: flex; justify-content: space-between; padding: 8px 2px 0; }
+.line-chart-labels span { font-size: 11px; color: var(--text-soft); font-weight: 600; }
 .breakdown { display: flex; flex-direction: column; gap: 16px; padding: 18px; }
 .bd-row .bd-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
 .bd-row .bd-name { font-size: 13px; font-weight: 600; color: var(--text); }
@@ -549,6 +655,71 @@ svg { display: block; }
     </div>
   </div>
 
+  <div class="p-modal-backdrop" id="consentModal" onclick="if(event.target===this) closeConsentModal()">
+    <div class="p-modal">
+      <div class="p-modal-title">Confirm patient consent</div>
+      <div class="p-modal-body">Before starting, confirm <b id="consentPatientName">Maria Rodriguez</b> has agreed to:
+        <div class="consent-list">
+          <label class="consent-item"><input type="checkbox" id="consentVideo" onchange="updateConsentBtn()"> Telehealth video consultation</label>
+          <label class="consent-item"><input type="checkbox" id="consentScribe" onchange="updateConsentBtn()"> AI Scribe recording &amp; transcription of this consult</label>
+        </div>
+      </div>
+      <div class="p-modal-actions">
+        <button class="p-btn" onclick="closeConsentModal()">Cancel</button>
+        <button class="p-btn primary" id="consentConfirmBtn" disabled onclick="confirmConsentAndStart()">Confirm &amp; start</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-modal-backdrop" id="claimModal" onclick="if(event.target===this) closeClaimModal()">
+    <div class="p-modal wide">
+      <div class="p-modal-title" id="claimModalTitle">Submit Medicare claim</div>
+      <div class="dw-field">
+        <label class="dw-label" for="claimPatient">Patient</label>
+        <select id="claimPatient" class="dw-select">
+          <option>Maria Rodriguez</option>
+          <option>James Liang</option>
+          <option>Ben Thompson</option>
+          <option>Sunita Patel</option>
+          <option>Anne-Claire Dubois</option>
+          <option>David Chen</option>
+          <option>Priya Nair</option>
+        </select>
+      </div>
+      <div class="dw-field">
+        <label class="dw-label" for="claimMbs">MBS item</label>
+        <select id="claimMbs" class="dw-select" onchange="claimMbsChanged()">
+          <option data-amt="38.75">MBS 91890 — Telehealth GP consult, Level B</option>
+          <option data-amt="41.20">MBS 23 — Standard consult, Level B</option>
+          <option data-amt="80.10">MBS 36 — Long consult, Level C</option>
+        </select>
+      </div>
+      <div class="dw-field">
+        <label class="dw-label" for="claimMedicare">Medicare number</label>
+        <input id="claimMedicare" class="dw-input" type="text" placeholder="2847 0293 1" value="2847 0293 1">
+      </div>
+      <div class="p-modal-actions">
+        <button class="p-btn" onclick="closeClaimModal()">Cancel</button>
+        <button class="p-btn primary" id="claimSubmitBtn" onclick="submitClaim()">Submit claim</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-modal-backdrop" id="outcomeModal" onclick="if(event.target===this) closeOutcomeModal()">
+    <div class="p-modal">
+      <div class="p-modal-title" id="outcomeModalTitle">Appointment outcome</div>
+      <div class="p-modal-body">Record why this appointment didn't go ahead — this affects whether a claim can be raised.</div>
+      <div class="consent-list" style="margin-top:12px;">
+        <button class="p-btn" style="justify-content:flex-start;" onclick="resolveOutcome('cancelled')">Cancelled by patient — no charge</button>
+        <button class="p-btn" style="justify-content:flex-start;" onclick="resolveOutcome('no-show')">No-show — non-attendance fee applies</button>
+        <button class="p-btn" style="justify-content:flex-start;" onclick="resolveOutcome('technical')">Technical failure — reschedule, no charge</button>
+      </div>
+      <div class="p-modal-actions">
+        <button class="p-btn" onclick="closeOutcomeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Sidebar -->
   <aside class="p-sidebar" id="sidebar">
     <div class="p-logo">
@@ -569,21 +740,13 @@ svg { display: block; }
       <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span> AI Scribe <span class="p-badge">4</span>
     </div>
     <div class="p-nav-item" onclick="showPortalScreen('notes')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 4h6v3H9zM8.5 11.5h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Clinical Notes
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 4h6v3H9zM8.5 11.5h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Medical Certificates <span class="p-badge">4</span>
     </div>
-    <div class="p-nav-item" onclick="toast('e-Prescriptions coming soon')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></span> e-Prescriptions <span class="p-badge soon">Soon</span>
+    <div class="p-nav-item" onclick="showPortalScreen('prescriptions')">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></span> e-Prescriptions <span class="p-badge">3</span>
     </div>
-    <div class="p-nav-item" onclick="toast('Referrals coming soon')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Referrals <span class="p-badge soon">Soon</span>
-    </div>
-
-    <div class="p-nav-section">Requests</div>
-    <div class="p-nav-item" onclick="toast('Pathology requests — coming soon')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span> Pathology <span class="p-badge soon">Soon</span>
-    </div>
-    <div class="p-nav-item" onclick="toast('Radiology requests — coming soon')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Radiology <span class="p-badge soon">Soon</span>
+    <div class="p-nav-item" onclick="showPortalScreen('referrals')">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Referrals <span class="p-badge">2</span>
     </div>
 
     <div class="p-nav-section">Admin</div>
@@ -657,9 +820,151 @@ svg { display: block; }
           <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M19 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></div><div class="stat-lbl">AI Notes Drafted</div><div class="stat-val">7</div><div class="stat-sub" style="color:var(--text-soft)">Awaiting review</div></div>
         </div>
 
-        <div class="p-2col">
-          <!-- Left panel — live consult -->
-          <div class="p-right">
+        <div class="p-2col" id="scheduleGrid">
+          <!-- Left panel — Day Timeline -->
+          <div class="tl-col" id="tlCol">
+            <div class="p-card chart-card-grow">
+              <div class="p-card-head">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="p-card-title" id="tlCardTitle">Day Timeline</div>
+                  <span class="ontime late" id="tlOntimePill" title="Running behind scheduled times">
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    +5 min behind
+                  </span>
+                </div>
+                <div class="tl-seg">
+                  <button class="tl-seg-btn sel" onclick="setTimelineView('daily', this)">Daily</button>
+                  <button class="tl-seg-btn" onclick="setTimelineView('weekly', this)">Weekly</button>
+                  <button class="tl-seg-btn" onclick="setTimelineView('monthly', this)">Monthly</button>
+                </div>
+              </div>
+
+              <!-- DAILY VIEW -->
+              <div id="tlDailyView">
+                <div class="p-tabs">
+                  <div class="p-tab p-tab-active">Upcoming (8)</div>
+                  <div class="p-tab" onclick="toast('1 consult in progress')">In Progress (1)</div>
+                  <div class="p-tab" onclick="toast('4 consults completed today')">Completed (4)</div>
+                </div>
+
+                <div class="tl">
+                  <!-- Completed -->
+                  <div class="appt-item done" onclick="toast('Opening Priya Nair\'s completed visit…')">
+                    <div class="appt-time">09:30</div>
+                    <div class="appt-av"><img src="https://i.pravatar.cc/100?img=47" alt=""></div>
+                    <div class="appt-main"><div class="appt-name">Priya Nair</div><div class="appt-rsn">Skin check — annual review</div></div>
+                    <span class="tl-done-tick"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </div>
+
+                  <!-- Live -->
+                  <div class="appt-item live" onclick="startConsult()">
+                    <div class="appt-time">10:00</div>
+                    <div class="appt-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+                    <div class="appt-main"><div class="appt-name">Maria Rodriguez</div><div class="appt-rsn">Chronic care review — diabetes follow-up</div></div>
+                    <span class="tl-live-timer"><span class="pulse"></span> 18:42</span>
+                    <div class="appt-btns"><button class="appt-btn-s start" onclick="event.stopPropagation();startConsult()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg> Resume</button></div>
+                  </div>
+
+                  <!-- Now divider -->
+                  <div class="appt-divider"><span class="appt-time" style="color:var(--blue)">10:18</span><div class="ln"></div><span class="lbl">Now</span></div>
+
+                  <!-- Next -->
+                  <div class="appt-item next" onclick="openPatientDrawer('James Liang')">
+                    <div class="appt-time">10:30</div>
+                    <div class="appt-av"><img src="https://i.pravatar.cc/100?img=14" alt=""></div>
+                    <div class="appt-main"><div class="appt-name">James Liang</div><div class="appt-rsn">Prescription renewal — hypertension</div></div>
+                    <div class="appt-btns"><button class="appt-btn-s start" onclick="event.stopPropagation();startConsult()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg> Start</button><button class="appt-btn-s" onclick="event.stopPropagation();openPatientDrawer('James Liang')">View</button><button class="appt-btn-s" onclick="event.stopPropagation();openOutcomeModal('James Liang')">Didn't attend</button></div>
+                  </div>
+
+                  <div class="appt-item" onclick="openPatientDrawer('Sunita Patel')">
+                    <div class="appt-time">11:00</div>
+                    <div class="appt-av"><img src="https://i.pravatar.cc/100?img=29" alt=""></div>
+                    <div class="appt-main"><div class="appt-name">Sunita Patel</div><div class="appt-rsn">New patient — general health assessment</div></div>
+                    <div class="appt-btns"><button class="appt-btn-s" onclick="event.stopPropagation();openPatientDrawer('Sunita Patel')">View</button></div>
+                  </div>
+
+                  <div class="appt-item" onclick="openPatientDrawer('Ben Thompson')">
+                    <div class="appt-time">11:30</div>
+                    <div class="appt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
+                    <div class="appt-main"><div class="appt-name">Ben Thompson</div><div class="appt-rsn">Mental health — anxiety follow-up</div></div>
+                    <div class="appt-btns"><button class="appt-btn-s" onclick="event.stopPropagation();openPatientDrawer('Ben Thompson')">View</button></div>
+                  </div>
+
+                  <!-- Free slot / lunch gap -->
+                  <div class="gap-chip">
+                    <span class="appt-time">12:00</span>
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="gap-txt">Lunch &amp; admin · until 13:00</span>
+                  </div>
+
+                  <div class="gap-chip">
+                    <span class="appt-time">13:00</span>
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M8 3v4M16 3v4M12 13v4M10 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    <span class="gap-txt">Open slot · until 14:00</span>
+                    <span class="gap-fill" onclick="toast('2 patients on waitlist — book into 13:00?')">Fill from waitlist →</span>
+                  </div>
+
+                  <div class="appt-item" onclick="openPatientDrawer('Anne-Claire Dubois')">
+                    <div class="appt-time">14:00</div>
+                    <div class="appt-av"><img src="https://i.pravatar.cc/100?img=37" alt=""></div>
+                    <div class="appt-main"><div class="appt-name">Anne-Claire Dubois</div><div class="appt-rsn">Pathology results review</div></div>
+                    <div class="appt-btns"><button class="appt-btn-s" onclick="event.stopPropagation();openPatientDrawer('Anne-Claire Dubois')">View</button></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- WEEKLY VIEW -->
+              <div id="tlWeeklyView" style="display:none;">
+                <div class="tl-week-grid">
+                  <div class="tl-week-day">
+                    <div class="tl-week-day-hd"><span>Mon</span><span class="dnum">16</span></div>
+                    <div class="tl-week-chip" onclick="toast('Opening Priya Nair…')"><div class="t">09:30</div><div class="n">Priya Nair</div></div>
+                    <div class="tl-week-chip" onclick="toast('Opening David Chen…')"><div class="t">13:15</div><div class="n">David Chen</div></div>
+                  </div>
+                  <div class="tl-week-day today">
+                    <div class="tl-week-day-hd"><span>Tue</span><span class="dnum">17</span></div>
+                    <div class="tl-week-chip" onclick="startConsult()"><div class="t">10:00</div><div class="n">Maria Rodriguez</div></div>
+                    <div class="tl-week-chip" onclick="toast('Opening James Liang…')"><div class="t">10:30</div><div class="n">James Liang</div></div>
+                    <div class="tl-week-chip" onclick="toast('Opening Sunita Patel…')"><div class="t">11:00</div><div class="n">Sunita Patel</div></div>
+                    <div class="tl-week-chip" onclick="toast('Opening Ben Thompson…')"><div class="t">11:30</div><div class="n">Ben Thompson</div></div>
+                    <div class="tl-week-chip" onclick="toast('Opening Anne-Claire Dubois…')"><div class="t">14:00</div><div class="n">Anne-Claire Dubois</div></div>
+                  </div>
+                  <div class="tl-week-day">
+                    <div class="tl-week-day-hd"><span>Wed</span><span class="dnum">18</span></div>
+                    <div class="tl-week-chip" onclick="toast('Opening David Chen…')"><div class="t">09:00</div><div class="n">David Chen</div></div>
+                  </div>
+                  <div class="tl-week-day">
+                    <div class="tl-week-day-hd"><span>Thu</span><span class="dnum">19</span></div>
+                    <div class="tl-week-chip" onclick="toast('Opening Anne-Claire Dubois…')"><div class="t">09:15</div><div class="n">Anne-Claire Dubois</div></div>
+                    <div class="tl-week-chip" onclick="toast('Opening Sunita Patel…')"><div class="t">10:45</div><div class="n">Sunita Patel</div></div>
+                  </div>
+                  <div class="tl-week-day">
+                    <div class="tl-week-day-hd"><span>Fri</span><span class="dnum">20</span></div>
+                    <div class="tl-week-chip" onclick="toast('Opening James Liang…')"><div class="t">09:30</div><div class="n">James Liang</div></div>
+                    <div class="tl-week-chip" onclick="toast('Opening Ben Thompson…')"><div class="t">11:00</div><div class="n">Ben Thompson</div></div>
+                    <div class="tl-week-chip" onclick="toast('Opening Priya Nair…')"><div class="t">15:30</div><div class="n">Priya Nair</div></div>
+                  </div>
+                  <div class="tl-week-day muted">
+                    <div class="tl-week-day-hd"><span>Sat</span><span class="dnum">21</span></div>
+                  </div>
+                  <div class="tl-week-day muted">
+                    <div class="tl-week-day-hd"><span>Sun</span><span class="dnum">22</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MONTHLY VIEW -->
+              <div id="tlMonthlyView" style="display:none;">
+                <div class="tl-month-grid">
+                  <div class="tl-month-dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                  <div class="tl-month-cells" id="tlMonthCells"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right panel — live consult -->
+          <div class="p-right" id="pRight">
             <div class="video-w" id="videoWidget">
               <div class="video-main">
                 <div class="v-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
@@ -676,146 +981,40 @@ svg { display: block; }
               </div>
             </div>
 
-            <div class="p-card">
-              <div class="pt-head">
-                <div class="pt-av-lg"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
-                <div>
-                  <div class="pt-nm">Maria Rodriguez</div>
-                  <div class="pt-meta">DOB 14 Mar 1972 · F<br>Medicare 2847 0293 1<br><span class="mp"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg> Sydney NSW</span></div>
-                </div>
+            <div class="p-card chart-card-grow">
+              <div class="p-card-head"><div class="p-card-title">Consults — last 7 days</div><span class="p-card-action" onclick="showPortalScreen('reports')">View reports</span></div>
+              <div class="line-chart-wrap">
+                <svg class="line-chart-svg" viewBox="0 0 280 120" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="lineFillGrad2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" class="grad-stop-1"/>
+                      <stop offset="100%" class="grad-stop-2"/>
+                    </linearGradient>
+                  </defs>
+                  <line class="grid-ln" x1="0" y1="20" x2="280" y2="20"/>
+                  <line class="grid-ln" x1="0" y1="65" x2="280" y2="65"/>
+                  <line class="grid-ln" x1="0" y1="110" x2="280" y2="110"/>
+                  <path fill="url(#lineFillGrad2)" d="M0,110 L0,43.3 L46.7,25.6 L93.3,54.4 L140,18.9 L186.7,34.4 L233.3,87.8 L280,98.9 L280,110 Z"/>
+                  <polyline class="ln-completed" points="0,43.3 46.7,25.6 93.3,54.4 140,18.9 186.7,34.4 233.3,87.8 280,98.9"/>
+                  <polyline class="ln-cancelled" points="0,105.6 46.7,103.3 93.3,103.3 140,101.1 186.7,101.1 233.3,105.6 280,107.8"/>
+                  <circle class="dot-completed" cx="0" cy="43.3" r="3.5"></circle><circle class="dot-completed" cx="46.7" cy="25.6" r="3.5"></circle><circle class="dot-completed" cx="93.3" cy="54.4" r="3.5"></circle><circle class="dot-completed" cx="140" cy="18.9" r="3.5"></circle><circle class="dot-completed" cx="186.7" cy="34.4" r="3.5"></circle><circle class="dot-completed" cx="233.3" cy="87.8" r="3.5"></circle><circle class="dot-completed" cx="280" cy="98.9" r="3.5"></circle>
+                  <circle class="dot-cancelled" cx="0" cy="105.6" r="3"></circle><circle class="dot-cancelled" cx="46.7" cy="103.3" r="3"></circle><circle class="dot-cancelled" cx="93.3" cy="103.3" r="3"></circle><circle class="dot-cancelled" cx="140" cy="101.1" r="3"></circle><circle class="dot-cancelled" cx="186.7" cy="101.1" r="3"></circle><circle class="dot-cancelled" cx="233.3" cy="105.6" r="3"></circle><circle class="dot-cancelled" cx="280" cy="107.8" r="3"></circle>
+                  <line class="hover-guideline" x1="0" y1="0" x2="0" y2="120"></line>
+                  <g class="hover-bands">
+                    <rect class="hover-band" data-day-idx="0" x="-23.3" y="0" width="46.7" height="120" data-tip="Mon — Completed 30 · Cancelled 2"></rect>
+                    <rect class="hover-band" data-day-idx="1" x="23.3" y="0" width="46.7" height="120" data-tip="Tue — Completed 38 · Cancelled 3"></rect>
+                    <rect class="hover-band" data-day-idx="2" x="70" y="0" width="46.7" height="120" data-tip="Wed — Completed 25 · Cancelled 3"></rect>
+                    <rect class="hover-band" data-day-idx="3" x="116.7" y="0" width="46.7" height="120" data-tip="Thu — Completed 41 · Cancelled 4"></rect>
+                    <rect class="hover-band" data-day-idx="4" x="163.3" y="0" width="46.7" height="120" data-tip="Fri — Completed 34 · Cancelled 4"></rect>
+                    <rect class="hover-band" data-day-idx="5" x="210" y="0" width="46.7" height="120" data-tip="Sat — Completed 10 · Cancelled 2"></rect>
+                    <rect class="hover-band" data-day-idx="6" x="256.7" y="0" width="46.7" height="120" data-tip="Sun — Completed 5 · Cancelled 1"></rect>
+                  </g>
+                </svg>
+                <div class="line-chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
               </div>
-              <div class="pt-sec">
-                <div class="pt-sec-lbl">Active Conditions</div>
-                <div class="tags-wrap"><span class="cond-tag">Type 2 Diabetes</span><span class="cond-tag">Hypertension</span><span class="cond-tag">Hyperlipidaemia</span></div>
-              </div>
-              <div class="pt-sec">
-                <div class="pt-sec-lbl">Current Medications</div>
-                <div class="tags-wrap"><span class="rx-tag">Metformin 500mg BD</span><span class="rx-tag">Ramipril 5mg</span><span class="rx-tag">Rosuvastatin 10mg</span></div>
-              </div>
-              <div class="pt-sec">
-                <div class="pt-sec-lbl">Last Visit Vitals</div>
-                <div class="vitals-row">
-                  <div class="vital-c"><div class="vital-v">126/78</div><div class="vital-l">BP</div></div>
-                  <div class="vital-c"><div class="vital-v">74</div><div class="vital-l">kg</div></div>
-                  <div class="vital-c"><div class="vital-v">6.8%</div><div class="vital-l">HbA1c</div></div>
-                  <div class="vital-c"><div class="vital-v">72</div><div class="vital-l">HR</div></div>
-                </div>
-              </div>
-              <div class="pt-action-row">
-                <button class="p-btn" onclick="toast('Opening full record…')"><svg viewBox="0 0 24 24" fill="none"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Record</button>
-                <button class="p-btn" onclick="toast('e-Prescribe — coming soon')"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg> Prescribe</button>
-                <button class="p-btn" onclick="toast('Referral — coming soon')"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Refer</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right panel — Day Timeline -->
-          <div class="tl-col">
-            <div class="p-card">
-              <div class="p-card-head">
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <div class="p-card-title">Day Timeline</div>
-                  <span class="ontime late" title="Running behind scheduled times">
-                    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    +5 min behind
-                  </span>
-                </div>
-                <div style="display:flex;gap:8px;align-items:center;">
-                  <span class="p-card-action" onclick="toast('Week view — coming soon')">Week view</span>
-                </div>
-              </div>
-
-              <!-- Capacity meter -->
-              <div class="cap-wrap">
-                <div class="cap-top">
-                  <span class="cap-ttl">Day capacity</span>
-                  <span class="cap-num"><b>6.5h</b> booked · <b>1.5h</b> free of 9h</span>
-                </div>
-                <div class="cap-bar">
-                  <div class="cap-seg cap-booked" style="flex-basis:70%"></div>
-                  <div class="cap-seg cap-admin" style="flex-basis:12%"></div>
-                  <div class="cap-seg cap-free" style="flex-basis:18%"></div>
-                </div>
-                <div class="cap-legend">
-                  <span class="cap-leg"><i style="background:var(--blue)"></i> Booked</span>
-                  <span class="cap-leg"><i style="background:var(--violet)"></i> Admin / notes</span>
-                  <span class="cap-leg"><i style="background:var(--hair)"></i> Free</span>
-                </div>
-              </div>
-
-              <div class="p-tabs">
-                <div class="p-tab p-tab-active">Upcoming (8)</div>
-                <div class="p-tab" onclick="toast('1 consult in progress')">In Progress (1)</div>
-                <div class="p-tab" onclick="toast('4 consults completed today')">Completed (4)</div>
-              </div>
-
-              <div class="tl">
-                <!-- Completed -->
-                <div class="appt-item done" onclick="toast('Opening Priya Nair\'s completed visit…')">
-                  <div class="appt-time">09:30</div>
-                  <div class="appt-av"><img src="https://i.pravatar.cc/100?img=47" alt=""></div>
-                  <div class="appt-main"><div class="appt-name">Priya Nair</div><div class="appt-rsn">Skin check — annual review</div></div>
-                  <span class="tl-done-tick"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </div>
-
-                <!-- Live -->
-                <div class="appt-item live" onclick="startConsult()">
-                  <div class="appt-time">10:00</div>
-                  <div class="appt-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
-                  <div class="appt-main"><div class="appt-name">Maria Rodriguez</div><div class="appt-rsn">Chronic care review — diabetes follow-up</div></div>
-                  <span class="tl-live-timer"><span class="pulse"></span> 18:42</span>
-                  <div class="appt-btns"><button class="appt-btn-s start" onclick="event.stopPropagation();startConsult()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg> Resume</button></div>
-                </div>
-
-                <!-- Now divider -->
-                <div class="appt-divider"><span class="appt-time" style="color:var(--blue)">10:18</span><div class="ln"></div><span class="lbl">Now</span></div>
-
-                <!-- Next -->
-                <div class="appt-item next" onclick="toast('Opening James Liang\'s record…')">
-                  <div class="appt-time">10:30</div>
-                  <div class="appt-av"><img src="https://i.pravatar.cc/100?img=14" alt=""></div>
-                  <div class="appt-main"><div class="appt-name">James Liang</div><div class="appt-rsn">Prescription renewal — hypertension</div></div>
-                  <div class="pill-tag pt-check">Check-in</div>
-                  <div class="appt-btns"><button class="appt-btn-s start" onclick="event.stopPropagation();toast('Starting James Liang consult…')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg> Start</button><button class="appt-btn-s" onclick="event.stopPropagation();toast('Opening notes…')">Notes</button></div>
-                </div>
-
-                <div class="appt-item" onclick="toast('Opening Sunita Patel intake form…')">
-                  <div class="appt-time">11:00</div>
-                  <div class="appt-av"><img src="https://i.pravatar.cc/100?img=29" alt=""></div>
-                  <div class="appt-main"><div class="appt-name">Sunita Patel</div><div class="appt-rsn">New patient — general health assessment</div></div>
-                  <div class="pill-tag pt-new">New Patient</div>
-                  <div class="appt-btns"><button class="appt-btn-s" onclick="event.stopPropagation();toast('Viewing intake form…')">View intake</button><button class="appt-btn-s" onclick="event.stopPropagation();showPortalScreen('notes')">Notes</button></div>
-                </div>
-
-                <div class="appt-item" onclick="toast('Opening Ben Thompson\'s record…')">
-                  <div class="appt-time">11:30</div>
-                  <div class="appt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
-                  <div class="appt-main"><div class="appt-name">Ben Thompson</div><div class="appt-rsn">Mental health — anxiety follow-up</div></div>
-                  <div class="pill-tag pt-tele">Telehealth</div>
-                  <div class="appt-btns"><button class="appt-btn-s" onclick="event.stopPropagation();toast('Opening record…')">View</button><button class="appt-btn-s" onclick="event.stopPropagation();showPortalScreen('notes')">Notes</button></div>
-                </div>
-
-                <!-- Free slot / lunch gap -->
-                <div class="gap-chip">
-                  <span class="appt-time">12:00</span>
-                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="gap-txt">Lunch &amp; admin · until 13:00</span>
-                </div>
-
-                <div class="gap-chip">
-                  <span class="appt-time">13:00</span>
-                  <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M8 3v4M16 3v4M12 13v4M10 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                  <span class="gap-txt">Open slot · until 14:00</span>
-                  <span class="gap-fill" onclick="toast('2 patients on waitlist — book into 13:00?')">Fill from waitlist →</span>
-                </div>
-
-                <div class="appt-item" onclick="toast('Opening Anne-Claire Dubois results…')">
-                  <div class="appt-time">14:00</div>
-                  <div class="appt-av"><img src="https://i.pravatar.cc/100?img=37" alt=""></div>
-                  <div class="appt-main"><div class="appt-name">Anne-Claire Dubois</div><div class="appt-rsn">Pathology results review</div></div>
-                  <div class="pill-tag pt-check">Results</div>
-                  <div class="appt-btns"><button class="appt-btn-s" onclick="event.stopPropagation();toast('Loading pathology results…')">View results</button><button class="appt-btn-s" onclick="event.stopPropagation();showPortalScreen('notes')">Notes</button></div>
-                </div>
+              <div class="chart-legend">
+                <span class="chart-legend-item"><span class="chart-legend-dot completed"></span> Completed</span>
+                <span class="chart-legend-item"><span class="chart-legend-dot cancelled"></span> Cancelled</span>
               </div>
             </div>
           </div>
@@ -830,95 +1029,293 @@ svg { display: block; }
           <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Time saved</div><div class="stat-val">47m</div><div class="stat-sub" style="color:var(--text-soft)">vs manual notes</div></div>
           <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="stat-lbl">Accuracy</div><div class="stat-val">98%</div><div class="stat-sub" style="color:var(--teal)">Verified today</div></div>
         </div>
-        <div class="p-2col">
-          <div class="p-card">
-            <div class="p-card-head">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div class="p-card-title"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> AI Scribe — Maria Rodriguez</div>
-                <span class="rec-badge"><span class="pulse"></span> Recording</span>
-              </div>
-              <span class="p-card-action" onclick="toast('Full transcript view — coming soon')">View full transcript</span>
-            </div>
-            <div class="scribe-body">
-              <div class="scribe-transcript">"Patient reports HbA1c stable at 6.8% since last visit. Experiencing some fatigue in afternoons. No hypoglycaemic episodes. Diet compliance good, exercise 3× per week. Metformin 500mg BD continued, no side effects reported…"</div>
-              <div class="soap-grid">
-                <div class="soap-s"><div class="soap-l">S — Subjective</div><div class="soap-t">Fatigue reported, stable glucose control, no hypo episodes. Exercise 3×/wk, good diet compliance.</div></div>
-                <div class="soap-s"><div class="soap-l">O — Objective</div><div class="soap-t">HbA1c 6.8%. BP 126/78 mmHg. Weight stable at 74 kg. HR 72 bpm.</div></div>
-                <div class="soap-s"><div class="soap-l">A — Assessment</div><div class="soap-t">T2DM well-controlled. Fatigue may indicate iron deficiency anaemia — investigate.</div></div>
-                <div class="soap-s"><div class="soap-l">P — Plan</div><div class="soap-t">Order FBC / iron studies. Continue Metformin 500mg BD. Review in 3 months.</div></div>
-              </div>
-              <div class="scribe-acts">
-                <button class="p-btn" onclick="toast('Opening note editor…')">Edit note</button>
-                <button class="p-btn" onclick="toast('Pathology request form — coming soon')">Request pathology</button>
-                <button class="p-btn primary" onclick="toast('SOAP note approved and saved to Maria Rodriguez\'s record')">Approve &amp; save</button>
+        <div class="p-card" style="--act-w:184px;">
+          <div class="p-card-head">
+            <div class="p-card-title">AI Scribe</div>
+            <div class="p-card-head-actions">
+              <div class="card-search" id="scribeSearchWrap">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input type="text" placeholder="Search patients…" oninput="filterRows(this, '.scribe-row', '#scribeNoResults', ['.pt-row-nm','.pt-row-meta'])">
+                <span class="clear-x" onclick="clearCardSearch(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
               </div>
             </div>
           </div>
+          <div class="p-tabs">
+            <div class="p-tab p-tab-active">All</div>
+            <div class="p-tab" onclick="toast('1 consult currently recording')">Recording (1)</div>
+            <div class="p-tab" onclick="toast('6 drafts awaiting review')">Drafts (6)</div>
+            <div class="p-tab" onclick="toast('3 notes approved today')">Approved (3)</div>
+          </div>
+          <div class="pt-list-head"><span class="c-spacer"></span><span class="c-name">Patient</span><span class="c-cond">Status</span><span class="c-last">Visit date</span><span class="c-act">Actions</span></div>
 
-          <div class="p-card">
-            <div class="p-card-head"><div class="p-card-title">Draft queue</div><span class="p-card-action" onclick="toast('View all drafts')">View all</span></div>
-            <div class="appt-row" onclick="toast('Opening draft for James Liang…')">
-              <div class="appt-av"><img src="https://i.pravatar.cc/100?img=14" alt=""></div>
-              <div style="flex:1;"><div class="appt-name">James Liang</div><div class="appt-rsn">Prescription renewal — draft ready</div></div>
-              <div class="pill-tag pt-tele">Draft</div>
-            </div>
-            <div class="appt-row" onclick="toast('Opening draft for Ben Thompson…')">
-              <div class="appt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
-              <div style="flex:1;"><div class="appt-name">Ben Thompson</div><div class="appt-rsn">Mental health follow-up — draft ready</div></div>
-              <div class="pill-tag pt-tele">Draft</div>
-            </div>
-            <div class="appt-row" onclick="toast('Opening draft for Anne-Claire Dubois…')">
-              <div class="appt-av"><img src="https://i.pravatar.cc/100?img=37" alt=""></div>
-              <div style="flex:1;"><div class="appt-name">Anne-Claire Dubois</div><div class="appt-rsn">Results review — draft ready</div></div>
-              <div class="pill-tag pt-tele">Draft</div>
-            </div>
-            <div class="appt-row" onclick="toast('Opening draft for Priya Nair…')">
-              <div class="appt-av"><img src="https://i.pravatar.cc/100?img=47" alt=""></div>
-              <div style="flex:1;"><div class="appt-name">Priya Nair</div><div class="appt-rsn">Skin check — draft ready</div></div>
-              <div class="pill-tag pt-tele">Draft</div>
-            </div>
-            <div class="appt-row" onclick="toast('Opening draft for Sunita Patel…')">
-              <div class="appt-av"><img src="https://i.pravatar.cc/100?img=29" alt=""></div>
-              <div style="flex:1;"><div class="appt-name">Sunita Patel</div><div class="appt-rsn">General health assessment — draft ready</div></div>
-              <div class="pill-tag pt-tele">Draft</div>
-            </div>
-            <div class="appt-row" onclick="toast('Opening draft for David Chen…')">
-              <div class="appt-av"><img src="https://i.pravatar.cc/100?img=60" alt=""></div>
-              <div style="flex:1;"><div class="appt-name">David Chen</div><div class="appt-rsn">Asthma review — draft ready</div></div>
-              <div class="pill-tag pt-tele">Draft</div>
-            </div>
+          <div class="pt-row scribe-row" data-id="rec-maria" data-date="2025-06-17T10:00" onclick="openScribeDrawer('rec-maria')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Maria Rodriguez</div><div class="pt-row-meta">Chronic care review — diabetes follow-up</div></div>
+            <div class="pt-conds"><span class="rec-badge"><span class="pulse"></span> Recording</span></div>
+            <div class="pt-last">Today · <span class="v">10:00 AM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="AI Scribe" onclick="event.stopPropagation();openScribeDrawer('rec-maria')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="Medical Certificate" onclick="event.stopPropagation();openCertFormDrawer(scribeNotes['rec-maria'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="e-Prescriptions" onclick="event.stopPropagation();openRxFormDrawer(scribeNotes['rec-maria'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-act-btn" data-tip="Referral" onclick="event.stopPropagation();openRefFormDrawer(scribeNotes['rec-maria'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           </div>
+          <div class="pt-row scribe-row" data-id="draft-james" data-date="2025-06-17T09:45" onclick="openScribeDrawer('draft-james')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=14" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">James Liang</div><div class="pt-row-meta">Prescription renewal — hypertension</div></div>
+            <div class="pt-conds"><span class="status-badge sb-pending">Draft</span></div>
+            <div class="pt-last">Today · <span class="v">9:45 AM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="AI Scribe" onclick="event.stopPropagation();openScribeDrawer('draft-james')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="Medical Certificate" onclick="event.stopPropagation();openCertFormDrawer(scribeNotes['draft-james'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="e-Prescriptions" onclick="event.stopPropagation();openRxFormDrawer(scribeNotes['draft-james'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-act-btn" data-tip="Referral" onclick="event.stopPropagation();openRefFormDrawer(scribeNotes['draft-james'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <div class="pt-row scribe-row" data-id="draft-ben" data-date="2025-06-17T09:15" onclick="openScribeDrawer('draft-ben')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Ben Thompson</div><div class="pt-row-meta">Mental health — anxiety follow-up</div></div>
+            <div class="pt-conds"><span class="status-badge sb-pending">Draft</span></div>
+            <div class="pt-last">Today · <span class="v">9:15 AM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="AI Scribe" onclick="event.stopPropagation();openScribeDrawer('draft-ben')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="Medical Certificate" onclick="event.stopPropagation();openCertFormDrawer(scribeNotes['draft-ben'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="e-Prescriptions" onclick="event.stopPropagation();openRxFormDrawer(scribeNotes['draft-ben'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-act-btn" data-tip="Referral" onclick="event.stopPropagation();openRefFormDrawer(scribeNotes['draft-ben'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <div class="pt-row scribe-row" data-id="draft-anne" data-date="2025-06-17T08:50" onclick="openScribeDrawer('draft-anne')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=37" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Anne-Claire Dubois</div><div class="pt-row-meta">Pathology results review</div></div>
+            <div class="pt-conds"><span class="status-badge sb-pending">Draft</span></div>
+            <div class="pt-last">Today · <span class="v">8:50 AM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="AI Scribe" onclick="event.stopPropagation();openScribeDrawer('draft-anne')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="Medical Certificate" onclick="event.stopPropagation();openCertFormDrawer(scribeNotes['draft-anne'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="e-Prescriptions" onclick="event.stopPropagation();openRxFormDrawer(scribeNotes['draft-anne'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-act-btn" data-tip="Referral" onclick="event.stopPropagation();openRefFormDrawer(scribeNotes['draft-anne'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <div class="pt-row scribe-row" data-id="draft-priya" data-date="2025-06-17T09:30" onclick="openScribeDrawer('draft-priya')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=47" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Priya Nair</div><div class="pt-row-meta">Skin check — annual review</div></div>
+            <div class="pt-conds"><span class="status-badge sb-pending">Draft</span></div>
+            <div class="pt-last">Today · <span class="v">9:30 AM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="AI Scribe" onclick="event.stopPropagation();openScribeDrawer('draft-priya')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="Medical Certificate" onclick="event.stopPropagation();openCertFormDrawer(scribeNotes['draft-priya'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="e-Prescriptions" onclick="event.stopPropagation();openRxFormDrawer(scribeNotes['draft-priya'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-act-btn" data-tip="Referral" onclick="event.stopPropagation();openRefFormDrawer(scribeNotes['draft-priya'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <div class="pt-row scribe-row" data-id="draft-sunita" data-date="2025-06-16T11:00" onclick="openScribeDrawer('draft-sunita')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=29" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Sunita Patel</div><div class="pt-row-meta">New patient — general health assessment</div></div>
+            <div class="pt-conds"><span class="status-badge sb-pending">Draft</span></div>
+            <div class="pt-last">Yesterday · <span class="v">11:00 AM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="AI Scribe" onclick="event.stopPropagation();openScribeDrawer('draft-sunita')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="Medical Certificate" onclick="event.stopPropagation();openCertFormDrawer(scribeNotes['draft-sunita'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="e-Prescriptions" onclick="event.stopPropagation();openRxFormDrawer(scribeNotes['draft-sunita'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-act-btn" data-tip="Referral" onclick="event.stopPropagation();openRefFormDrawer(scribeNotes['draft-sunita'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <div class="pt-row scribe-row" data-id="draft-david" data-date="2025-06-11T00:00" onclick="openScribeDrawer('draft-david')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=60" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">David Chen</div><div class="pt-row-meta">Asthma review</div></div>
+            <div class="pt-conds"><span class="status-badge sb-pending">Draft</span></div>
+            <div class="pt-last">11 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="AI Scribe" onclick="event.stopPropagation();openScribeDrawer('draft-david')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="Medical Certificate" onclick="event.stopPropagation();openCertFormDrawer(scribeNotes['draft-david'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="e-Prescriptions" onclick="event.stopPropagation();openRxFormDrawer(scribeNotes['draft-david'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-act-btn" data-tip="Referral" onclick="event.stopPropagation();openRefFormDrawer(scribeNotes['draft-david'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <div class="pt-row scribe-row" data-id="appr-maria" data-date="2025-06-10T00:00" onclick="openScribeDrawer('appr-maria')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Maria Rodriguez</div><div class="pt-row-meta">Chronic care review — previous visit</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Approved</span></div>
+            <div class="pt-last">10 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="AI Scribe" onclick="event.stopPropagation();openScribeDrawer('appr-maria')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="Medical Certificate" onclick="event.stopPropagation();openCertFormDrawer(scribeNotes['appr-maria'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="e-Prescriptions" onclick="event.stopPropagation();openRxFormDrawer(scribeNotes['appr-maria'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-act-btn" data-tip="Referral" onclick="event.stopPropagation();openRefFormDrawer(scribeNotes['appr-maria'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <div class="pt-row scribe-row" data-id="appr-james" data-date="2025-06-17T09:45" onclick="openScribeDrawer('appr-james')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=14" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">James Liang</div><div class="pt-row-meta">Hypertension script renewal</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Approved</span></div>
+            <div class="pt-last">Today · <span class="v">9:45 AM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="AI Scribe" onclick="event.stopPropagation();openScribeDrawer('appr-james')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="Medical Certificate" onclick="event.stopPropagation();openCertFormDrawer(scribeNotes['appr-james'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="e-Prescriptions" onclick="event.stopPropagation();openRxFormDrawer(scribeNotes['appr-james'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-act-btn" data-tip="Referral" onclick="event.stopPropagation();openRefFormDrawer(scribeNotes['appr-james'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <div class="pt-row scribe-row" data-id="appr-ben" data-date="2025-06-16T14:30" onclick="openScribeDrawer('appr-ben')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Ben Thompson</div><div class="pt-row-meta">Anxiety follow-up</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Approved</span></div>
+            <div class="pt-last">Yesterday · <span class="v">2:30 PM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="AI Scribe" onclick="event.stopPropagation();openScribeDrawer('appr-ben')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="Medical Certificate" onclick="event.stopPropagation();openCertFormDrawer(scribeNotes['appr-ben'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="icon-act-btn" data-tip="e-Prescriptions" onclick="event.stopPropagation();openRxFormDrawer(scribeNotes['appr-ben'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="icon-act-btn" data-tip="Referral" onclick="event.stopPropagation();openRefFormDrawer(scribeNotes['appr-ben'].name)"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <div class="no-results" id="scribeNoResults">No patients match your search.</div>
         </div>
       </div>
 
       <!-- ── NOTES SCREEN ── -->
       <div class="p-screen" id="ps-notes">
-        <div class="p-card">
-          <div class="p-card-head"><div class="p-card-title">Clinical Notes</div><button class="p-btn primary" onclick="toast('New note — coming soon')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> New note</button></div>
+        <div class="p-stats">
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 4h6v3H9zM8.5 11.5h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="stat-lbl">Active certificates</div><div class="stat-val">4</div><div class="stat-sub" style="color:var(--teal)">Currently valid</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="stat-lbl">Issued this month</div><div class="stat-val">5</div><div class="stat-sub" style="color:var(--text-soft)">PDF certificates</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01M10.3 3.9 2.5 17.8a1.8 1.8 0 0 0 1.55 2.7h15.9a1.8 1.8 0 0 0 1.55-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Expiring soon</div><div class="stat-val">1</div><div class="stat-sub" style="color:var(--red)">Ends tomorrow</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Issued today</div><div class="stat-val">2</div><div class="stat-sub" style="color:var(--text-soft)">Maria, Priya</div></div>
+        </div>
+
+        <div class="p-card" style="--act-w:100px;">
+          <div class="p-card-head">
+            <div class="p-card-title">Medical Certificates</div>
+            <div class="p-card-head-actions">
+              <div class="card-search" id="certSearchWrap">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input type="text" placeholder="Search patients…" oninput="filterRows(this, '.cert-row', '#certNoResults', ['.pt-row-nm','.pt-row-meta'])">
+                <span class="clear-x" onclick="clearCardSearch(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              </div>
+              <button class="p-btn primary" onclick="openCertFormDrawer()"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> New certificate</button>
+            </div>
+          </div>
           <div class="p-tabs">
-            <div class="p-tab p-tab-active">Recent</div>
-            <div class="p-tab" onclick="toast('Filtered by AI-generated')">AI-generated</div>
-            <div class="p-tab" onclick="toast('Awaiting review')">Pending review (4)</div>
+            <div class="p-tab p-tab-active">All</div>
+            <div class="p-tab" onclick="toast('4 active certificates')">Active (4)</div>
+            <div class="p-tab" onclick="toast('1 certificate expiring soon')">Expiring soon (1)</div>
+            <div class="p-tab" onclick="toast('1 certificate expired')">Expired (1)</div>
           </div>
-          <div class="note-row" onclick="toast('Opening full note for Maria Rodriguez…')">
-            <div class="note-top"><div class="note-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div><div class="note-nm">Maria Rodriguez</div><div class="note-date">Today, 10:22 AM</div></div>
-            <div class="note-preview">T2DM chronic care review. HbA1c 6.8%, BP 126/78. Fatigue reported — FBC/iron studies ordered. Continue Metformin 500mg BD. Review in 3 months.</div>
-            <div class="note-ai"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> AI Scribe</div>
+          <div class="pt-list-head"><span class="c-spacer"></span><span class="c-name">Patient</span><span class="c-cond">Certificate</span><span class="c-last">Valid period</span><span class="c-act">Actions</span></div>
+
+          <div class="pt-row cert-row" data-id="cert-maria" data-date="2025-06-16T12:00" onclick="openCertViewDrawer('cert-maria')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Maria Rodriguez</div><div class="pt-row-meta">Medical Certificate — gastroenteritis</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Active</span></div>
+            <div class="pt-last">16–18 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openCertViewDrawer('cert-maria')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
           </div>
-          <div class="note-row" onclick="toast('Opening full note for James Liang…')">
-            <div class="note-top"><div class="note-av"><img src="https://i.pravatar.cc/100?img=14" alt=""></div><div class="note-nm">James Liang</div><div class="note-date">Today, 9:45 AM</div></div>
-            <div class="note-preview">Hypertension script renewal. BP well controlled on Ramipril 5mg. No adverse effects. Renewed for 6 months. Lifestyle advice given re: sodium reduction.</div>
-            <div class="note-ai"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> AI Scribe</div>
+          <div class="pt-row cert-row" data-id="cert-ben" data-date="2025-06-16T14:40" onclick="openCertViewDrawer('cert-ben')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Ben Thompson</div><div class="pt-row-meta">Medical Certificate — stress leave</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Active</span></div>
+            <div class="pt-last">17–24 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openCertViewDrawer('cert-ben')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
           </div>
-          <div class="note-row" onclick="toast('Opening full note for Ben Thompson…')">
-            <div class="note-top"><div class="note-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div><div class="note-nm">Ben Thompson</div><div class="note-date">Yesterday, 2:30 PM</div></div>
-            <div class="note-preview">Anxiety follow-up. Sertraline 50mg effective, patient reports reduced symptoms. Sleep improved. Referral to psychologist initiated. Next review 6 weeks.</div>
-            <div class="note-ai"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> AI Scribe</div>
+          <div class="pt-row cert-row" data-id="cert-priya" data-date="2025-06-17T09:40" onclick="openCertViewDrawer('cert-priya')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=47" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Priya Nair</div><div class="pt-row-meta">Carer's Certificate — dependent care</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Active</span></div>
+            <div class="pt-last">20–21 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openCertViewDrawer('cert-priya')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
           </div>
-          <div class="note-row" onclick="toast('Opening full note for Sunita Patel…')">
-            <div class="note-top"><div class="note-av"><img src="https://i.pravatar.cc/100?img=29" alt=""></div><div class="note-nm">Sunita Patel</div><div class="note-date">Yesterday, 11:00 AM</div></div>
-            <div class="note-preview">New patient intake. 34F, no significant PMHx. Presenting for general health check. Vaccinations up to date. BMI 22.4. Full bloods ordered as baseline.</div>
+          <div class="pt-row cert-row" data-id="cert-anne" data-date="2025-06-17T08:55" onclick="openCertViewDrawer('cert-anne')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=37" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Anne-Claire Dubois</div><div class="pt-row-meta">Medical Certificate — post-op recovery</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Active</span> <span class="claim-reject-reason" style="margin-top:0;color:var(--red);">Ends tomorrow</span></div>
+            <div class="pt-last">17–18 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openCertViewDrawer('cert-anne')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
           </div>
+          <div class="pt-row cert-row" data-id="cert-david" data-date="2025-06-11T00:00" onclick="openCertViewDrawer('cert-david')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=60" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">David Chen</div><div class="pt-row-meta">Medical Certificate — asthma exacerbation</div></div>
+            <div class="pt-conds"><span class="status-badge sb-rejected">Expired</span></div>
+            <div class="pt-last">11–12 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openCertViewDrawer('cert-david')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+          </div>
+          <div class="no-results" id="certNoResults">No patients match your search.</div>
+        </div>
+      </div>
+
+      <!-- ── E-PRESCRIPTIONS SCREEN ── -->
+      <div class="p-screen" id="ps-prescriptions">
+        <div class="p-stats">
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="stat-lbl">Active scripts</div><div class="stat-val">4</div><div class="stat-sub" style="color:var(--teal)">Current patients</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Pending dispense</div><div class="stat-val">1</div><div class="stat-sub" style="color:var(--amber)">At pharmacy</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01M10.3 3.9 2.5 17.8a1.8 1.8 0 0 0 1.55 2.7h15.9a1.8 1.8 0 0 0 1.55-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Expiring soon</div><div class="stat-val">1</div><div class="stat-sub" style="color:var(--red)">0 repeats left</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="stat-lbl">Issued this month</div><div class="stat-val">5</div><div class="stat-sub" style="color:var(--text-soft)">e-Scripts sent</div></div>
+        </div>
+
+        <div class="p-card" style="--act-w:100px;">
+          <div class="p-card-head">
+            <div class="p-card-title">e-Prescriptions</div>
+            <div class="p-card-head-actions">
+              <div class="card-search" id="rxSearchWrap">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input type="text" placeholder="Search patients…" oninput="filterRows(this, '.rx-row', '#rxNoResults', ['.pt-row-nm','.pt-row-meta'])">
+                <span class="clear-x" onclick="clearCardSearch(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              </div>
+              <button class="p-btn primary" onclick="openRxFormDrawer()"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> New prescription</button>
+            </div>
+          </div>
+          <div class="p-tabs">
+            <div class="p-tab p-tab-active">All</div>
+            <div class="p-tab" onclick="toast('4 active scripts')">Active (4)</div>
+            <div class="p-tab" onclick="toast('1 script pending dispense')">Pending dispense (1)</div>
+            <div class="p-tab" onclick="toast('1 script expiring soon')">Expiring soon (1)</div>
+          </div>
+          <div class="pt-list-head"><span class="c-spacer"></span><span class="c-name">Patient</span><span class="c-cond">Medication</span><span class="c-last">Date issued</span><span class="c-act">Actions</span></div>
+
+          <div class="pt-row rx-row" data-id="rx-maria" data-date="2025-06-17T08:00" onclick="openRxViewDrawer('rx-maria')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Maria Rodriguez</div><div class="pt-row-meta">Metformin 500mg BD · 4 of 5 repeats</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Active</span></div>
+            <div class="pt-last">17 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openRxViewDrawer('rx-maria')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+          </div>
+          <div class="pt-row rx-row" data-id="rx-james" data-date="2025-06-17T09:45" onclick="openRxViewDrawer('rx-james')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=14" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">James Liang</div><div class="pt-row-meta">Ramipril 5mg · 4 of 5 repeats</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Active</span></div>
+            <div class="pt-last">Today · <span class="v">9:45 AM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openRxViewDrawer('rx-james')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+          </div>
+          <div class="pt-row rx-row" data-id="rx-ben" data-date="2025-06-16T14:30" onclick="openRxViewDrawer('rx-ben')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Ben Thompson</div><div class="pt-row-meta">Sertraline 50mg · 2 of 3 repeats</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Active</span></div>
+            <div class="pt-last">Yesterday · <span class="v">2:30 PM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openRxViewDrawer('rx-ben')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+          </div>
+          <div class="pt-row rx-row" data-id="rx-anne" data-date="2025-06-12T00:00" onclick="openRxViewDrawer('rx-anne')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=37" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Anne-Claire Dubois</div><div class="pt-row-meta">Rosuvastatin 10mg · 0 of 5 repeats</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Active</span> <span class="claim-reject-reason" style="margin-top:0;">Expiring — 0 repeats</span></div>
+            <div class="pt-last">12 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openRxViewDrawer('rx-anne')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+          </div>
+          <div class="pt-row rx-row" data-id="rx-david" data-date="2025-06-11T00:00" onclick="openRxViewDrawer('rx-david')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=60" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">David Chen</div><div class="pt-row-meta">Salbutamol 100mcg inhaler · 2 puffs PRN</div></div>
+            <div class="pt-conds"><span class="status-badge sb-pending">Pending dispense</span></div>
+            <div class="pt-last">11 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openRxViewDrawer('rx-david')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+          </div>
+          <div class="no-results" id="rxNoResults">No patients match your search.</div>
+        </div>
+      </div>
+
+      <!-- ── REFERRALS SCREEN ── -->
+      <div class="p-screen" id="ps-referrals">
+        <div class="p-stats">
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Active referrals</div><div class="stat-val">3</div><div class="stat-sub" style="color:var(--teal)">In progress</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Awaiting specialist</div><div class="stat-val">2</div><div class="stat-sub" style="color:var(--amber)">No response yet</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Completed</div><div class="stat-val">1</div><div class="stat-sub" style="color:var(--text-soft)">This month</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01M10.3 3.9 2.5 17.8a1.8 1.8 0 0 0 1.55 2.7h15.9a1.8 1.8 0 0 0 1.55-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Urgent</div><div class="stat-val">1</div><div class="stat-sub" style="color:var(--red)">Needs follow-up</div></div>
+        </div>
+
+        <div class="p-card" style="--act-w:100px;">
+          <div class="p-card-head">
+            <div class="p-card-title">Referrals</div>
+            <div class="p-card-head-actions">
+              <div class="card-search" id="refSearchWrap">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input type="text" placeholder="Search patients…" oninput="filterRows(this, '.ref-row', '#refNoResults', ['.pt-row-nm','.pt-row-meta'])">
+                <span class="clear-x" onclick="clearCardSearch(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              </div>
+              <button class="p-btn primary" onclick="openRefFormDrawer()"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> New referral</button>
+            </div>
+          </div>
+          <div class="p-tabs">
+            <div class="p-tab p-tab-active">All</div>
+            <div class="p-tab" onclick="toast('2 referrals sent, awaiting specialist')">Sent (2)</div>
+            <div class="p-tab" onclick="toast('1 referral accepted')">Accepted (1)</div>
+            <div class="p-tab" onclick="toast('1 referral completed')">Completed (1)</div>
+          </div>
+          <div class="pt-list-head"><span class="c-spacer"></span><span class="c-name">Patient</span><span class="c-cond">Refer to</span><span class="c-last">Date</span><span class="c-act">Actions</span></div>
+
+          <div class="pt-row ref-row" data-id="ref-ben" data-date="2025-06-16T14:35" onclick="openRefViewDrawer('ref-ben')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Ben Thompson</div><div class="pt-row-meta">Psychologist — anxiety management</div></div>
+            <div class="pt-conds"><span class="status-badge sb-submitted">Sent</span></div>
+            <div class="pt-last">Yesterday · <span class="v">2:35 PM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openRefViewDrawer('ref-ben')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+          </div>
+          <div class="pt-row ref-row" data-id="ref-priya" data-date="2025-06-17T09:35" onclick="openRefViewDrawer('ref-priya')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=47" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Priya Nair</div><div class="pt-row-meta">Dermatologist — lesion biopsy <span style="color:var(--red);font-weight:700;">· Urgent</span></div></div>
+            <div class="pt-conds"><span class="status-badge sb-submitted">Sent</span></div>
+            <div class="pt-last">Today · <span class="v">9:35 AM</span></div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openRefViewDrawer('ref-priya')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+          </div>
+          <div class="pt-row ref-row" data-id="ref-anne" data-date="2025-06-10T00:00" onclick="openRefViewDrawer('ref-anne')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=37" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">Anne-Claire Dubois</div><div class="pt-row-meta">Rheumatologist — osteoarthritis review</div></div>
+            <div class="pt-conds"><span class="status-badge sb-pending">Accepted</span></div>
+            <div class="pt-last">10 Jun 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openRefViewDrawer('ref-anne')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+          </div>
+          <div class="pt-row ref-row" data-id="ref-david" data-date="2025-05-28T00:00" onclick="openRefViewDrawer('ref-david')">
+            <div class="pt-av"><img src="https://i.pravatar.cc/100?img=60" alt=""></div>
+            <div class="pt-id"><div class="pt-row-nm">David Chen</div><div class="pt-row-meta">Respiratory specialist — asthma review</div></div>
+            <div class="pt-conds"><span class="status-badge sb-approved">Completed</span></div>
+            <div class="pt-last">28 May 2025</div>
+            <div class="pt-col-actions"><button class="icon-act-btn" data-tip="View" onclick="event.stopPropagation();openRefViewDrawer('ref-david')"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+          </div>
+          <div class="no-results" id="refNoResults">No patients match your search.</div>
         </div>
       </div>
 
@@ -939,14 +1336,16 @@ svg { display: block; }
                 <input type="text" placeholder="Search claims…" oninput="filterRows(this, '.claim-row', '#claimsNoResults', ['.claim-name','.claim-sub','.mbs-code'])">
                 <span class="clear-x" onclick="clearCardSearch(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
               </div>
-              <button class="p-btn primary" onclick="toast('Submit new claim — coming soon')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Submit claim</button>
+              <button class="p-btn primary" onclick="openClaimModal()"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Submit claim</button>
             </div>
           </div>
           <div class="p-tabs">
             <div class="p-tab p-tab-active">All claims</div>
             <div class="p-tab" onclick="toast('3 pending claims')">Pending (3)</div>
             <div class="p-tab" onclick="toast('Approved claims')">Approved</div>
+            <div class="p-tab" onclick="toast('1 rejected claim — needs resubmission')">Rejected (1)</div>
           </div>
+          <div id="claimsListBody">
           <div class="claim-row" onclick="toast('Opening claim detail — MBS 92011')">
             <div class="mbs-code">MBS 92011</div>
             <div class="claim-info"><div class="claim-name">Maria Rodriguez</div><div class="claim-sub">Telehealth consult · 17 Jun 2025</div></div>
@@ -965,6 +1364,17 @@ svg { display: block; }
             <div class="claim-amt">$80.10</div>
             <span class="status-badge sb-pending">Pending</span>
           </div>
+          <div class="claim-row" onclick="event.stopPropagation();">
+            <div class="mbs-code">MBS 91890</div>
+            <div class="claim-info">
+              <div class="claim-name">David Chen</div>
+              <div class="claim-sub">Telehealth consult · 14 Jun 2025</div>
+              <div class="claim-reject-reason">Rejected — Medicare number mismatch</div>
+            </div>
+            <div class="claim-amt">$41.20</div>
+            <span class="status-badge sb-rejected">Rejected</span>
+            <button class="p-btn" onclick="event.stopPropagation();openClaimModal('David Chen','MBS 91890',41.20,true)">Resubmit</button>
+          </div>
           <div class="claim-row" onclick="toast('Opening claim detail — MBS 92011')">
             <div class="mbs-code">MBS 92011</div>
             <div class="claim-info"><div class="claim-name">Sunita Patel</div><div class="claim-sub">Telehealth consult · 16 Jun 2025</div></div>
@@ -976,6 +1386,7 @@ svg { display: block; }
             <div class="claim-info"><div class="claim-name">Anne-Claire Dubois</div><div class="claim-sub">Long consult · 15 Jun 2025</div></div>
             <div class="claim-amt">$80.10</div>
             <span class="status-badge sb-pending">Pending</span>
+          </div>
           </div>
           <div class="no-results" id="claimsNoResults">No claims match your search.</div>
         </div>
@@ -990,7 +1401,7 @@ svg { display: block; }
           <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Bulk-billed</div><div class="stat-val">92%</div><div class="stat-sub" style="color:var(--teal)">of consults</div></div>
         </div>
 
-        <div class="p-card">
+        <div class="p-card" style="--act-w:92px;">
           <div class="p-card-head">
             <div class="p-card-title">All Patients</div>
             <div class="p-card-head-actions">
@@ -1008,44 +1419,44 @@ svg { display: block; }
             <div class="p-tab" onclick="toast('Review due')">Review due (9)</div>
             <div class="p-tab" onclick="toast('New patients')">New (38)</div>
           </div>
-          <div class="pt-list-head"><span class="c-name">Patient</span><span class="c-cond">Conditions</span><span class="c-last">Last visit</span><span class="c-act"></span></div>
+          <div class="pt-list-head"><span class="c-spacer"></span><span class="c-name">Patient</span><span class="c-cond">Conditions</span><span class="c-last">Last visit</span><span class="c-act"></span></div>
 
-          <div class="pt-row" onclick="showPortalScreen('notes')">
+          <div class="pt-row" data-date="2025-06-17T10:00" onclick="showPortalScreen('notes')">
             <div class="pt-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
             <div class="pt-id"><div class="pt-row-nm">Maria Rodriguez</div><div class="pt-row-meta">34 F · Medicare ···· 4821 · Active</div></div>
             <div class="pt-conds"><span class="cond-pill">Type 2 Diabetes</span><span class="cond-pill">Iron deficiency</span></div>
             <div class="pt-last">Today · <span class="v">10:00 AM</span></div>
             <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('Maria Rodriguez')">Book</button></div>
           </div>
-          <div class="pt-row" onclick="showPortalScreen('notes')">
+          <div class="pt-row" data-date="2025-06-17T09:45" onclick="showPortalScreen('notes')">
             <div class="pt-av"><img src="https://i.pravatar.cc/100?img=14" alt=""></div>
             <div class="pt-id"><div class="pt-row-nm">James Liang</div><div class="pt-row-meta">52 M · Medicare ···· 7193 · Active</div></div>
             <div class="pt-conds"><span class="cond-pill">Hypertension</span></div>
             <div class="pt-last">Today · <span class="v">9:45 AM</span></div>
             <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('James Liang')">Book</button></div>
           </div>
-          <div class="pt-row" onclick="showPortalScreen('notes')">
+          <div class="pt-row" data-date="2025-06-16T12:00" onclick="showPortalScreen('notes')">
             <div class="pt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
             <div class="pt-id"><div class="pt-row-nm">Ben Thompson</div><div class="pt-row-meta">29 M · Medicare ···· 3360 · Review due</div></div>
             <div class="pt-conds"><span class="cond-pill">Anxiety</span><span class="cond-pill">MH care plan</span></div>
             <div class="pt-last">Yesterday</div>
             <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('Ben Thompson')">Book</button></div>
           </div>
-          <div class="pt-row" onclick="showPortalScreen('notes')">
+          <div class="pt-row" data-date="2025-06-16T00:00" onclick="showPortalScreen('notes')">
             <div class="pt-av"><img src="https://i.pravatar.cc/100?img=29" alt=""></div>
-            <div class="pt-id"><div class="pt-row-nm">Sunita Patel</div><div class="pt-row-meta">41 F · Medicare ···· 5582 · Active</div></div>
+            <div class="pt-id"><div class="pt-row-nm">Sunita Patel</div><div class="pt-row-meta">41 F · Medicare ···· 5582 · <span style="color:var(--amber);font-weight:600;">Unverified</span></div></div>
             <div class="pt-conds"><span class="cond-pill">Asthma</span></div>
             <div class="pt-last">16 Jun 2025</div>
             <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('Sunita Patel')">Book</button></div>
           </div>
-          <div class="pt-row" onclick="showPortalScreen('notes')">
+          <div class="pt-row" data-date="2025-06-15T00:00" onclick="showPortalScreen('notes')">
             <div class="pt-av"><img src="https://i.pravatar.cc/100?img=37" alt=""></div>
             <div class="pt-id"><div class="pt-row-nm">Anne-Claire Dubois</div><div class="pt-row-meta">63 F · Medicare ···· 9014 · Care plan</div></div>
             <div class="pt-conds"><span class="cond-pill">Osteoarthritis</span><span class="cond-pill">Hypertension</span></div>
             <div class="pt-last">15 Jun 2025</div>
             <div class="pt-col-actions"><button class="p-btn" onclick="event.stopPropagation();openApptDrawer('Anne-Claire Dubois')">Book</button></div>
           </div>
-          <div class="pt-row" onclick="showPortalScreen('notes')">
+          <div class="pt-row" data-date="2025-06-11T00:00" onclick="showPortalScreen('notes')">
             <div class="pt-av"><img src="https://i.pravatar.cc/100?img=12" alt=""></div>
             <div class="pt-id"><div class="pt-row-nm">David Chen</div><div class="pt-row-meta">47 M · Medicare ···· 2207 · Active</div></div>
             <div class="pt-conds"><span class="cond-pill">High cholesterol</span></div>
@@ -1066,16 +1477,40 @@ svg { display: block; }
         </div>
 
         <div class="p-2col">
-          <div class="p-card">
+          <div class="p-card chart-card-grow">
             <div class="p-card-head"><div class="p-card-title">Consults — last 7 days</div><span class="p-card-action" onclick="toast('Export CSV — coming soon')">Export</span></div>
-            <div class="chart-bars">
-              <div class="cbar"><span class="val">32</span><div class="track"><div class="fill" style="height:64%"></div></div><span class="x">Mon</span></div>
-              <div class="cbar"><span class="val">41</span><div class="track"><div class="fill" style="height:82%"></div></div><span class="x">Tue</span></div>
-              <div class="cbar"><span class="val">28</span><div class="track"><div class="fill" style="height:56%"></div></div><span class="x">Wed</span></div>
-              <div class="cbar"><span class="val">45</span><div class="track"><div class="fill" style="height:90%"></div></div><span class="x">Thu</span></div>
-              <div class="cbar"><span class="val">38</span><div class="track"><div class="fill" style="height:76%"></div></div><span class="x">Fri</span></div>
-              <div class="cbar muted"><span class="val">12</span><div class="track"><div class="fill" style="height:24%"></div></div><span class="x">Sat</span></div>
-              <div class="cbar muted"><span class="val">6</span><div class="track"><div class="fill" style="height:12%"></div></div><span class="x">Sun</span></div>
+            <div class="line-chart-wrap">
+              <svg class="line-chart-svg" viewBox="0 0 280 120" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="lineFillGrad1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" class="grad-stop-1"/>
+                    <stop offset="100%" class="grad-stop-2"/>
+                  </linearGradient>
+                </defs>
+                <line class="grid-ln" x1="0" y1="20" x2="280" y2="20"/>
+                <line class="grid-ln" x1="0" y1="65" x2="280" y2="65"/>
+                <line class="grid-ln" x1="0" y1="110" x2="280" y2="110"/>
+                <path fill="url(#lineFillGrad1)" d="M0,110 L0,43.3 L46.7,25.6 L93.3,54.4 L140,18.9 L186.7,34.4 L233.3,87.8 L280,98.9 L280,110 Z"/>
+                <polyline class="ln-completed" points="0,43.3 46.7,25.6 93.3,54.4 140,18.9 186.7,34.4 233.3,87.8 280,98.9"/>
+                <polyline class="ln-cancelled" points="0,105.6 46.7,103.3 93.3,103.3 140,101.1 186.7,101.1 233.3,105.6 280,107.8"/>
+                <circle class="dot-completed" cx="0" cy="43.3" r="3.5"></circle><circle class="dot-completed" cx="46.7" cy="25.6" r="3.5"></circle><circle class="dot-completed" cx="93.3" cy="54.4" r="3.5"></circle><circle class="dot-completed" cx="140" cy="18.9" r="3.5"></circle><circle class="dot-completed" cx="186.7" cy="34.4" r="3.5"></circle><circle class="dot-completed" cx="233.3" cy="87.8" r="3.5"></circle><circle class="dot-completed" cx="280" cy="98.9" r="3.5"></circle>
+                <circle class="dot-cancelled" cx="0" cy="105.6" r="3"></circle><circle class="dot-cancelled" cx="46.7" cy="103.3" r="3"></circle><circle class="dot-cancelled" cx="93.3" cy="103.3" r="3"></circle><circle class="dot-cancelled" cx="140" cy="101.1" r="3"></circle><circle class="dot-cancelled" cx="186.7" cy="101.1" r="3"></circle><circle class="dot-cancelled" cx="233.3" cy="105.6" r="3"></circle><circle class="dot-cancelled" cx="280" cy="107.8" r="3"></circle>
+                <line class="hover-guideline" x1="0" y1="0" x2="0" y2="120"></line>
+                <g class="hover-bands">
+                  <rect class="hover-band" data-day-idx="0" x="-23.3" y="0" width="46.7" height="120" data-tip="Mon — Completed 30 · Cancelled 2"></rect>
+                  <rect class="hover-band" data-day-idx="1" x="23.3" y="0" width="46.7" height="120" data-tip="Tue — Completed 38 · Cancelled 3"></rect>
+                  <rect class="hover-band" data-day-idx="2" x="70" y="0" width="46.7" height="120" data-tip="Wed — Completed 25 · Cancelled 3"></rect>
+                  <rect class="hover-band" data-day-idx="3" x="116.7" y="0" width="46.7" height="120" data-tip="Thu — Completed 41 · Cancelled 4"></rect>
+                  <rect class="hover-band" data-day-idx="4" x="163.3" y="0" width="46.7" height="120" data-tip="Fri — Completed 34 · Cancelled 4"></rect>
+                  <rect class="hover-band" data-day-idx="5" x="210" y="0" width="46.7" height="120" data-tip="Sat — Completed 10 · Cancelled 2"></rect>
+                  <rect class="hover-band" data-day-idx="6" x="256.7" y="0" width="46.7" height="120" data-tip="Sun — Completed 5 · Cancelled 1"></rect>
+                </g>
+              </svg>
+              <div class="line-chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            </div>
+            <div class="chart-legend">
+              <span class="chart-legend-item"><span class="chart-legend-dot completed"></span> Completed</span>
+              <span class="chart-legend-item"><span class="chart-legend-dot cancelled"></span> Cancelled</span>
             </div>
           </div>
 
@@ -1166,6 +1601,335 @@ svg { display: block; }
     </div>
   </aside>
 
+  <!-- ══════ AI SCRIBE — side drawer ══════ -->
+  <div class="p-drawer-backdrop" id="scribeBackdrop" onclick="closeScribeDrawer()"></div>
+  <aside class="p-drawer wide" id="scribeDrawer" aria-label="AI Scribe note">
+    <div class="dw-head">
+      <div>
+        <div class="dw-title" id="scribeDrawerTitle">AI Scribe — Patient</div>
+        <div class="dw-sub" id="scribeDrawerSub">Visit reason</div>
+      </div>
+      <button class="dw-close" onclick="closeScribeDrawer()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dw-body">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;" id="scribeDrawerBadges"></div>
+      <div class="scribe-transcript" id="scribeDrawerTranscript"></div>
+      <div class="soap-grid" id="scribeDrawerSoap"></div>
+    </div>
+    <div class="dw-foot" id="scribeDrawerActs"></div>
+  </aside>
+
+  <!-- ══════ NEW PRESCRIPTION — side drawer ══════ -->
+  <div class="p-drawer-backdrop" id="rxFormBackdrop" onclick="closeRxFormDrawer()"></div>
+  <aside class="p-drawer" id="rxFormDrawer" aria-label="New prescription">
+    <div class="dw-head">
+      <div>
+        <div class="dw-title">New prescription</div>
+        <div class="dw-sub">Issue an e-Script to the patient's pharmacy</div>
+      </div>
+      <button class="dw-close" onclick="closeRxFormDrawer()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dw-body">
+      <div class="dw-field">
+        <label class="dw-label" for="rxPatient">Patient</label>
+        <select id="rxPatient" class="dw-select">
+          <option>Maria Rodriguez</option><option>James Liang</option><option>Ben Thompson</option>
+          <option>Sunita Patel</option><option>Anne-Claire Dubois</option><option>David Chen</option><option>Priya Nair</option>
+        </select>
+      </div>
+      <div class="dw-field">
+        <span class="dw-label">Medications</span>
+        <div id="rxMedList">
+          <div class="rx-med-entry">
+            <button type="button" class="rx-med-remove" onclick="removeRxMedRow(this)" aria-label="Remove medication"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <input class="dw-input" type="text" placeholder="Medication, e.g. Amoxicillin 500mg" data-field="med">
+            <input class="dw-input" type="text" placeholder="Dosage &amp; instructions, e.g. 1 capsule, 3 times daily" data-field="dose">
+            <select class="dw-select" data-field="repeats">
+              <option>0 repeats</option><option>1 repeat</option><option>2 repeats</option><option selected>5 repeats</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="p-btn" onclick="addRxMedRow()" style="margin-top:2px;"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Add another medication</button>
+      </div>
+      <div class="dw-field">
+        <span class="dw-label">Delivery</span>
+        <div class="dw-seg">
+          <div class="dw-seg-btn sel" onclick="dwSeg(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>SMS token</span></div>
+          <div class="dw-seg-btn" onclick="dwSeg(this)"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9V4h12v5M6 18h12v-5H6v5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="6" y="14" width="12" height="7" stroke="currentColor" stroke-width="1.8"/></svg><span>Print</span></div>
+          <div class="dw-seg-btn" onclick="dwSeg(this)"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Active Script List</span></div>
+        </div>
+      </div>
+      <div class="dw-field">
+        <label class="dw-label" for="rxNotes">Notes (optional)</label>
+        <textarea id="rxNotes" class="dw-textarea" rows="2" placeholder="Pharmacist notes, allergy flags…"></textarea>
+      </div>
+    </div>
+    <div class="dw-foot">
+      <button class="p-btn" onclick="closeRxFormDrawer()">Cancel</button>
+      <button class="p-btn primary" onclick="issuePrescription()"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Issue prescription</button>
+    </div>
+  </aside>
+
+  <!-- ══════ PRESCRIPTION DETAIL — side drawer ══════ -->
+  <div class="p-drawer-backdrop" id="rxViewBackdrop" onclick="closeRxViewDrawer()"></div>
+  <aside class="p-drawer" id="rxViewDrawer" aria-label="Prescription detail">
+    <div class="dw-head">
+      <div>
+        <div class="dw-title" id="rxViewTitle">Prescription</div>
+        <div class="dw-sub" id="rxViewSub">Medication</div>
+      </div>
+      <button class="dw-close" onclick="closeRxViewDrawer()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dw-body" id="rxViewBody"></div>
+    <div class="dw-foot" id="rxViewActs"></div>
+  </aside>
+
+  <!-- ══════ NEW REFERRAL — side drawer ══════ -->
+  <div class="p-drawer-backdrop" id="refFormBackdrop" onclick="closeRefFormDrawer()"></div>
+  <aside class="p-drawer" id="refFormDrawer" aria-label="New referral">
+    <div class="dw-head">
+      <div>
+        <div class="dw-title">New referral</div>
+        <div class="dw-sub">Refer the patient to a specialist</div>
+      </div>
+      <button class="dw-close" onclick="closeRefFormDrawer()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dw-body">
+      <div class="dw-field">
+        <label class="dw-label" for="refPatient">Patient</label>
+        <select id="refPatient" class="dw-select">
+          <option>Maria Rodriguez</option><option>James Liang</option><option>Ben Thompson</option>
+          <option>Sunita Patel</option><option>Anne-Claire Dubois</option><option>David Chen</option><option>Priya Nair</option>
+        </select>
+      </div>
+      <div class="dw-field">
+        <label class="dw-label" for="refSpecialty">Refer to</label>
+        <select id="refSpecialty" class="dw-select">
+          <option>Psychologist</option><option>Dermatologist</option><option>Rheumatologist</option>
+          <option>Respiratory specialist</option><option>Cardiologist</option><option>Endocrinologist</option><option>Other specialist</option>
+        </select>
+      </div>
+      <div class="dw-field">
+        <span class="dw-label">Urgency</span>
+        <div class="dw-seg">
+          <div class="dw-seg-btn sel" onclick="dwSeg(this)"><span>Routine</span></div>
+          <div class="dw-seg-btn" onclick="dwSeg(this)"><span style="color:var(--red);">Urgent</span></div>
+        </div>
+      </div>
+      <div class="dw-field">
+        <label class="dw-label" for="refReason">Reason for referral</label>
+        <textarea id="refReason" class="dw-textarea" rows="3" placeholder="Clinical summary and reason for referral…"></textarea>
+      </div>
+      <div class="dw-toggle-row">
+        <div><div class="tg-lbl">Attach latest AI Scribe note</div><div class="tg-sub">Send approved consult notes with the referral letter</div></div>
+        <button class="dw-switch" id="refAttachScribe" onclick="this.classList.toggle('off')" aria-label="Toggle attach AI Scribe note"><span class="kn"></span></button>
+      </div>
+    </div>
+    <div class="dw-foot">
+      <button class="p-btn" onclick="closeRefFormDrawer()">Cancel</button>
+      <button class="p-btn primary" onclick="sendReferral()"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Send referral</button>
+    </div>
+  </aside>
+
+  <!-- ══════ REFERRAL DETAIL — side drawer ══════ -->
+  <div class="p-drawer-backdrop" id="refViewBackdrop" onclick="closeRefViewDrawer()"></div>
+  <aside class="p-drawer" id="refViewDrawer" aria-label="Referral detail">
+    <div class="dw-head">
+      <div>
+        <div class="dw-title" id="refViewTitle">Referral</div>
+        <div class="dw-sub" id="refViewSub">Specialty</div>
+      </div>
+      <button class="dw-close" onclick="closeRefViewDrawer()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dw-body" id="refViewBody"></div>
+    <div class="dw-foot" id="refViewActs"></div>
+  </aside>
+
+  <!-- ══════ NEW MEDICAL CERTIFICATE — side drawer ══════ -->
+  <div class="p-drawer-backdrop" id="certFormBackdrop" onclick="closeCertFormDrawer()"></div>
+  <aside class="p-drawer" id="certFormDrawer" aria-label="New medical certificate">
+    <div class="dw-head">
+      <div>
+        <div class="dw-title">New certificate</div>
+        <div class="dw-sub">Issue a medical or carer's certificate</div>
+      </div>
+      <button class="dw-close" onclick="closeCertFormDrawer()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dw-body">
+      <div class="dw-field">
+        <label class="dw-label" for="certPatient">Patient</label>
+        <select id="certPatient" class="dw-select">
+          <option>Maria Rodriguez</option><option>James Liang</option><option>Ben Thompson</option>
+          <option>Sunita Patel</option><option>Anne-Claire Dubois</option><option>David Chen</option><option>Priya Nair</option>
+        </select>
+      </div>
+      <div class="dw-field">
+        <span class="dw-label">Certificate type</span>
+        <div class="dw-seg">
+          <div class="dw-seg-btn sel" onclick="dwSeg(this)"><span>Medical</span></div>
+          <div class="dw-seg-btn" onclick="dwSeg(this)"><span>Carer's</span></div>
+          <div class="dw-seg-btn" onclick="dwSeg(this)"><span>Specialist</span></div>
+        </div>
+      </div>
+      <div class="dw-field">
+        <label class="dw-label" for="certReason">Reason / condition</label>
+        <input id="certReason" class="dw-input" type="text" placeholder="e.g. Unfit for work — viral illness">
+      </div>
+      <div class="dw-2col">
+        <div class="dw-field">
+          <label class="dw-label" for="certFrom">Valid from</label>
+          <input id="certFrom" class="dw-input" type="date" value="2025-06-17">
+        </div>
+        <div class="dw-field">
+          <label class="dw-label" for="certTo">Valid to</label>
+          <input id="certTo" class="dw-input" type="date" value="2025-06-19">
+        </div>
+      </div>
+      <div class="dw-field">
+        <span class="dw-label">Delivery</span>
+        <div class="dw-seg">
+          <div class="dw-seg-btn sel" onclick="dwSeg(this)"><span>SMS to patient</span></div>
+          <div class="dw-seg-btn" onclick="dwSeg(this)"><span>Print</span></div>
+          <div class="dw-seg-btn" onclick="dwSeg(this)"><span>Email</span></div>
+        </div>
+      </div>
+      <div class="dw-field">
+        <label class="dw-label" for="certNotes">Notes (optional)</label>
+        <textarea id="certNotes" class="dw-textarea" rows="2" placeholder="Internal notes, employer details…"></textarea>
+      </div>
+    </div>
+    <div class="dw-foot">
+      <button class="p-btn" onclick="closeCertFormDrawer()">Cancel</button>
+      <button class="p-btn primary" onclick="issueCertificate()"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Issue certificate</button>
+    </div>
+  </aside>
+
+  <!-- ══════ MEDICAL CERTIFICATE DETAIL — side drawer ══════ -->
+  <div class="p-drawer-backdrop" id="certViewBackdrop" onclick="closeCertViewDrawer()"></div>
+  <aside class="p-drawer" id="certViewDrawer" aria-label="Certificate detail">
+    <div class="dw-head">
+      <div>
+        <div class="dw-title" id="certViewTitle">Medical Certificate</div>
+        <div class="dw-sub" id="certViewSub">Patient · valid period</div>
+      </div>
+      <button class="dw-close" onclick="closeCertViewDrawer()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dw-body" id="certViewBody"></div>
+    <div class="dw-foot" id="certViewActs"></div>
+  </aside>
+
+  <!-- ══════ PATIENT DETAIL — side drawer ══════ -->
+  <div class="p-drawer-backdrop" id="patientBackdrop" onclick="closePatientDrawer()"></div>
+  <aside class="p-drawer" id="patientDrawer" aria-label="Patient detail">
+    <div class="dw-head">
+      <div class="dw-title">Patient details</div>
+      <button class="dw-close" onclick="closePatientDrawer()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dw-body" style="padding:0; gap:0;">
+      <div class="pt-head" id="patientDrawerHead"></div>
+      <div class="pt-sec">
+        <div class="pt-sec-lbl">Reason for visit</div>
+        <div class="soap-t" id="patientDrawerReason"></div>
+      </div>
+      <div class="pt-sec">
+        <div class="pt-sec-lbl">Active Conditions</div>
+        <div class="tags-wrap" id="patientDrawerConds"></div>
+      </div>
+      <div class="pt-sec">
+        <div class="pt-sec-lbl">Current Medications</div>
+        <div class="tags-wrap" id="patientDrawerMeds"></div>
+      </div>
+    </div>
+    <div class="dw-foot">
+      <button class="p-btn" onclick="closePatientDrawer()">Close</button>
+    </div>
+  </aside>
+
+  <!-- ══════ CONSULT STAGE — full screen ══════ -->
+  <div class="consult-stage" id="consultStage">
+    <div class="cs-head">
+      <div class="cs-title"><span class="rec-badge"><span class="pulse"></span> Live</span> Consult — Maria Rodriguez</div>
+      <button class="p-icon-btn" onclick="closeConsultStage()" aria-label="Minimise"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="cs-body">
+      <div class="cs-left">
+        <div class="video-w" id="videoWidgetStage">
+          <div class="video-main">
+            <div class="v-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+            <div class="v-name">Maria Rodriguez</div>
+            <div class="v-status" id="csVideoStatus">● Live — 00:00</div>
+          </div>
+          <div class="v-ctrls">
+            <button class="v-btn" onclick="toast('Microphone muted')" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+            <button class="v-btn" onclick="toast('Camera off')" aria-label="Camera"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 10 5-3v10l-5-3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+            <button class="v-btn fullscreen" onclick="toggleStageFullscreen()" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4H5a1 1 0 0 0-1 1v4M15 4h4a1 1 0 0 1 1 1v4M9 20H5a1 1 0 0 1-1-1v-4M15 20h4a1 1 0 0 0 1-1v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="v-btn" onclick="toast('Screen share')" aria-label="Share"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 21h6M12 8v5m0-5-2 2m2-2 2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="v-btn end" onclick="endConsultStage()" aria-label="End"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-right">
+        <div class="p-card">
+          <div class="pt-head">
+            <div class="pt-av-lg"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+            <div>
+              <div class="pt-nm">Maria Rodriguez</div>
+              <div class="pt-meta">DOB 14 Mar 1972 · F<br>Medicare 2847 0293 1 <span class="consent-badge" style="margin-left:4px;"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Verified</span><br><span class="mp"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg> Sydney NSW</span></div>
+            </div>
+          </div>
+          <div class="pt-sec">
+            <div class="pt-sec-lbl">Active Conditions</div>
+            <div class="tags-wrap"><span class="cond-tag">Type 2 Diabetes</span><span class="cond-tag">Hypertension</span><span class="cond-tag">Hyperlipidaemia</span></div>
+          </div>
+          <div class="pt-sec">
+            <div class="pt-sec-lbl">Current Medications</div>
+            <div class="tags-wrap"><span class="rx-tag">Metformin 500mg BD</span><span class="rx-tag">Ramipril 5mg</span><span class="rx-tag">Rosuvastatin 10mg</span></div>
+          </div>
+          <div class="pt-sec">
+            <div class="pt-sec-lbl">Last Visit Vitals</div>
+            <div class="vitals-row">
+              <div class="vital-c"><div class="vital-v">126/78</div><div class="vital-l">BP</div></div>
+              <div class="vital-c"><div class="vital-v">74</div><div class="vital-l">kg</div></div>
+              <div class="vital-c"><div class="vital-v">6.8%</div><div class="vital-l">HbA1c</div></div>
+              <div class="vital-c"><div class="vital-v">72</div><div class="vital-l">HR</div></div>
+            </div>
+          </div>
+          <div class="pt-action-row">
+            <button class="p-btn" onclick="toast('Opening full record…')"><svg viewBox="0 0 24 24" fill="none"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Record</button>
+            <button class="p-btn" onclick="openRxFormDrawer()"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.6"/></svg> Prescribe</button>
+            <button class="p-btn" onclick="openRefFormDrawer()"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Refer</button>
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="p-card-title"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> AI Scribe</div>
+              <span class="rec-badge"><span class="pulse"></span> Recording</span>
+              <span class="consent-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Consent confirmed</span>
+            </div>
+            <span class="p-card-action" onclick="toast('Full transcript view — coming soon')">View full transcript</span>
+          </div>
+          <div class="scribe-body">
+            <div class="scribe-transcript">"Patient reports HbA1c stable at 6.8% since last visit. Experiencing some fatigue in afternoons. No hypoglycaemic episodes. Diet compliance good, exercise 3× per week. Metformin 500mg BD continued, no side effects reported…"</div>
+            <div class="soap-grid">
+              <div class="soap-s"><div class="soap-l">S — Subjective</div><div class="soap-t">Fatigue reported, stable glucose control, no hypo episodes. Exercise 3×/wk, good diet compliance.</div></div>
+              <div class="soap-s"><div class="soap-l">O — Objective</div><div class="soap-t">HbA1c 6.8%. BP 126/78 mmHg. Weight stable at 74 kg. HR 72 bpm.</div></div>
+              <div class="soap-s"><div class="soap-l">A — Assessment</div><div class="soap-t">T2DM well-controlled. Fatigue may indicate iron deficiency anaemia — investigate.</div></div>
+              <div class="soap-s"><div class="soap-l">P — Plan</div><div class="soap-t">Order FBC / iron studies. Continue Metformin 500mg BD. Review in 3 months.</div></div>
+            </div>
+            <div class="scribe-acts" id="csScribeActs">
+              <button class="p-btn" onclick="toast('Opening note editor…')">Edit note</button>
+              <button class="p-btn" onclick="toast('Pathology request form — coming soon')">Request pathology</button>
+              <button class="p-btn primary" onclick="approveScribeNoteStage()">Approve &amp; save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ══════ AI SUPPORT — floating chat ══════ -->
   <div class="ai-panel" id="aiPanel" role="dialog" aria-label="AI Support chat">
     <div class="ai-head">
@@ -1198,6 +1962,7 @@ svg { display: block; }
   </button>
 </div><!-- /portal -->
 <div id="toast"></div>
+<div class="chart-tooltip" id="chartTooltip"></div>
 <script>
 const root = document.documentElement;
 
@@ -1222,7 +1987,7 @@ function confirmLogout() {
   window.location.href = 'login.html';
 }
 
-const portalTitles = { schedule: "Today's Schedule", scribe: "AI Scribe", notes: "Clinical Notes", claims: "Medicare Claims", patients: "Patients", reports: "Reports" };
+const portalTitles = { schedule: "Today's Schedule", scribe: "AI Scribe", notes: "Medical Certificates", prescriptions: "e-Prescriptions", referrals: "Referrals", claims: "Medicare Claims", patients: "Patients", reports: "Reports" };
 function showPortalScreen(name) {
   document.querySelectorAll('.p-screen').forEach(s => s.classList.remove('p-active'));
   document.querySelectorAll('.p-nav-item').forEach(n => n.classList.remove('p-active'));
@@ -1233,6 +1998,84 @@ function showPortalScreen(name) {
   });
   closeSidebar();
 }
+
+/* ─── PATIENT DETAIL DRAWER ─── */
+const patientDirectory = {
+  'James Liang': { img: 14, meta: 'DOB 3 Aug 1973 · M<br>Medicare 7392 1840 7', reason: 'Prescription renewal — hypertension', conds: ['Hypertension'], meds: ['Ramipril 5mg'] },
+  'Sunita Patel': { img: 29, meta: 'DOB 22 Feb 1984 · F<br>Medicare 5582 0931 2', reason: 'New patient — general health assessment', conds: ['Asthma'], meds: [] },
+  'Ben Thompson': { img: 51, meta: 'DOB 9 Nov 1995 · M<br>Medicare 3360 7724 5', reason: 'Mental health — anxiety follow-up', conds: ['Anxiety', 'MH care plan'], meds: ['Sertraline 50mg'] },
+  'Anne-Claire Dubois': { img: 37, meta: 'DOB 17 Apr 1962 · F<br>Medicare 9014 2256 8', reason: 'Pathology results review', conds: ['Osteoarthritis', 'Hypertension'], meds: ['Rosuvastatin 10mg'] }
+};
+function openPatientDrawer(name) {
+  const p = patientDirectory[name];
+  if (!p) return;
+  document.getElementById('patientDrawerHead').innerHTML =
+    '<div class="pt-av-lg"><img src="https://i.pravatar.cc/100?img=' + p.img + '" alt=""></div>' +
+    '<div><div class="pt-nm">' + name + '</div><div class="pt-meta">' + p.meta + '</div></div>';
+  document.getElementById('patientDrawerReason').textContent = p.reason;
+  document.getElementById('patientDrawerConds').innerHTML = p.conds.length
+    ? p.conds.map(c => '<span class="cond-tag">' + c + '</span>').join('')
+    : '<span class="soap-t" style="color:var(--text-mut);">No active conditions on file</span>';
+  document.getElementById('patientDrawerMeds').innerHTML = p.meds.length
+    ? p.meds.map(m => '<span class="rx-tag">' + m + '</span>').join('')
+    : '<span class="soap-t" style="color:var(--text-mut);">No current medications</span>';
+  document.getElementById('patientBackdrop').classList.add('show');
+  document.getElementById('patientDrawer').classList.add('show');
+}
+function closePatientDrawer() {
+  document.getElementById('patientBackdrop').classList.remove('show');
+  document.getElementById('patientDrawer').classList.remove('show');
+}
+
+/* ─── CHART HOVER BANDS (show Completed + Cancelled together per day) ─── */
+(function initChartHoverBands() {
+  const tip = document.getElementById('chartTooltip');
+  document.querySelectorAll('.line-chart-svg').forEach(svg => {
+    const guideline = svg.querySelector('.hover-guideline');
+    const completedDots = svg.querySelectorAll('.dot-completed');
+    const cancelledDots = svg.querySelectorAll('.dot-cancelled');
+    svg.querySelectorAll('.hover-band').forEach(band => {
+      const idx = +band.dataset.dayIdx;
+      band.addEventListener('mouseenter', () => {
+        tip.textContent = band.dataset.tip;
+        const bandRect = band.getBoundingClientRect();
+        const svgRect = svg.getBoundingClientRect();
+        tip.style.left = (bandRect.left + bandRect.width / 2) + 'px';
+        tip.style.top = (svgRect.top - 8) + 'px';
+        tip.classList.add('show');
+        if (guideline) {
+          const cx = band.getAttribute('x') * 1 + band.getAttribute('width') / 2;
+          guideline.setAttribute('x1', cx);
+          guideline.setAttribute('x2', cx);
+          guideline.style.opacity = 1;
+        }
+        completedDots[idx]?.classList.add('dot-active');
+        cancelledDots[idx]?.classList.add('dot-active');
+      });
+      band.addEventListener('mouseleave', () => {
+        tip.classList.remove('show');
+        if (guideline) guideline.style.opacity = 0;
+        completedDots[idx]?.classList.remove('dot-active');
+        cancelledDots[idx]?.classList.remove('dot-active');
+      });
+    });
+  });
+})();
+
+/* ─── SORT TABLE ROWS BY DATE, LATEST FIRST ─── */
+function sortRowsByDate(cardSelector, rowSelector, noResultsId) {
+  const card = document.querySelector(cardSelector);
+  if (!card) return;
+  const noRes = document.getElementById(noResultsId);
+  const rows = Array.from(card.querySelectorAll(rowSelector));
+  rows.sort((a, b) => new Date(b.dataset.date) - new Date(a.dataset.date));
+  rows.forEach(r => card.insertBefore(r, noRes));
+}
+sortRowsByDate('#ps-scribe .p-card', '.scribe-row', 'scribeNoResults');
+sortRowsByDate('#ps-prescriptions .p-card', '.rx-row', 'rxNoResults');
+sortRowsByDate('#ps-referrals .p-card', '.ref-row', 'refNoResults');
+sortRowsByDate('#ps-notes .p-card', '.cert-row', 'certNoResults');
+sortRowsByDate('#ps-patients .p-card', '.pt-row', 'patientsNoResults');
 
 /* ─── IN-CARD SEARCH (Patients / Claims) ─── */
 function filterRows(input, rowSelector, noResultsSelector, fieldSelectors) {
@@ -1289,15 +2132,81 @@ function scheduleAppt() {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeApptDrawer(); });
 
+/* ─── TIMELINE VIEW (Daily / Weekly / Monthly) ─── */
+function setTimelineView(view, btn) {
+  document.querySelectorAll('.tl-seg-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('tlDailyView').style.display = view === 'daily' ? '' : 'none';
+  document.getElementById('tlWeeklyView').style.display = view === 'weekly' ? '' : 'none';
+  document.getElementById('tlMonthlyView').style.display = view === 'monthly' ? '' : 'none';
+  document.getElementById('tlCardTitle').textContent = view === 'daily' ? 'Day Timeline' : view === 'weekly' ? 'Week Timeline' : 'Month Timeline';
+  document.getElementById('tlOntimePill').style.display = view === 'daily' ? '' : 'none';
+  document.getElementById('scheduleGrid').classList.toggle('full-width', view !== 'daily');
+  if (view === 'monthly') buildMonthGrid();
+}
+function buildMonthGrid() {
+  const wrap = document.getElementById('tlMonthCells');
+  if (wrap.childElementCount) return;
+  const leadingMuted = 6; // June 2025 starts on a Sunday — Mon-Sat lead-in muted
+  const daysInMonth = 30;
+  const today = 17;
+  const counts = { 2: 3, 5: 2, 9: 4, 12: 1, 16: 2, 17: 5, 18: 1, 19: 2, 20: 3, 24: 2, 27: 1 };
+  let html = '';
+  for (let i = 0; i < leadingMuted; i++) html += '<div class="tl-month-cell muted"></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const isToday = d === today;
+    const count = counts[d];
+    html += '<div class="tl-month-cell' + (isToday ? ' today' : '') + '" onclick="' +
+      (count ? "toast('" + count + " appointments on Jun " + d + "')" : "toast('No appointments on Jun " + d + "')") + '">' +
+      '<div class="dnum">' + d + '</div>' +
+      (count ? '<div class="tl-month-count">' + count + ' appts</div>' : '') +
+      '</div>';
+  }
+  wrap.innerHTML = html;
+}
+
 /* ─── START CONSULT ─── */
 function startConsult() {
-  const v = document.querySelector('.video-w .v-status');
+  if (document.body.dataset.consentGiven === 'true') { reallyStartConsult(); return; }
+  document.getElementById('consentModal').classList.add('show');
+}
+function closeConsentModal() {
+  document.getElementById('consentModal').classList.remove('show');
+  document.getElementById('consentVideo').checked = false;
+  document.getElementById('consentScribe').checked = false;
+  updateConsentBtn();
+}
+function updateConsentBtn() {
+  const ok = document.getElementById('consentVideo').checked && document.getElementById('consentScribe').checked;
+  document.getElementById('consentConfirmBtn').disabled = !ok;
+}
+function confirmConsentAndStart() {
+  document.body.dataset.consentGiven = 'true';
+  document.getElementById('consentModal').classList.remove('show');
+  reallyStartConsult();
+}
+function reallyStartConsult() {
+  const v = document.querySelector('#videoWidget .v-status');
   if (v) { v.textContent = '● Live — 00:00'; v.style.color = 'var(--teal)'; }
+  document.getElementById('consultStage').classList.add('show');
   startPortalTimer();
   toast('Consult started with Maria Rodriguez');
 }
+function closeConsultStage() {
+  document.getElementById('consultStage').classList.remove('show');
+}
+function endConsultStage() {
+  clearInterval(portalTimer);
+  closeConsultStage();
+  toast('Call ended — 18:42');
+}
 function toggleFullscreen() {
   const el = document.getElementById('videoWidget');
+  if (!document.fullscreenElement) { el.requestFullscreen?.(); }
+  else { document.exitFullscreen?.(); }
+}
+function toggleStageFullscreen() {
+  const el = document.getElementById('videoWidgetStage');
   if (!document.fullscreenElement) { el.requestFullscreen?.(); }
   else { document.exitFullscreen?.(); }
 }
@@ -1308,9 +2217,317 @@ function startPortalTimer() {
     portalSecs++;
     const m = String(Math.floor(portalSecs/60)).padStart(2,'0');
     const s = String(portalSecs%60).padStart(2,'0');
-    const v = document.querySelector('.video-w .v-status');
-    if (v) v.textContent = '● Live — ' + m + ':' + s;
+    const txt = '● Live — ' + m + ':' + s;
+    const v = document.querySelector('#videoWidget .v-status');
+    if (v) v.textContent = txt;
+    const cv = document.getElementById('csVideoStatus');
+    if (cv) cv.textContent = txt;
   }, 1000);
+}
+
+/* ─── APPOINTMENT OUTCOME (no-show / cancel / technical) ─── */
+let outcomePatient = '';
+function openOutcomeModal(patient) {
+  outcomePatient = patient;
+  document.getElementById('outcomeModalTitle').textContent = patient + ' — appointment outcome';
+  document.getElementById('outcomeModal').classList.add('show');
+}
+function closeOutcomeModal() {
+  document.getElementById('outcomeModal').classList.remove('show');
+}
+const outcomeMsg = {
+  'cancelled': ' marked as cancelled by patient — no claim raised.',
+  'no-show': ' marked as no-show — non-attendance fee item will be available to bill.',
+  'technical': ' marked as technical failure — flagged for rescheduling, no charge.'
+};
+function resolveOutcome(kind) {
+  closeOutcomeModal();
+  toast(outcomePatient + outcomeMsg[kind]);
+}
+
+/* ─── AI SCRIBE TABLE + DRAWER ─── */
+const scribeNotes = {
+  'rec-maria': { name: 'Maria Rodriguez', mbs: 'MBS 91890', status: 'recording', reason: 'Chronic care review — diabetes follow-up', date: 'Today, 10:00 AM',
+    transcript: '"Patient reports HbA1c stable at 6.8% since last visit. Experiencing some fatigue in afternoons. No hypoglycaemic episodes. Diet compliance good, exercise 3× per week. Metformin 500mg BD continued, no side effects reported…"',
+    soap: ['Fatigue reported, stable glucose control, no hypo episodes. Exercise 3×/wk, good diet compliance.', 'HbA1c 6.8%. BP 126/78 mmHg. Weight stable at 74 kg. HR 72 bpm.', 'T2DM well-controlled. Fatigue may indicate iron deficiency anaemia — investigate.', 'Order FBC / iron studies. Continue Metformin 500mg BD. Review in 3 months.'] },
+  'draft-james': { name: 'James Liang', mbs: 'MBS 23', status: 'draft', reason: 'Prescription renewal — hypertension', date: 'Today, 9:45 AM',
+    transcript: '"BP well controlled on Ramipril 5mg, no side effects. Will continue current dose and review in 6 months."',
+    soap: ['No symptoms, medication well tolerated.', 'BP 122/76 mmHg. HR 68 bpm.', 'Hypertension well controlled.', 'Continue Ramipril 5mg, renew script for 6 months, lifestyle advice re: sodium intake.'] },
+  'draft-ben': { name: 'Ben Thompson', mbs: 'MBS 23', status: 'draft', reason: 'Mental health — anxiety follow-up', date: 'Today, 9:15 AM',
+    transcript: '"Sertraline 50mg effective, sleep improved, reduced anxiety symptoms reported."',
+    soap: ['Reduced anxiety, improved sleep, no adverse effects.', 'PHQ-9 / GAD-7 scores improved since last review.', 'Anxiety responding well to current treatment.', 'Continue Sertraline 50mg, referral to psychologist in progress, review in 6 weeks.'] },
+  'draft-anne': { name: 'Anne-Claire Dubois', mbs: 'MBS 36', status: 'draft', reason: 'Pathology results review', date: 'Today, 8:50 AM',
+    transcript: '"Reviewed recent bloods with patient — lipids improved, kidney function stable."',
+    soap: ['No new symptoms, asymptomatic.', 'LDL 2.8 mmol/L (down from 3.4). eGFR 68.', 'Osteoarthritis stable, lipid profile improving on current statin.', 'Continue Rosuvastatin, repeat bloods in 6 months.'] },
+  'draft-priya': { name: 'Priya Nair', mbs: 'MBS 23', status: 'draft', reason: 'Skin check — annual review', date: 'Today, 9:30 AM',
+    transcript: '"Full skin check completed, one suspicious lesion on left forearm noted for biopsy."',
+    soap: ['No new concerning lesions reported by patient.', 'Lesion on left forearm, irregular border, 6mm.', 'Possible dysplastic naevus — biopsy warranted.', 'Refer for excision biopsy, routine review in 12 months.'] },
+  'draft-sunita': { name: 'Sunita Patel', mbs: 'MBS 91890', status: 'draft', reason: 'New patient — general health assessment', date: 'Yesterday, 11:00 AM',
+    transcript: '"New patient health check, vaccinations up to date, baseline bloods ordered."',
+    soap: ['No significant past medical history, no current symptoms.', 'BMI 22.4. BP 118/74.', 'Healthy adult, baseline screening in progress.', 'Await full blood count results, routine review in 12 months.'] },
+  'draft-david': { name: 'David Chen', mbs: 'MBS 23', status: 'draft', reason: 'Asthma review', date: '11 Jun 2025',
+    transcript: '"Asthma well controlled on current inhaler, no recent exacerbations."',
+    soap: ['No nocturnal symptoms, exercise tolerance good.', 'Peak flow 410 L/min (personal best 430).', 'Asthma well controlled.', 'Continue current inhaler regimen, review in 6 months.'] },
+  'appr-maria': { name: 'Maria Rodriguez', mbs: 'MBS 91890', status: 'approved', reason: 'Chronic care review — previous visit', date: '10 Jun 2025',
+    transcript: '"T2DM chronic care review. HbA1c 6.8%, BP 126/78. Fatigue reported."',
+    soap: ['Fatigue reported, glucose control stable.', 'HbA1c 6.8%. BP 126/78.', 'T2DM well-controlled.', 'FBC / iron studies ordered. Continue Metformin 500mg BD. Review in 3 months.'] },
+  'appr-james': { name: 'James Liang', mbs: 'MBS 23', status: 'approved', reason: 'Hypertension script renewal', date: 'Today, 9:45 AM',
+    transcript: '"BP well controlled on Ramipril 5mg. No adverse effects. Renewed for 6 months."',
+    soap: ['No symptoms, medication well tolerated.', 'BP well controlled.', 'Hypertension stable.', 'Renewed for 6 months. Lifestyle advice given re: sodium reduction.'] },
+  'appr-ben': { name: 'Ben Thompson', mbs: 'MBS 23', status: 'approved', reason: 'Anxiety follow-up', date: 'Yesterday, 2:30 PM',
+    transcript: '"Sertraline 50mg effective, patient reports reduced symptoms. Sleep improved."',
+    soap: ['Reduced symptoms, sleep improved.', 'PHQ-9 / GAD-7 improved.', 'Anxiety responding well.', 'Referral to psychologist initiated. Next review 6 weeks.'] }
+};
+const soapLabels = ['S — Subjective', 'O — Objective', 'A — Assessment', 'P — Plan'];
+let currentScribeId = null;
+function openScribeDrawer(id) {
+  currentScribeId = id;
+  const note = scribeNotes[id];
+  document.getElementById('scribeDrawerTitle').textContent = 'AI Scribe — ' + note.name;
+  document.getElementById('scribeDrawerSub').textContent = note.reason + ' · ' + note.date;
+  document.getElementById('scribeDrawerTranscript').textContent = note.transcript;
+  document.getElementById('scribeDrawerSoap').innerHTML = note.soap.map((t, i) =>
+    '<div class="soap-s"><div class="soap-l">' + soapLabels[i] + '</div><div class="soap-t">' + t + '</div></div>').join('');
+  renderScribeBadges(note.status);
+  renderScribeFoot(id, note);
+  document.getElementById('scribeBackdrop').classList.add('show');
+  document.getElementById('scribeDrawer').classList.add('show');
+}
+function renderScribeBadges(status) {
+  const wrap = document.getElementById('scribeDrawerBadges');
+  if (status === 'recording') {
+    wrap.innerHTML = '<span class="rec-badge"><span class="pulse"></span> Recording</span><span class="consent-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Consent confirmed</span>';
+  } else if (status === 'draft') {
+    wrap.innerHTML = '<span class="status-badge sb-pending">Draft</span><span class="consent-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Consent confirmed</span>';
+  } else {
+    wrap.innerHTML = '<span class="status-badge sb-approved">Approved</span>';
+  }
+}
+function renderScribeFoot(id, note) {
+  const foot = document.getElementById('scribeDrawerActs');
+  if (note.status === 'approved') {
+    foot.innerHTML = '<button class="p-btn" disabled style="color:var(--teal);">✓ Approved &amp; saved</button>' +
+      '<button class="p-btn primary" onclick="openClaimModal(\'' + note.name + '\',\'' + note.mbs + '\')">Submit claim</button>';
+  } else {
+    foot.innerHTML = '<button class="p-btn" onclick="toast(\'Opening note editor…\')">Edit note</button>' +
+      '<button class="p-btn" onclick="toast(\'Pathology request form — coming soon\')">Request pathology</button>' +
+      '<button class="p-btn primary" onclick="approveScribeRow(\'' + id + '\')">Approve &amp; save</button>';
+  }
+}
+function closeScribeDrawer() {
+  document.getElementById('scribeBackdrop').classList.remove('show');
+  document.getElementById('scribeDrawer').classList.remove('show');
+}
+function approveScribeRow(id) {
+  const note = scribeNotes[id];
+  note.status = 'approved';
+  const rowEl = document.querySelector('.scribe-row[data-id="' + id + '"]');
+  if (rowEl) {
+    rowEl.querySelector('.pt-conds').innerHTML = '<span class="status-badge sb-approved">Approved</span>';
+    const fourthBtn = rowEl.querySelector('.pt-col-actions .icon-act-btn:last-child');
+    if (fourthBtn) {
+      fourthBtn.outerHTML = '<button class="icon-act-btn" data-tip="Submit claim" onclick="event.stopPropagation();openClaimModal(\'' + note.name + '\',\'' + note.mbs + '\')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.7"/></svg></button>';
+    }
+  }
+  renderScribeBadges('approved');
+  renderScribeFoot(id, note);
+  toast('SOAP note approved and saved to ' + note.name + '\'s record');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeScribeDrawer(); });
+
+/* ─── E-PRESCRIPTIONS ─── */
+const rxData = {
+  'rx-maria': { name: 'Maria Rodriguez', med: 'Metformin 500mg', dose: '1 tablet, twice daily', repeats: '4 of 5', status: 'Active', date: '17 Jun 2025', token: '8X4K-9F2P' },
+  'rx-james': { name: 'James Liang', med: 'Ramipril 5mg', dose: '1 tablet, once daily', repeats: '4 of 5', status: 'Active', date: 'Today, 9:45 AM', token: 'T2QN-3L7H' },
+  'rx-ben': { name: 'Ben Thompson', med: 'Sertraline 50mg', dose: '1 tablet, once daily', repeats: '2 of 3', status: 'Active', date: 'Yesterday, 2:30 PM', token: 'M9RV-2K8D' },
+  'rx-anne': { name: 'Anne-Claire Dubois', med: 'Rosuvastatin 10mg', dose: '1 tablet, nightly', repeats: '0 of 5', status: 'Active — expiring', date: '12 Jun 2025', token: 'F3HC-7Y1B' },
+  'rx-david': { name: 'David Chen', med: 'Salbutamol 100mcg inhaler', dose: '2 puffs as needed', repeats: '2 of 2', status: 'Pending dispense', date: '11 Jun 2025', token: 'Q7LZ-4P9X' }
+};
+function openRxFormDrawer(patient) {
+  if (patient) document.getElementById('rxPatient').value = patient;
+  document.getElementById('rxFormBackdrop').classList.add('show');
+  document.getElementById('rxFormDrawer').classList.add('show');
+}
+function closeRxFormDrawer() {
+  document.getElementById('rxFormBackdrop').classList.remove('show');
+  document.getElementById('rxFormDrawer').classList.remove('show');
+  const list = document.getElementById('rxMedList');
+  list.innerHTML = list.firstElementChild.outerHTML;
+  list.querySelectorAll('[data-field]').forEach(f => { if (f.tagName === 'SELECT') f.selectedIndex = 3; else f.value = ''; });
+}
+function addRxMedRow() {
+  const list = document.getElementById('rxMedList');
+  const entry = document.createElement('div');
+  entry.className = 'rx-med-entry';
+  entry.innerHTML =
+    '<button type="button" class="rx-med-remove" onclick="removeRxMedRow(this)" aria-label="Remove medication"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+    '<input class="dw-input" type="text" placeholder="Medication, e.g. Amoxicillin 500mg" data-field="med">' +
+    '<input class="dw-input" type="text" placeholder="Dosage &amp; instructions, e.g. 1 capsule, 3 times daily" data-field="dose">' +
+    '<select class="dw-select" data-field="repeats"><option>0 repeats</option><option>1 repeat</option><option>2 repeats</option><option selected>5 repeats</option></select>';
+  list.appendChild(entry);
+}
+function removeRxMedRow(btn) {
+  const list = document.getElementById('rxMedList');
+  if (list.children.length <= 1) { toast('At least one medication is required'); return; }
+  btn.closest('.rx-med-entry').remove();
+}
+function issuePrescription() {
+  const patient = document.getElementById('rxPatient').value;
+  const meds = Array.from(document.querySelectorAll('#rxMedList .rx-med-entry')).map(entry => entry.querySelector('[data-field="med"]').value.trim()).filter(Boolean);
+  closeRxFormDrawer();
+  const summary = meds.length > 1 ? meds.length + ' medications' : (meds[0] || 'Medication');
+  toast('e-Script issued for ' + patient + ' — ' + summary);
+}
+function openRxViewDrawer(id) {
+  const rx = rxData[id];
+  document.getElementById('rxViewTitle').textContent = rx.med;
+  document.getElementById('rxViewSub').textContent = rx.name + ' · ' + rx.date;
+  document.getElementById('rxViewBody').innerHTML =
+    '<div class="pt-sec" style="border:none;padding-left:0;padding-top:0;"><div class="tags-wrap"><span class="status-badge ' + (rx.status === 'Pending dispense' ? 'sb-pending' : 'sb-approved') + '">' + rx.status + '</span></div></div>' +
+    '<div class="pt-sec" style="border:none;padding-left:0;"><div class="pt-sec-lbl">Dosage &amp; instructions</div><div class="soap-t">' + rx.dose + '</div></div>' +
+    '<div class="pt-sec" style="border:none;padding-left:0;"><div class="pt-sec-lbl">Repeats remaining</div><div class="soap-t">' + rx.repeats + '</div></div>' +
+    '<div class="pt-sec" style="border:none;padding-left:0;"><div class="pt-sec-lbl">Script token</div><div class="soap-t" style="font-family:\'JetBrains Mono\',monospace;">' + rx.token + '</div></div>';
+  document.getElementById('rxViewActs').innerHTML =
+    '<button class="p-btn" onclick="toast(\'Script resent by SMS to ' + rx.name + '\')">Resend SMS</button>' +
+    '<button class="p-btn primary" onclick="toast(\'Script PDF sent to printer\')">Print</button>';
+  document.getElementById('rxViewBackdrop').classList.add('show');
+  document.getElementById('rxViewDrawer').classList.add('show');
+}
+function closeRxViewDrawer() {
+  document.getElementById('rxViewBackdrop').classList.remove('show');
+  document.getElementById('rxViewDrawer').classList.remove('show');
+}
+
+/* ─── REFERRALS ─── */
+const refData = {
+  'ref-ben': { name: 'Ben Thompson', specialty: 'Psychologist', reason: 'Ongoing anxiety management — referred for structured CBT following positive response to Sertraline.', urgency: 'Routine', status: 'Sent', date: 'Yesterday, 2:35 PM' },
+  'ref-priya': { name: 'Priya Nair', specialty: 'Dermatologist', reason: 'Irregular 6mm lesion on left forearm identified at annual skin check — requires excision biopsy.', urgency: 'Urgent', status: 'Sent', date: 'Today, 9:35 AM' },
+  'ref-anne': { name: 'Anne-Claire Dubois', specialty: 'Rheumatologist', reason: 'Worsening osteoarthritis symptoms despite current management — request specialist review.', urgency: 'Routine', status: 'Accepted', date: '10 Jun 2025' },
+  'ref-david': { name: 'David Chen', specialty: 'Respiratory specialist', reason: 'Asthma review for medication optimisation — completed, management plan updated.', urgency: 'Routine', status: 'Completed', date: '28 May 2025' }
+};
+function openRefFormDrawer(patient) {
+  if (patient) document.getElementById('refPatient').value = patient;
+  document.getElementById('refFormBackdrop').classList.add('show');
+  document.getElementById('refFormDrawer').classList.add('show');
+}
+function closeRefFormDrawer() {
+  document.getElementById('refFormBackdrop').classList.remove('show');
+  document.getElementById('refFormDrawer').classList.remove('show');
+}
+function sendReferral() {
+  const patient = document.getElementById('refPatient').value;
+  const specialty = document.getElementById('refSpecialty').value;
+  closeRefFormDrawer();
+  toast('Referral sent for ' + patient + ' to ' + specialty);
+}
+const refStatusBadge = { Sent: 'sb-submitted', Accepted: 'sb-pending', Completed: 'sb-approved' };
+function openRefViewDrawer(id) {
+  const ref = refData[id];
+  document.getElementById('refViewTitle').textContent = ref.specialty;
+  document.getElementById('refViewSub').textContent = ref.name + ' · ' + ref.date;
+  document.getElementById('refViewBody').innerHTML =
+    '<div class="pt-sec" style="border:none;padding-left:0;padding-top:0;"><div class="tags-wrap"><span class="status-badge ' + refStatusBadge[ref.status] + '">' + ref.status + '</span>' +
+    (ref.urgency === 'Urgent' ? ' <span class="status-badge sb-rejected">Urgent</span>' : '') + '</div></div>' +
+    '<div class="pt-sec" style="border:none;padding-left:0;"><div class="pt-sec-lbl">Reason for referral</div><div class="soap-t">' + ref.reason + '</div></div>';
+  document.getElementById('refViewActs').innerHTML = ref.status === 'Sent'
+    ? '<button class="p-btn" onclick="toast(\'Reminder sent to specialist\')">Send reminder</button><button class="p-btn primary" onclick="toast(\'Referral accepted for ' + ref.name + '\')">Mark accepted</button>'
+    : '<button class="p-btn primary" onclick="toast(\'Opening referral letter…\')">View letter</button>';
+  document.getElementById('refViewBackdrop').classList.add('show');
+  document.getElementById('refViewDrawer').classList.add('show');
+}
+function closeRefViewDrawer() {
+  document.getElementById('refViewBackdrop').classList.remove('show');
+  document.getElementById('refViewDrawer').classList.remove('show');
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  closeRxFormDrawer(); closeRxViewDrawer(); closeRefFormDrawer(); closeRefViewDrawer();
+  closeCertFormDrawer(); closeCertViewDrawer(); closePatientDrawer();
+});
+
+/* ─── MEDICAL CERTIFICATES ─── */
+const certData = {
+  'cert-maria': { name: 'Maria Rodriguez', type: 'Medical Certificate', reason: 'Unfit for work — gastroenteritis', from: '16 Jun 2025', to: '18 Jun 2025', status: 'Active', issued: '16 Jun 2025' },
+  'cert-ben': { name: 'Ben Thompson', type: 'Medical Certificate', reason: 'Unfit for work — stress leave', from: '17 Jun 2025', to: '24 Jun 2025', status: 'Active', issued: 'Yesterday, 2:40 PM' },
+  'cert-priya': { name: 'Priya Nair', type: "Carer's Certificate", reason: 'Carer leave — dependent care', from: '20 Jun 2025', to: '21 Jun 2025', status: 'Active', issued: 'Today, 9:40 AM' },
+  'cert-anne': { name: 'Anne-Claire Dubois', type: 'Medical Certificate', reason: 'Unfit for work — post-op recovery', from: '17 Jun 2025', to: '18 Jun 2025', status: 'Active — expiring tomorrow', issued: 'Today, 8:55 AM' },
+  'cert-david': { name: 'David Chen', type: 'Medical Certificate', reason: 'Unfit for work — asthma exacerbation', from: '11 Jun 2025', to: '12 Jun 2025', status: 'Expired', issued: '11 Jun 2025' }
+};
+function openCertFormDrawer(patient) {
+  if (patient) document.getElementById('certPatient').value = patient;
+  document.getElementById('certFormBackdrop').classList.add('show');
+  document.getElementById('certFormDrawer').classList.add('show');
+}
+function closeCertFormDrawer() {
+  document.getElementById('certFormBackdrop').classList.remove('show');
+  document.getElementById('certFormDrawer').classList.remove('show');
+}
+function issueCertificate() {
+  const patient = document.getElementById('certPatient').value;
+  closeCertFormDrawer();
+  toast('Medical certificate issued for ' + patient);
+}
+function openCertViewDrawer(id) {
+  const cert = certData[id];
+  document.getElementById('certViewTitle').textContent = cert.type;
+  document.getElementById('certViewSub').textContent = cert.name + ' · ' + cert.from + ' – ' + cert.to;
+  const badgeClass = cert.status === 'Expired' ? 'sb-rejected' : 'sb-approved';
+  document.getElementById('certViewBody').innerHTML =
+    '<div class="pt-sec" style="border:none;padding-left:0;padding-top:0;"><div class="tags-wrap"><span class="status-badge ' + badgeClass + '">' + cert.status + '</span></div></div>' +
+    '<div class="pt-sec" style="border:none;padding-left:0;"><div class="pt-sec-lbl">Reason / condition</div><div class="soap-t">' + cert.reason + '</div></div>' +
+    '<div class="pt-sec" style="border:none;padding-left:0;"><div class="pt-sec-lbl">Valid period</div><div class="soap-t">' + cert.from + ' – ' + cert.to + '</div></div>' +
+    '<div class="pt-sec" style="border:none;padding-left:0;"><div class="pt-sec-lbl">Issued</div><div class="soap-t">' + cert.issued + '</div></div>';
+  document.getElementById('certViewActs').innerHTML =
+    '<button class="p-btn" onclick="toast(\'Certificate resent by SMS to ' + cert.name + '\')">Resend SMS</button>' +
+    '<button class="p-btn primary" onclick="toast(\'Downloading ' + cert.type + ' PDF…\')">Download PDF</button>';
+  document.getElementById('certViewBackdrop').classList.add('show');
+  document.getElementById('certViewDrawer').classList.add('show');
+}
+function closeCertViewDrawer() {
+  document.getElementById('certViewBackdrop').classList.remove('show');
+  document.getElementById('certViewDrawer').classList.remove('show');
+}
+
+/* ─── APPROVE SCRIBE NOTE (consult stage) ─── */
+function approveScribeNoteStage() {
+  const acts = document.getElementById('csScribeActs');
+  acts.innerHTML = '<button class="p-btn" disabled style="flex:1;color:var(--teal);">✓ Approved &amp; saved</button>' +
+    '<button class="p-btn primary" style="flex:1;" onclick="openClaimModal(\'Maria Rodriguez\',\'MBS 91890\')">Submit claim</button>';
+  toast('SOAP note approved and saved to Maria Rodriguez\'s record');
+}
+
+/* ─── SUBMIT / RESUBMIT CLAIM ─── */
+const mbsAmts = { 'MBS 91890': 38.75, 'MBS 23': 41.20, 'MBS 36': 80.10 };
+let claimIsResubmit = false;
+function openClaimModal(patient, mbsCode, amt, isResubmit) {
+  claimIsResubmit = !!isResubmit;
+  document.getElementById('claimModalTitle').textContent = isResubmit ? 'Resubmit Medicare claim' : 'Submit Medicare claim';
+  document.getElementById('claimSubmitBtn').textContent = isResubmit ? 'Resubmit claim' : 'Submit claim';
+  if (patient) document.getElementById('claimPatient').value = patient;
+  if (mbsCode) {
+    const sel = document.getElementById('claimMbs');
+    Array.from(sel.options).forEach(o => { if (o.textContent.startsWith(mbsCode)) sel.value = o.value; });
+  }
+  document.getElementById('claimModal').classList.add('show');
+}
+function claimMbsChanged() {}
+function closeClaimModal() {
+  document.getElementById('claimModal').classList.remove('show');
+}
+function submitClaim() {
+  const patient = document.getElementById('claimPatient').value;
+  const mbsOpt = document.getElementById('claimMbs').selectedOptions[0];
+  const mbsCode = mbsOpt.textContent.split(' — ')[0];
+  const amt = mbsOpt.dataset.amt;
+  closeClaimModal();
+  const row = document.createElement('div');
+  row.className = 'claim-row';
+  row.innerHTML = '<div class="mbs-code">' + mbsCode + '</div>' +
+    '<div class="claim-info"><div class="claim-name">' + patient + '</div><div class="claim-sub">Telehealth consult · Today</div></div>' +
+    '<div class="claim-amt">$' + amt + '</div>' +
+    '<span class="status-badge sb-submitted">Submitted</span>';
+  document.getElementById('claimsListBody').prepend(row);
+  toast(claimIsResubmit ? 'Claim resubmitted for ' + patient : 'Claim submitted for ' + patient);
 }
 
 /* ─── TOAST ─── */

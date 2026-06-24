@@ -118,7 +118,13 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
 .mob-scroll::-webkit-scrollbar { display: none; }
 
 /* ── HOME ── */
-.mob-header { background: #F5F7FB; padding: 16px 18px 4px; }
+.mob-header {
+  padding: 16px 18px 4px;
+  background:
+    radial-gradient(220px 160px at 92% -10%, rgba(46,147,210,.14), transparent 65%),
+    radial-gradient(200px 150px at -5% 0%, rgba(14,164,122,.10), transparent 60%),
+    #F5F7FB;
+}
 .mob-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .mob-profile { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .mob-avatar { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(20,30,70,.12); }
@@ -139,81 +145,43 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
 .mob-sec-title { font-size: 17px; font-weight: 600; letter-spacing: -.3px; color: var(--ink); }
 .mob-see-all { font-size: 13px; color: var(--blue); font-weight: 600; cursor: pointer; }
 
-/* Next appointment — gradient brand hero */
-.appt-hero { margin: 6px 18px 0; background: var(--grad-brand); border-radius: 22px; padding: 18px; color: #fff; position: relative; overflow: hidden; cursor: pointer; box-shadow: 0 12px 30px rgba(24,86,138,.36); }
-.appt-hero::before { content: ''; position: absolute; top: -44px; right: -30px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,.08); }
-.ah-label { font-size: 10.5px; opacity: .82; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; position: relative; }
-.ah-row { display: flex; align-items: center; gap: 13px; margin-top: 12px; position: relative; }
-.ah-av { width: 56px; height: 56px; border-radius: 16px; overflow: hidden; flex-shrink: 0; border: 2px solid rgba(255,255,255,.3); }
-.ah-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ah-doc { font-size: 17px; font-weight: 600; letter-spacing: -.3px; }
-.ah-reason { font-size: 12.5px; opacity: .82; margin-top: 2px; }
-.ah-meta { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; opacity: .92; margin-top: 13px; position: relative; }
-.ah-meta svg { width: 15px; height: 15px; }
-.ah-actions { display: flex; gap: 9px; margin-top: 14px; position: relative; }
-.ah-btn { flex: 1; padding: 12px; border-radius: 13px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 7px; transition: transform .12s, filter .12s; }
-.ah-btn svg { width: 16px; height: 16px; }
-.ah-btn.primary { background: #fff; color: var(--blue); box-shadow: 0 4px 12px rgba(0,0,0,.12); }
-.ah-btn.primary:hover { transform: translateY(-1px); }
-.ah-btn.outline { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
-.ah-btn.outline:hover { background: rgba(255,255,255,.24); }
-
-/* Health monitoring tiles */
-.health-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 18px; }
-.health-tile { background: #fff; border-radius: 18px; padding: 16px; cursor: pointer; box-shadow: 0 2px 10px rgba(20,30,70,.05); transition: transform .12s, box-shadow .12s; }
-.health-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,30,70,.10); }
-.ht-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
-.ht-icon svg { width: 22px; height: 22px; }
-.ht-med { background: var(--blue-pale); color: var(--blue); }
-.ht-heart { background: var(--red-pale); color: var(--red); }
-.ht-lbl { font-size: 14px; font-weight: 600; color: var(--ink); }
-.ht-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
-.ht-val { font-size: 20px; font-weight: 600; color: var(--ink); margin-top: 8px; }
-.ht-val span { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
-
-/* Quick actions */
-.quick-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; padding: 0 18px; }
-.quick-item { background: #fff; border-radius: 16px; padding: 14px 6px; text-align: center; cursor: pointer; box-shadow: 0 2px 10px rgba(20,30,70,.05); transition: transform .12s, box-shadow .12s; }
-.quick-item:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(20,30,70,.10); }
-.qi-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--blue-pale); color: var(--blue); display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
-.qi-icon svg { width: 20px; height: 20px; }
-.qi-lbl { font-size: 11px; font-weight: 600; color: var(--ink-mid); line-height: 1.2; }
-
-/* Result cards */
-.res-card { background: #fff; border-radius: 18px; padding: 15px; margin-bottom: 11px; cursor: pointer; box-shadow: 0 2px 10px rgba(20,30,70,.05); transition: transform .12s, box-shadow .12s; }
-.res-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,30,70,.10); }
-.res-head { display: flex; align-items: center; gap: 12px; }
-.res-icon { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.res-icon svg { width: 22px; height: 22px; }
+/* Result-card icon tints (reused on Records screen) */
 .ri-path { background: var(--amber-pale); color: var(--amber); }
 .ri-cert { background: var(--teal-pale); color: var(--teal); }
-.ri-ref { background: var(--blue-pale); color: var(--blue); }
-.res-title { font-size: 14px; font-weight: 600; color: var(--ink); }
-.res-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
-.res-pill { align-self: flex-start; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
-.rp-new { background: var(--amber-pale); color: var(--amber); }
-.rp-ready { background: var(--teal-pale); color: var(--teal); }
-.res-summary { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 13px; }
-.res-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 9px; }
-.res-chip svg { width: 12px; height: 12px; }
-.res-chip.good { background: var(--teal-pale); color: var(--teal); }
-.res-chip.warn { background: var(--amber-pale); color: var(--amber); }
-.res-foot { display: flex; align-items: center; gap: 8px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-soft); font-weight: 500; }
-.res-foot .by-av { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
-.res-foot .by-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.res-foot svg.lead { width: 16px; height: 16px; color: var(--ink-soft); flex-shrink: 0; }
-.res-view { margin-left: auto; color: var(--blue); font-weight: 700; display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
-.res-view svg { width: 15px; height: 15px; }
+.ri-script { background: var(--blue-pale); color: var(--blue); }
+.ri-ref { background: var(--slate); color: var(--ink-mid); }
 
-/* Upcoming mini */
-.apt-mini { background: #fff; border-radius: 18px; padding: 14px; margin-bottom: 11px; display: flex; align-items: center; gap: 13px; cursor: pointer; box-shadow: 0 2px 10px rgba(20,30,70,.05); transition: transform .12s, box-shadow .12s; }
-.apt-mini:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,30,70,.10); }
-.apt-date-b { width: 50px; height: 54px; border-radius: 13px; background: var(--blue-pale); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
-.apt-day-n { font-size: 20px; font-weight: 600; color: var(--blue); line-height: 1; }
-.apt-mo { font-size: 10px; color: var(--blue); text-transform: uppercase; font-weight: 700; margin-top: 2px; }
-.apt-doc-n { font-size: 14px; font-weight: 600; color: var(--ink); }
-.apt-type-l { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
-.apt-badge { font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: var(--blue-pale); color: var(--blue); flex-shrink: 0; }
+
+/* ── Promo slider ── */
+.promo-slider { padding: 16px 0 4px; }
+.promo-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; padding: 0 18px; scrollbar-width: none; }
+.promo-track::-webkit-scrollbar { display: none; }
+.promo-card { scroll-snap-align: start; flex: 0 0 calc(100% - 36px); min-width: calc(100% - 36px); border-radius: 26px; padding: 22px; color: #fff; position: relative; overflow: hidden; min-height: 150px; display: flex; flex-direction: column; justify-content: center; cursor: pointer; box-shadow: 0 16px 32px rgba(20,30,70,.18); background-size: cover; background-position: top center; background-repeat: no-repeat; }
+.promo-card.pc-1 { background-image: linear-gradient(100deg, rgba(24,86,138,.93) 0%, rgba(24,86,138,.78) 38%, rgba(24,86,138,.28) 75%), url('../22-BC-539-SEO-How_To_Find_a_Career_in_Telehealth-2x-v1.jpg'); }
+.promo-card.pc-2 { background-image: linear-gradient(100deg, rgba(11,125,92,.93) 0%, rgba(11,125,92,.78) 38%, rgba(11,125,92,.28) 75%), url('../images.jpeg'); }
+.promo-card.pc-3 { background-image: linear-gradient(100deg, rgba(75,51,201,.93) 0%, rgba(75,51,201,.78) 38%, rgba(75,51,201,.28) 75%), url('../pixelwanderer-telemedicine-10301224_640.jpg'); }
+.promo-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255,255,255,.18); pointer-events: none; }
+.promo-eyebrow { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; opacity: .85; position: relative; }
+.promo-title { font-size: 16.5px; font-weight: 700; margin-top: 6px; line-height: 1.32; max-width: 58%; position: relative; }
+.promo-cta { margin-top: 13px; align-self: flex-start; background: rgba(255,255,255,.22); color: #fff; border: none; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; position: relative; }
+.promo-dots { display: flex; gap: 6px; justify-content: center; margin-top: 11px; }
+.promo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: background .2s, width .2s; }
+.promo-dot.pd-active { background: var(--blue); width: 18px; border-radius: 4px; }
+
+/* ── Home category icons ── */
+.home-cat-row { display: flex; justify-content: space-between; padding: 6px 18px 0; gap: 4px; }
+.home-cat-item { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+.home-cat-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--blue-pale); color: var(--blue); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(31,115,174,.14); transition: background .15s, transform .12s, box-shadow .15s; }
+.home-cat-icon svg { width: 22px; height: 22px; }
+.home-cat-item:hover .home-cat-icon { transform: translateY(-2px); background: #D8E8FB; box-shadow: 0 8px 20px rgba(31,115,174,.22); }
+.home-cat-lbl { font-size: 10.5px; font-weight: 600; color: var(--ink-mid); text-align: center; line-height: 1.25; }
+
+/* ── Top doctors (home) ── */
+.top-doc-row { display: flex; gap: 12px; overflow-x: auto; padding: 0 18px; scrollbar-width: none; }
+.top-doc-row::-webkit-scrollbar { display: none; }
+.top-doc-card { flex: 0 0 148px; min-width: 148px; }
+.top-doc-card .doc-consult.book-now { background: var(--grad-brand); color: #fff; box-shadow: 0 4px 12px rgba(31,115,174,.28); }
+.top-doc-card .doc-consult.book-now:hover { filter: brightness(1.05); }
 
 /* ── BOOK ── */
 .book-head { background: #F5F7FB; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
@@ -300,6 +268,21 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
 .rec-tabs::-webkit-scrollbar { display: none; }
 .rec-tab { padding: 9px 16px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); cursor: pointer; border-radius: 999px; background: #fff; white-space: nowrap; transition: background .15s, color .15s; }
 .rec-tab.rt-active { color: #fff; background: var(--grad-brand); box-shadow: 0 4px 12px rgba(27,111,212,.3); }
+.rec-panel { display: none; }
+.rec-panel.rp-active { display: block; }
+.rfc-link { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--blue); background: var(--blue-pale); padding: 5px 11px; border-radius: 20px; margin: 14px 16px; cursor: pointer; }
+.rfc-link svg { width: 12px; height: 12px; }
+.rfc-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-left: auto; flex-shrink: 0; }
+.rfc-status.pending { background: var(--amber-pale); color: var(--amber); }
+.rfc-status.booked { background: var(--teal-pale); color: var(--teal); }
+.rec-empty { text-align: center; padding: 50px 30px; color: var(--ink-soft); font-size: 13px; }
+.rx-med-row { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid var(--border); }
+.rx-med-row:last-child { border-bottom: none; }
+.rx-med-info { flex: 1; min-width: 0; }
+.rx-med-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.rx-med-meta { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+.rx-med-action { flex-shrink: 0; border: none; background: var(--blue-pale); color: var(--blue); font-size: 11.5px; font-weight: 700; padding: 8px 12px; border-radius: 20px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.rx-med-action:hover { background: #D8E8FB; }
 .rec-full-card { background: #fff; border-radius: 20px; margin: 0 18px 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(20,30,70,.05); }
 .rfc-head { padding: 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
 .rfc-icon { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -376,8 +359,6 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
 .doc-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,30,70,.10); }
 .doc-photo { position: relative; width: 100%; height: 104px; border-radius: 14px; overflow: hidden; background: var(--slate); }
 .doc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.doc-rate { position: absolute; top: 7px; right: 7px; display: inline-flex; align-items: center; gap: 3px; background: rgba(255,255,255,.92); backdrop-filter: blur(4px); border-radius: 999px; padding: 3px 8px; font-size: 10.5px; font-weight: 700; color: var(--ink); }
-.doc-rate svg { width: 11px; height: 11px; color: var(--amber); }
 .doc-card-name { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-top: 10px; }
 .doc-card-spec { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
 .doc-consult { margin-top: 11px; width: 100%; padding: 9px; border-radius: 11px; background: var(--blue-pale); color: var(--blue); font-size: 12px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; transition: background .15s; }
@@ -476,7 +457,7 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
 .landing-sub { font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-top: 12px; }
 
 /* ── Welcome + OTP shared canvas ── */
-#ms-welcome, #ms-otp {
+#ms-welcome, #ms-otp, #ms-medicare {
   background:
     radial-gradient(560px 420px at 86% 4%, rgba(99,102,241,.16), transparent 60%),
     radial-gradient(520px 520px at 6% 104%, rgba(46,143,238,.14), transparent 55%),
@@ -489,25 +470,18 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
 .auth-title { font-size: 27px; font-weight: 600; letter-spacing: -.6px; line-height: 1.15; margin-top: 10px; color: var(--ink); }
 .auth-sub { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; margin-top: 10px; }
 
-/* social */
-.social-row { display: flex; flex-direction: column; gap: 11px; margin-top: 26px; }
-.social-btn {
-  display: flex; align-items: center; justify-content: center; gap: 11px; width: 100%; padding: 14px;
-  border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.7);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; font-family: inherit;
-  transition: background .15s, border-color .15s;
-}
-.social-btn:hover { background: #fff; border-color: #CFD6E2; }
-.social-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-.auth-or { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
-.auth-or::before, .auth-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-
 /* form fields */
 .field-group { margin-bottom: 14px; }
 .field-lbl { font-size: 12px; font-weight: 700; color: var(--ink-mid); margin-bottom: 8px; }
+.field-hint { font-size: 11.5px; color: var(--muted); margin-top: 7px; line-height: 1.4; }
 .text-field { width: 100%; background: rgba(255,255,255,.6); border: 1.5px solid var(--border); border-radius: 14px; padding: 15px 16px; font-size: 15px; font-family: inherit; color: var(--ink); outline: none; transition: border-color .15s, box-shadow .15s, background .15s; }
+select.text-field {
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m6 9 6 6 6-6' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
 .text-field:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(31,115,174,.14); }
 .text-field::placeholder { color: var(--muted); }
 .phone-field {
@@ -602,119 +576,123 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
             Search doctors, results &amp; scripts
           </div>
 
-          <div class="mob-sec"><div class="mob-sec-head"><div class="mob-sec-title">Next appointment</div></div></div>
-          <div class="appt-hero" onclick="showMobScreen('video')">
-            <div class="ah-label">Telehealth · Today</div>
-            <div class="ah-row">
-              <div class="ah-av"><img src="../4.png" alt=""></div>
+          <div class="promo-slider">
+            <div class="promo-track" id="promoTrack" onscroll="syncPromoDots()">
+              <div class="promo-card pc-1" onclick="showMobScreen('search')">
+                <div class="promo-eyebrow">New patients</div>
+                <div class="promo-title">Your first consult is free — bulk-billed.</div>
+                <button class="promo-cta" onclick="event.stopPropagation();showMobScreen('search')">Get started</button>
+              </div>
+              <div class="promo-card pc-2" onclick="showMobScreen('records')">
+                <div class="promo-eyebrow">e-Scripts</div>
+                <div class="promo-title">Scripts sent straight to your pharmacy in minutes.</div>
+                <button class="promo-cta" onclick="event.stopPropagation();showMobScreen('records')">View scripts</button>
+              </div>
+              <div class="promo-card pc-3" onclick="showMobScreen('search')">
+                <div class="promo-eyebrow">Refer a friend</div>
+                <div class="promo-title">Give $20, get $20 off your next consult.</div>
+                <button class="promo-cta" onclick="event.stopPropagation();mobToast('Referral link copied!')">Share link</button>
+              </div>
+            </div>
+            <div class="promo-dots" id="promoDots">
+              <div class="promo-dot pd-active"></div>
+              <div class="promo-dot"></div>
+              <div class="promo-dot"></div>
+            </div>
+          </div>
+
+          <div class="home-cat-row">
+            <div class="home-cat-item" onclick="goToCategory('General')">
+              <div class="home-cat-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <div class="home-cat-lbl">General</div>
+            </div>
+            <div class="home-cat-item" onclick="goToCategory('Cardiologist')">
+              <div class="home-cat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h3l2-5 3 9 2.5-7 1.5 3H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="home-cat-lbl">Cardiology</div>
+            </div>
+            <div class="home-cat-item" onclick="goToCategory('Endocrinology')">
+              <div class="home-cat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.8"/></svg></div>
+              <div class="home-cat-lbl">Endocrinology</div>
+            </div>
+            <div class="home-cat-item" onclick="goToCategory('Skin')">
+              <div class="home-cat-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <div class="home-cat-lbl">Skin</div>
+            </div>
+          </div>
+
+          <div class="mob-sec">
+            <div class="mob-sec-head">
+              <div class="mob-sec-title">Top doctors</div>
+              <div class="mob-see-all" onclick="showMobScreen('search')">See all</div>
+            </div>
+          </div>
+          <div class="top-doc-row">
+            <div class="doc-card top-doc-card" onclick="selectDoctor('Dr. A. Kumar','General Practice','33')">
+              <div class="doc-photo"><img src="../4.png" alt=""></div>
+              <div class="doc-card-name">Dr. A. Kumar</div>
+              <div class="doc-card-spec">General Practice</div>
+              <button class="doc-consult book-now" onclick="event.stopPropagation();selectDoctor('Dr. A. Kumar','General Practice','33')">Book now</button>
+            </div>
+            <div class="doc-card top-doc-card" onclick="selectDoctor('Dr. Sarah Mehta','Dermatologist','16')">
+              <div class="doc-photo"><img src="../3.png" alt=""></div>
+              <div class="doc-card-name">Dr. Sarah Mehta</div>
+              <div class="doc-card-spec">Dermatologist</div>
+              <button class="doc-consult book-now" onclick="event.stopPropagation();selectDoctor('Dr. Sarah Mehta','Dermatologist','16')">Book now</button>
+            </div>
+            <div class="doc-card top-doc-card" onclick="selectDoctor('Dr. Guy Rouze','Cardiologist','60')">
+              <div class="doc-photo"><img src="../5.png" alt=""></div>
+              <div class="doc-card-name">Dr. Guy Rouze</div>
+              <div class="doc-card-spec">Cardiologist</div>
+              <button class="doc-consult book-now" onclick="event.stopPropagation();selectDoctor('Dr. Guy Rouze','Cardiologist','60')">Book now</button>
+            </div>
+            <div class="doc-card top-doc-card" onclick="selectDoctor('Dr. Vedette Gadbois','Endocrinologist','49')">
+              <div class="doc-photo"><img src="../2.png" alt=""></div>
+              <div class="doc-card-name">Dr. Vedette Gadbois</div>
+              <div class="doc-card-spec">Endocrinologist</div>
+              <button class="doc-consult book-now" onclick="event.stopPropagation();selectDoctor('Dr. Vedette Gadbois','Endocrinologist','49')">Book now</button>
+            </div>
+          </div>
+
+          <div class="mob-sec">
+            <div class="mob-sec-head">
+              <div class="mob-sec-title">My Booking</div>
+              <div class="mob-see-all" onclick="showMobScreen('bookings')">All</div>
+            </div>
+          </div>
+          <div class="booking-card">
+            <div class="bk-top">
+              <div class="bk-av"><img src="../4.png" alt=""></div>
               <div style="flex:1;min-width:0;">
-                <div class="ah-doc">Dr. A. Kumar</div>
-                <div class="ah-reason">Chronic care review — diabetes</div>
+                <div class="bk-name">Dr. A. Kumar</div>
+                <div class="bk-spec">General Practice · Telehealth</div>
               </div>
+              <span class="bk-status bks-confirmed">Confirmed</span>
             </div>
-            <div class="ah-meta">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Tue 17 Jun · 10:00 AM · 20 min
+            <div class="bk-meta">
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Tue 17 Jun</span>
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 10:00 AM</span>
             </div>
-            <div class="ah-actions">
-              <button class="ah-btn primary" onclick="event.stopPropagation();showMobScreen('video')">
-                <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-                Join now
-              </button>
-              <button class="ah-btn outline" onclick="event.stopPropagation();mobToast('Reschedule — opens booking')">Reschedule</button>
+            <div class="bk-actions">
+              <button class="bk-btn primary" onclick="showMobScreen('video')"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="m15.5 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg> Join</button>
+              <button class="bk-btn ghost" onclick="mobToast('Reschedule — coming soon')">Reschedule</button>
             </div>
           </div>
-
-          <div class="mob-sec"><div class="mob-sec-head"><div class="mob-sec-title">Health monitoring</div><div class="mob-see-all" onclick="mobToast('Health dashboard — coming soon')">View all</div></div></div>
-          <div class="health-grid">
-            <div class="health-tile" onclick="mobToast('Medication reminders — coming soon')">
-              <div class="ht-icon ht-med"><svg viewBox="0 0 24 24" fill="none"><path d="M10.5 4.5l9 9a4.95 4.95 0 0 1-7 7l-9-9a4.95 4.95 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 8l9 9" stroke="currentColor" stroke-width="1.8"/></svg></div>
-              <div class="ht-lbl">Medication</div>
-              <div class="ht-sub">2 pending today</div>
-            </div>
-            <div class="health-tile" onclick="mobToast('Heart rate history — coming soon')">
-              <div class="ht-icon ht-heart"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13h3l2-5 3 9 2.5-7 1.5 3H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <div class="ht-lbl">Heart rate</div>
-              <div class="ht-val">72 <span>BPM</span></div>
-            </div>
-          </div>
-
-          <div class="mob-sec"><div class="mob-sec-head"><div class="mob-sec-title">Quick actions</div></div></div>
-          <div class="quick-grid">
-            <div class="quick-item" onclick="showMobScreen('book')">
-              <div class="qi-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-              <div class="qi-lbl">Book appt</div>
-            </div>
-            <div class="quick-item" onclick="showMobScreen('records')">
-              <div class="qi-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-              <div class="qi-lbl">My results</div>
-            </div>
-            <div class="quick-item" onclick="mobToast('Scripts — coming soon')">
-              <div class="qi-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="13" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h5M8 12h5M8 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-              <div class="qi-lbl">Scripts</div>
-            </div>
-            <div class="quick-item" onclick="mobToast('Certificates — coming soon')">
-              <div class="qi-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-              <div class="qi-lbl">Certs</div>
-            </div>
-          </div>
-
-          <div class="mob-sec">
-            <div class="mob-sec-head">
-              <div class="mob-sec-title">Recent results</div>
-              <div class="mob-see-all" onclick="showMobScreen('records')">See all</div>
-            </div>
-            <div class="res-card" onclick="showMobScreen('records')">
-              <div class="res-head">
-                <div class="res-icon ri-path"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
-                <div style="flex:1;min-width:0;">
-                  <div class="res-title">Full Blood Count</div>
-                  <div class="res-sub">City Pathology · 14 Jun 2025</div>
-                </div>
-                <span class="res-pill rp-new">New</span>
+          <div class="booking-card">
+            <div class="bk-top">
+              <div class="bk-av"><img src="../3.png" alt=""></div>
+              <div style="flex:1;min-width:0;">
+                <div class="bk-name">Dr. Sarah Mehta</div>
+                <div class="bk-spec">Endocrinology · Telehealth</div>
               </div>
-              <div class="res-summary">
-                <span class="res-chip good"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> HbA1c 6.8%</span>
-                <span class="res-chip good"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Hb 138</span>
-                <span class="res-chip warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> Iron low</span>
-              </div>
-              <div class="res-foot">
-                <div class="by-av"><img src="../4.png" alt=""></div>
-                Reviewed by Dr. A. Kumar
-                <span class="res-view">View report <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </div>
+              <span class="bk-status bks-confirmed">Confirmed</span>
             </div>
-            <div class="res-card" onclick="mobToast('Downloading medical certificate…')">
-              <div class="res-head">
-                <div class="res-icon ri-cert"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
-                <div style="flex:1;min-width:0;">
-                  <div class="res-title">Medical Certificate</div>
-                  <div class="res-sub">2 days · Issued 10 Jun 2025</div>
-                </div>
-                <span class="res-pill rp-ready">Ready</span>
-              </div>
-              <div class="res-foot">
-                <svg class="lead" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v13H7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-                PDF · 1 page
-                <span class="res-view">Download <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 11l5 5 5-5M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </div>
+            <div class="bk-meta">
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Mon 24 Jun</span>
+              <span class="bk-meta-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 2:30 PM</span>
             </div>
-          </div>
-
-          <div class="mob-sec">
-            <div class="mob-sec-head">
-              <div class="mob-sec-title">Upcoming</div>
-              <div class="mob-see-all" onclick="showMobScreen('book')">Book new</div>
-            </div>
-            <div class="apt-mini" onclick="showMobScreen('video')">
-              <div class="apt-date-b"><div class="apt-day-n">17</div><div class="apt-mo">Jun</div></div>
-              <div style="flex:1;min-width:0;"><div class="apt-doc-n">Dr. A. Kumar</div><div class="apt-type-l">10:00 AM · Chronic care</div></div>
-              <div class="apt-badge">Telehealth</div>
-            </div>
-            <div class="apt-mini" onclick="mobToast('Appointment detail — Dr. S. Mehta')">
-              <div class="apt-date-b"><div class="apt-day-n">24</div><div class="apt-mo">Jun</div></div>
-              <div style="flex:1;min-width:0;"><div class="apt-doc-n">Dr. S. Mehta</div><div class="apt-type-l">2:30 PM · Endocrinology</div></div>
-              <div class="apt-badge">Telehealth</div>
+            <div class="bk-actions">
+              <button class="bk-btn primary" onclick="mobToast('Consult opens at appointment time')"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="m15.5 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg> Join</button>
+              <button class="bk-btn ghost" onclick="mobToast('Reschedule — coming soon')">Reschedule</button>
             </div>
           </div>
           <div style="height:16px;"></div>
@@ -847,46 +825,161 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
           <h2>My Records</h2>
         </div>
         <div class="rec-tabs">
-          <div class="rec-tab rt-active">Results</div>
-          <div class="rec-tab" onclick="mobToast('Prescriptions — coming soon')">Scripts</div>
-          <div class="rec-tab" onclick="mobToast('Referral letters — coming soon')">Referrals</div>
-          <div class="rec-tab" onclick="mobToast('Certificates — coming soon')">Certs</div>
+          <div class="rec-tab rt-active" onclick="showRecTab('reports', this)">Medical reports</div>
+          <div class="rec-tab" onclick="showRecTab('scripts', this)">Prescriptions</div>
+          <div class="rec-tab" onclick="showRecTab('referrals', this)">Referrals</div>
+          <div class="rec-tab" onclick="showRecTab('certs', this)">Certificates</div>
         </div>
         <div class="mob-scroll">
-          <div class="rec-full-card">
-            <div class="rfc-head">
-              <div class="rfc-icon ri-path"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
-              <div>
-                <div class="rfc-title">Full Blood Count + HbA1c</div>
-                <div class="rfc-sub">City Pathology · 14 Jun 2025</div>
+
+          <!-- MEDICAL REPORTS -->
+          <div class="rec-panel rp-active" id="recPanel-reports">
+            <div class="rec-full-card">
+              <div class="rfc-head">
+                <div class="rfc-icon ri-path"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+                <div>
+                  <div class="rfc-title">Full Blood Count + HbA1c</div>
+                  <div class="rfc-sub">City Pathology · 21 May 2025</div>
+                </div>
               </div>
+              <div class="rfc-link" onclick="showMobScreen('bookings')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="2"/></svg> From your visit with Dr. Iva Pelland</div>
+              <div class="rfc-body">
+                <div class="rfc-row"><span class="rfc-key">HbA1c</span><span class="rfc-val good">6.8% <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                <div class="rfc-row"><span class="rfc-key">Haemoglobin</span><span class="rfc-val good">138 g/L <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                <div class="rfc-row"><span class="rfc-key">White Cell Count</span><span class="rfc-val good">7.2 ×10⁹/L <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                <div class="rfc-row"><span class="rfc-key">Platelets</span><span class="rfc-val good">245 ×10⁹/L <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                <div class="rfc-row"><span class="rfc-key">Iron</span><span class="rfc-val warn">11 µmol/L <svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10.3 4 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
+              </div>
+              <div class="rfc-note">"Results largely within normal limits. Iron slightly low — I've ordered a full iron study. HbA1c is excellent. Keep up the great work with your diet and exercise. No changes to your medications." — Dr. Iva Pelland</div>
+              <button class="dl-btn" onclick="mobToast('Downloading Full Blood Count PDF…')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 11l5 5 5-5M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Download PDF</button>
             </div>
-            <div class="rfc-body">
-              <div class="rfc-row"><span class="rfc-key">HbA1c</span><span class="rfc-val good">6.8% <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-              <div class="rfc-row"><span class="rfc-key">Haemoglobin</span><span class="rfc-val good">138 g/L <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-              <div class="rfc-row"><span class="rfc-key">White Cell Count</span><span class="rfc-val good">7.2 ×10⁹/L <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-              <div class="rfc-row"><span class="rfc-key">Platelets</span><span class="rfc-val good">245 ×10⁹/L <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-              <div class="rfc-row"><span class="rfc-key">Iron</span><span class="rfc-val warn">11 µmol/L <svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10.3 4 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
+
+            <div class="rec-full-card">
+              <div class="rfc-head">
+                <div class="rfc-icon ri-path"><svg viewBox="0 0 24 24" fill="none"><path d="M9.5 3h5M10.5 3v6l-5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9V3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+                <div>
+                  <div class="rfc-title">ECG &amp; Lipid Panel</div>
+                  <div class="rfc-sub">HeartCare Cardiology · 02 Jun 2025</div>
+                </div>
+              </div>
+              <div class="rfc-link" onclick="showMobScreen('bookings')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="2"/></svg> From your visit with Dr. Guy Rouze</div>
+              <div class="rfc-body">
+                <div class="rfc-row"><span class="rfc-key">ECG</span><span class="rfc-val good">Normal sinus rhythm <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                <div class="rfc-row"><span class="rfc-key">LDL Cholesterol</span><span class="rfc-val warn">3.4 mmol/L <svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10.3 4 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
+                <div class="rfc-row"><span class="rfc-key">Blood Pressure</span><span class="rfc-val good">126/78 mmHg <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+              </div>
+              <div class="rfc-note">"Heart rhythm looks great. LDL is a little high — I've started you on a statin and referred you to a dietitian for follow-up." — Dr. Guy Rouze</div>
+              <button class="dl-btn" onclick="mobToast('Downloading ECG &amp; Lipid Panel PDF…')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 11l5 5 5-5M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Download PDF</button>
             </div>
-            <div class="rfc-note">"Results largely within normal limits. Iron slightly low — I've ordered a full iron study. HbA1c is excellent. Keep up the great work with your diet and exercise. No changes to your medications." — Dr. A. Kumar</div>
-            <button class="dl-btn" onclick="mobToast('Downloading Full Blood Count PDF…')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 11l5 5 5-5M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Download PDF</button>
           </div>
 
-          <div class="rec-full-card">
-            <div class="rfc-head">
-              <div class="rfc-icon ri-cert"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
-              <div>
-                <div class="rfc-title">Medical Certificate</div>
-                <div class="rfc-sub">Issued 10 Jun 2025 · 2 days</div>
+          <!-- PRESCRIPTIONS -->
+          <div class="rec-panel" id="recPanel-scripts">
+            <div class="rec-full-card">
+              <div class="rfc-head">
+                <div class="rfc-icon ri-script"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div>
+                  <div class="rfc-title">Dr. Iva Pelland</div>
+                  <div class="rfc-sub">General Physician · 21 May 2025</div>
+                </div>
+              </div>
+              <div class="rfc-link" onclick="showMobScreen('bookings')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="2"/></svg> View this appointment</div>
+              <div class="rfc-body" style="padding:0;">
+                <div class="rx-med-row">
+                  <div class="rx-med-info">
+                    <div class="rx-med-name">Metformin 500mg BD</div>
+                    <div class="rx-med-meta">1 tablet, twice daily · 3 repeats</div>
+                  </div>
+                  <button class="rx-med-action" onclick="mobToast('Opening e-Script token for Metformin…')">View token</button>
+                </div>
+                <div class="rx-med-row">
+                  <div class="rx-med-info">
+                    <div class="rx-med-name">Ferro-Grad C</div>
+                    <div class="rx-med-meta">1 tablet, daily · 1 repeat</div>
+                  </div>
+                  <button class="rx-med-action" onclick="mobToast('Opening e-Script token for Ferro-Grad C…')">View token</button>
+                </div>
               </div>
             </div>
-            <div class="rfc-body">
-              <div class="rfc-row"><span class="rfc-key">Period</span><span class="rfc-val">10–11 Jun 2025</span></div>
-              <div class="rfc-row"><span class="rfc-key">Issued by</span><span class="rfc-val">Dr. A. Kumar</span></div>
-              <div class="rfc-row"><span class="rfc-key">Reason</span><span class="rfc-val">Acute illness</span></div>
+
+            <div class="rec-full-card">
+              <div class="rfc-head">
+                <div class="rfc-icon ri-script"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div>
+                  <div class="rfc-title">Dr. Guy Rouze</div>
+                  <div class="rfc-sub">Cardiology · 02 Jun 2025</div>
+                </div>
+              </div>
+              <div class="rfc-link" onclick="showMobScreen('bookings')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="2"/></svg> View this appointment</div>
+              <div class="rfc-body" style="padding:0;">
+                <div class="rx-med-row">
+                  <div class="rx-med-info">
+                    <div class="rx-med-name">Atorvastatin 10mg</div>
+                    <div class="rx-med-meta">1 tablet, nightly · 5 repeats</div>
+                  </div>
+                  <button class="rx-med-action" onclick="mobToast('Opening e-Script token for Atorvastatin…')">View token</button>
+                </div>
+              </div>
             </div>
-            <button class="dl-btn" onclick="mobToast('Downloading Medical Certificate PDF…')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 11l5 5 5-5M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Download PDF</button>
           </div>
+
+          <!-- REFERRALS -->
+          <div class="rec-panel" id="recPanel-referrals">
+            <div class="rec-full-card">
+              <div class="rfc-head">
+                <div class="rfc-icon ri-ref"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div>
+                  <div class="rfc-title">Endocrinologist</div>
+                  <div class="rfc-sub">Dr. Sarah Mehta · Diabetes management</div>
+                </div>
+                <span class="rfc-status booked">Booked</span>
+              </div>
+              <div class="rfc-link" onclick="showMobScreen('bookings')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="2"/></svg> From your visit with Dr. Iva Pelland</div>
+              <div class="rfc-body">
+                <div class="rfc-row"><span class="rfc-key">Referred</span><span class="rfc-val">21 May 2025</span></div>
+                <div class="rfc-row"><span class="rfc-key">Appointment</span><span class="rfc-val">Mon 24 Jun, 2:30 PM</span></div>
+              </div>
+              <button class="dl-btn" onclick="showMobScreen('bookings')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> View booking</button>
+            </div>
+
+            <div class="rec-full-card">
+              <div class="rfc-head">
+                <div class="rfc-icon ri-ref"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div>
+                  <div class="rfc-title">Dietitian</div>
+                  <div class="rfc-sub">Nutrition &amp; cholesterol management</div>
+                </div>
+                <span class="rfc-status pending">Not booked</span>
+              </div>
+              <div class="rfc-link" onclick="showMobScreen('bookings')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="2"/></svg> From your visit with Dr. Guy Rouze</div>
+              <div class="rfc-body">
+                <div class="rfc-row"><span class="rfc-key">Referred</span><span class="rfc-val">02 Jun 2025</span></div>
+                <div class="rfc-row"><span class="rfc-key">Appointment</span><span class="rfc-val">Not yet scheduled</span></div>
+              </div>
+              <button class="dl-btn" onclick="showMobScreen('search')"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m21 21-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Find a dietitian</button>
+            </div>
+          </div>
+
+          <!-- MEDICAL CERTIFICATES -->
+          <div class="rec-panel" id="recPanel-certs">
+            <div class="rec-full-card">
+              <div class="rfc-head">
+                <div class="rfc-icon ri-cert"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+                <div>
+                  <div class="rfc-title">Medical Certificate</div>
+                  <div class="rfc-sub">Issued 21 May 2025 · 2 days</div>
+                </div>
+              </div>
+              <div class="rfc-link" onclick="showMobScreen('bookings')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="2"/></svg> From your visit with Dr. Iva Pelland</div>
+              <div class="rfc-body">
+                <div class="rfc-row"><span class="rfc-key">Period</span><span class="rfc-val">21–22 May 2025</span></div>
+                <div class="rfc-row"><span class="rfc-key">Issued by</span><span class="rfc-val">Dr. Iva Pelland</span></div>
+                <div class="rfc-row"><span class="rfc-key">Reason</span><span class="rfc-val">Acute illness</span></div>
+              </div>
+              <button class="dl-btn" onclick="mobToast('Downloading Medical Certificate PDF…')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 11l5 5 5-5M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Download PDF</button>
+            </div>
+          </div>
+
           <div style="height:12px;"></div>
         </div>
       </div>
@@ -1012,39 +1105,40 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
             <div class="cat-chip" onclick="selectCat(this)">Endocrinology</div>
             <div class="cat-chip" onclick="selectCat(this)">Skin</div>
           </div>
+          <div class="no-results" id="docNoResults" style="display:none;padding:40px 20px;text-align:center;color:var(--ink-soft);font-size:13px;">No doctors in this category yet.</div>
           <div class="doc-grid">
-            <div class="doc-card" onclick="selectDoctor('Dr. Loring Leclair','General Practice','52')">
-              <div class="doc-photo"><img src="../1.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.3</span></div>
+            <div class="doc-card" data-cat="General" onclick="selectDoctor('Dr. Loring Leclair','General Practice','52')">
+              <div class="doc-photo"><img src="../1.png" alt=""></div>
               <div class="doc-card-name">Dr. Loring Leclair</div>
               <div class="doc-card-spec">General Practice</div>
               <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. Loring Leclair','General Practice','52')">Consult Now</button>
             </div>
-            <div class="doc-card" onclick="selectDoctor('Dr. Iva Pelland','General Physician','45')">
-              <div class="doc-photo"><img src="../6.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 3.5</span></div>
+            <div class="doc-card" data-cat="General" onclick="selectDoctor('Dr. Iva Pelland','General Physician','45')">
+              <div class="doc-photo"><img src="../6.png" alt=""></div>
               <div class="doc-card-name">Dr. Iva Pelland</div>
               <div class="doc-card-spec">General Physician</div>
               <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. Iva Pelland','General Physician','45')">Consult Now</button>
             </div>
-            <div class="doc-card" onclick="selectDoctor('Dr. Vedette Gadbois','Endocrinologist','49')">
-              <div class="doc-photo"><img src="../2.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.4</span></div>
+            <div class="doc-card" data-cat="Endocrinology" onclick="selectDoctor('Dr. Vedette Gadbois','Endocrinologist','49')">
+              <div class="doc-photo"><img src="../2.png" alt=""></div>
               <div class="doc-card-name">Dr. Vedette Gadbois</div>
               <div class="doc-card-spec">Endocrinologist</div>
               <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. Vedette Gadbois','Endocrinologist','49')">Consult Now</button>
             </div>
-            <div class="doc-card" onclick="selectDoctor('Dr. Guy Rouze','Cardiologist','60')">
-              <div class="doc-photo"><img src="../5.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.5</span></div>
+            <div class="doc-card" data-cat="Cardiologist" onclick="selectDoctor('Dr. Guy Rouze','Cardiologist','60')">
+              <div class="doc-photo"><img src="../5.png" alt=""></div>
               <div class="doc-card-name">Dr. Guy Rouze</div>
               <div class="doc-card-spec">Cardiologist</div>
               <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. Guy Rouze','Cardiologist','60')">Consult Now</button>
             </div>
-            <div class="doc-card" onclick="selectDoctor('Dr. A. Kumar','General Practice','33')">
-              <div class="doc-photo"><img src="../4.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.9</span></div>
+            <div class="doc-card" data-cat="General" onclick="selectDoctor('Dr. A. Kumar','General Practice','33')">
+              <div class="doc-photo"><img src="../4.png" alt=""></div>
               <div class="doc-card-name">Dr. A. Kumar</div>
               <div class="doc-card-spec">General Practice</div>
               <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. A. Kumar','General Practice','33')">Consult Now</button>
             </div>
-            <div class="doc-card" onclick="selectDoctor('Dr. Sarah Mehta','Dermatologist','16')">
-              <div class="doc-photo"><img src="../3.png" alt=""><span class="doc-rate"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8-4.3-4.1 5.9-.9L12 3Z"/></svg> 4.8</span></div>
+            <div class="doc-card" data-cat="Skin" onclick="selectDoctor('Dr. Sarah Mehta','Dermatologist','16')">
+              <div class="doc-photo"><img src="../3.png" alt=""></div>
               <div class="doc-card-name">Dr. Sarah Mehta</div>
               <div class="doc-card-spec">Dermatologist</div>
               <button class="doc-consult" onclick="event.stopPropagation();selectDoctor('Dr. Sarah Mehta','Dermatologist','16')">Consult Now</button>
@@ -1181,22 +1275,14 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
           <h1 class="auth-title" id="welcome-title">Create your account</h1>
           <p class="auth-sub" id="welcome-sub">Book GP video consults, manage your scripts and see your results — bulk-billed where you're eligible.</p>
 
-          <div class="social-row">
-            <button class="social-btn" onclick="authSocial('Google')">
-              <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.52 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.57-5.17 3.57-8.87Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.76-2.11-6.7-4.94H1.29v3.09A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.31a7.2 7.2 0 0 1 0-4.62V6.6H1.29a12 12 0 0 0 0 10.8l4.01-3.09Z"/><path fill="#EA4335" d="M12 4.74c1.76 0 3.34.6 4.59 1.79l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.6l4.01 3.09C6.24 6.85 8.88 4.74 12 4.74Z"/></svg>
-              Continue with Google
-            </button>
-            <button class="social-btn" onclick="authSocial('Facebook')">
-              <svg viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.51c-1.49 0-1.96.93-1.96 1.87V12h3.33l-.53 3.47h-2.8v8.38A12 12 0 0 0 24 12Z"/></svg>
-              Continue with Facebook
-            </button>
-          </div>
-
-          <div class="auth-or">or with mobile</div>
-
           <div class="field-group" id="name-field">
             <div class="field-lbl">Full name</div>
             <input id="name-input" class="text-field" type="text" autocomplete="name" placeholder="e.g. Maria Rodriguez">
+          </div>
+
+          <div class="field-group" id="dob-field">
+            <div class="field-lbl">Date of birth</div>
+            <input id="dob-input" class="text-field" type="date" autocomplete="bday" max="2025-06-17">
           </div>
 
           <div class="field-group">
@@ -1246,6 +1332,43 @@ html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif
           </button>
 
           <p class="otp-demo">Demo prototype — enter any 6 digits to continue.</p>
+        </div>
+      </div>
+
+      <!-- ══════ MEDICARE / IDENTITY VERIFICATION ══════ -->
+      <div class="auth-screen" id="ms-medicare">
+        <div class="auth-body">
+          <button class="auth-back" onclick="authGo('otp')" aria-label="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="auth-eyebrow">Identity verification</div>
+          <h1 class="auth-title">Verify your Medicare card</h1>
+          <p class="auth-sub" style="margin-bottom: 14px;">We use this to confirm your identity and apply bulk-billing — you'll need it before we can issue scripts, referrals or certificates.</p>
+
+          <div class="field-group">
+            <div class="field-lbl">Medicare card number</div>
+            <input id="medicare-number-input" class="text-field" type="text" inputmode="numeric" placeholder="2950 1071 4" maxlength="11" oninput="formatMedicareInput(this)">
+          </div>
+
+          <div class="field-group">
+            <div class="field-lbl">Reference no. (IRN)</div>
+            <select id="medicare-irn-input" class="text-field">
+              <option value="">Select your number</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option><option>9</option>
+            </select>
+            <div class="field-hint">The number next to your name on the card, e.g. "2" for the second person listed.</div>
+          </div>
+
+          <button class="auth-btn" onclick="verifyMedicare()">
+            Verify &amp; continue
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="auth-switch">
+            <button id="medicare-skip" onclick="skipMedicare()">I don't have a Medicare card</button>
+          </div>
         </div>
       </div>
 
@@ -1344,10 +1467,52 @@ function endConsult() {
   setTimeout(() => showMobScreen('home'), 1200);
 }
 
+/* ─── PROMO SLIDER ─── */
+function promoStep(track) {
+  const card = track.children[0];
+  const gap = parseFloat(getComputedStyle(track).gap) || 0;
+  return card.getBoundingClientRect().width + gap;
+}
+function syncPromoDots() {
+  const track = document.getElementById('promoTrack');
+  if (!track) return;
+  const idx = Math.round(track.scrollLeft / promoStep(track));
+  document.querySelectorAll('#promoDots .promo-dot').forEach((d, i) => d.classList.toggle('pd-active', i === idx));
+}
+let promoAutoIdx = 0;
+setInterval(() => {
+  const track = document.getElementById('promoTrack');
+  if (!track || document.getElementById('ms-home').classList.contains('ms-hidden-right') || document.getElementById('ms-home').classList.contains('ms-hidden-left')) return;
+  const slides = track.children.length;
+  promoAutoIdx = (promoAutoIdx + 1) % slides;
+  track.scrollTo({ left: promoAutoIdx * promoStep(track), behavior: 'smooth' });
+}, 4500);
+
 /* ─── SEARCH → DOCTOR ─── */
 function selectCat(el) {
   el.closest('.cat-row').querySelectorAll('.cat-chip').forEach(c => c.classList.remove('cc-active'));
   el.classList.add('cc-active');
+  filterDocsByCategory(el.textContent.trim());
+}
+function filterDocsByCategory(cat) {
+  const cards = document.querySelectorAll('#ms-search .doc-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const match = cat === 'All' || card.dataset.cat === cat;
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+  const noRes = document.getElementById('docNoResults');
+  if (noRes) noRes.style.display = visible === 0 ? 'block' : 'none';
+}
+function goToCategory(cat) {
+  showMobScreen('search');
+  const chip = Array.from(document.querySelectorAll('#ms-search .cat-chip')).find(c => c.textContent.trim() === cat);
+  if (chip) {
+    document.querySelectorAll('#ms-search .cat-chip').forEach(c => c.classList.remove('cc-active'));
+    chip.classList.add('cc-active');
+  }
+  filterDocsByCategory(cat);
 }
 const docPhotos = {
   '33': '4.png',
@@ -1419,13 +1584,9 @@ function setAuthMode(m) {
   document.getElementById('switch-q').textContent = signup ? 'Already have an account?' : 'New to MediConnect?';
   document.getElementById('switch-a').textContent = signup ? 'Log in' : 'Create account';
   document.getElementById('name-field').style.display = signup ? 'block' : 'none';
+  document.getElementById('dob-field').style.display = signup ? 'block' : 'none';
 }
 function toggleAuthMode() { setAuthMode(authMode === 'signup' ? 'login' : 'signup'); }
-
-function authSocial(provider) {
-  mobToast('Connecting to ' + provider + '…');
-  setTimeout(finishAuth, 1100);
-}
 
 /* AU mobile formatting → 4xx xxx xxx */
 function formatAuPhone(d) {
@@ -1441,6 +1602,9 @@ function authPhoneContinue() {
   if (authMode === 'signup' && document.getElementById('name-input').value.trim().length < 2) {
     mobToast('Please enter your name'); return;
   }
+  if (authMode === 'signup' && !document.getElementById('dob-input').value) {
+    mobToast('Please enter your date of birth'); return;
+  }
   const digits = document.getElementById('phone-input').value.replace(/\D/g, '');
   if (digits.length < 9) { mobToast('Enter a valid mobile number'); return; }
   document.getElementById('otp-phone-label').textContent = '+61 ' + formatAuPhone(digits);
@@ -1451,13 +1615,48 @@ function authPhoneContinue() {
 
 function verifyOtp() {
   mobToast('✓ Verified — welcome, Maria');
-  setTimeout(finishAuth, 600);
+  setTimeout(() => {
+    if (authMode === 'signup') { authGo('medicare'); }
+    else { finishAuth(); }
+  }, 600);
+}
+
+/* Medicare card number → 4 4 2 (e.g. 2950 1071 4) */
+function formatMedicareInput(el) {
+  let d = el.value.replace(/\D/g, '').slice(0, 10);
+  const p = [d.slice(0, 4), d.slice(4, 8), d.slice(8, 10)].filter(Boolean);
+  el.value = p.join(' ');
+}
+function verifyMedicare() {
+  const num = document.getElementById('medicare-number-input').value.replace(/\D/g, '');
+  const irn = document.getElementById('medicare-irn-input').value;
+  if (num.length < 10 || !irn) {
+    mobToast('Enter your full Medicare card details'); return;
+  }
+  mobToast('Verifying with Medicare…');
+  setTimeout(() => {
+    mobToast('✓ Medicare verified — welcome, Maria');
+    setTimeout(finishAuth, 500);
+  }, 900);
+}
+function skipMedicare() {
+  mobToast('You can add your Medicare card later in Profile');
+  setTimeout(finishAuth, 500);
 }
 
 function finishAuth() {
   document.querySelectorAll('.auth-screen').forEach(s => s.classList.remove('aus-active'));
   document.getElementById('phoneNav').style.display = 'flex';
   showMobScreen('home');
+}
+
+/* ─── MY RECORDS TABS ─── */
+function showRecTab(tab, el) {
+  document.querySelectorAll('#ms-records .rec-tab').forEach(t => t.classList.remove('rt-active'));
+  el.classList.add('rt-active');
+  document.querySelectorAll('#ms-records .rec-panel').forEach(p => p.classList.remove('rp-active'));
+  document.getElementById('recPanel-' + tab).classList.add('rp-active');
+  document.querySelector('#ms-records .mob-scroll').scrollTop = 0;
 }
 
 function mobLogout() {
