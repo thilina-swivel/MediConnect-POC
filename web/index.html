@@ -338,7 +338,16 @@ svg { display: block; }
 .tl-seg-btn.sel { background: var(--surface-solid); color: var(--blue); box-shadow: 0 2px 6px rgba(20,30,70,.10); }
 
 /* Weekly calendar */
-.tl-week-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 10px; padding: 16px 18px; }
+.week-view-wrap { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; }
+.week-now-rail { width: 160px; flex-shrink: 0; background: var(--soft-fill); border: 1px solid var(--hair); border-radius: var(--r-md); padding: 16px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; }
+.week-now-label { font-size: 10.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--text-mut); }
+.week-now-time { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: var(--text); letter-spacing: -.5px; }
+.week-now-date { font-size: 12px; color: var(--text-soft); margin-bottom: 4px; }
+.week-now-session { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--hair); display: flex; flex-direction: column; gap: 6px; }
+.week-now-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.week-now-reason { font-size: 11.5px; color: var(--text-soft); line-height: 1.4; }
+.week-now-empty { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 12px; color: var(--text-mut); }
+.tl-week-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 10px; flex: 1; min-width: 0; }
 .tl-week-day { background: var(--soft-fill); border: 1px solid var(--hair); border-radius: 12px; padding: 10px; min-height: 220px; display: flex; flex-direction: column; gap: 6px; }
 .tl-week-day.today { border-color: var(--blue); background: var(--blue-pale); }
 .tl-week-day.muted { opacity: .5; }
@@ -352,14 +361,14 @@ svg { display: block; }
 /* Monthly calendar */
 .tl-month-grid { padding: 16px 18px; }
 .tl-month-dow { display: grid; grid-template-columns: repeat(7,1fr); gap: 8px; margin-bottom: 8px; }
-.tl-month-dow span { font-size: 11px; font-weight: 700; color: var(--text-mut); text-transform: uppercase; text-align: center; }
+.tl-month-dow span { font-size: 12.5px; font-weight: 700; color: var(--text-mut); text-transform: uppercase; text-align: center; }
 .tl-month-cells { display: grid; grid-template-columns: repeat(7,1fr); gap: 8px; }
 .tl-month-cell { background: var(--soft-fill); border: 1px solid var(--hair); border-radius: 10px; padding: 8px; min-height: 78px; cursor: pointer; transition: all .12s; display: flex; flex-direction: column; gap: 4px; }
 .tl-month-cell:hover { border-color: var(--blue); }
 .tl-month-cell.today { border-color: var(--blue); background: var(--blue-pale); }
 .tl-month-cell.muted { opacity: .4; cursor: default; }
-.tl-month-cell .dnum { font-size: 13px; font-weight: 700; color: var(--text); }
-.tl-month-count { font-size: 10.5px; color: var(--blue); font-weight: 700; margin-top: auto; }
+.tl-month-cell .dnum { font-size: 16px; font-weight: 700; color: var(--text); }
+.tl-month-count { font-size: 13px; color: var(--blue); font-weight: 700; margin-top: auto; }
 
 /* Compact appointment list */
 .tl { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 9px; }
@@ -720,6 +729,17 @@ svg { display: block; }
     </div>
   </div>
 
+  <div class="p-modal-backdrop" id="dayDetailBackdrop" onclick="if(event.target===this) closeDayDetailModal()">
+    <div class="p-modal" style="width:380px;">
+      <div class="p-modal-title" id="dayDetailTitle">17 June 2025</div>
+      <div id="dayDetailBody" style="margin-top:14px;"></div>
+      <div class="p-modal-actions">
+        <button class="p-btn" onclick="closeDayDetailModal()">Close</button>
+        <button class="p-btn primary" onclick="closeDayDetailModal();openApptDrawer()">New appointment</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Sidebar -->
   <aside class="p-sidebar" id="sidebar">
     <div class="p-logo">
@@ -733,8 +753,11 @@ svg { display: block; }
     </div>
 
     <div class="p-nav-section">Clinical</div>
-    <div class="p-nav-item p-active" onclick="showPortalScreen('schedule')">
-      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Schedule <span class="p-badge">6</span>
+    <div class="p-nav-item p-active" onclick="showPortalScreen('overview')">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span> Overview <span class="p-badge">6</span>
+    </div>
+    <div class="p-nav-item" onclick="showPortalScreen('schedule')">
+      <span class="ni"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 2v4M16 2v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="14" r="1.3" fill="currentColor"/><circle cx="12" cy="14" r="1.3" fill="currentColor"/><circle cx="16" cy="14" r="1.3" fill="currentColor"/></svg></span> Calendar
     </div>
     <div class="p-nav-item" onclick="showPortalScreen('scribe')">
       <span class="ni"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span> AI Scribe <span class="p-badge">4</span>
@@ -811,8 +834,8 @@ svg { display: block; }
 
     <div class="p-content">
 
-      <!-- ── SCHEDULE SCREEN ── -->
-      <div class="p-screen p-active" id="ps-schedule">
+      <!-- ── OVERVIEW SCREEN ── -->
+      <div class="p-screen p-active" id="ps-overview">
         <div class="p-stats">
           <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="stat-lbl">Today's Appts</div><div class="stat-val">12</div><div class="stat-sub">↑ 3 from yesterday</div></div>
           <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Completed</div><div class="stat-val">4</div><div class="stat-sub" style="color:var(--text-soft)">8 remaining</div></div>
@@ -915,7 +938,7 @@ svg { display: block; }
 
               <!-- WEEKLY VIEW -->
               <div id="tlWeeklyView" style="display:none;">
-                <div class="tl-week-grid">
+                <div class="tl-week-grid" style="padding:16px 18px;">
                   <div class="tl-week-day">
                     <div class="tl-week-day-hd"><span>Mon</span><span class="dnum">16</span></div>
                     <div class="tl-week-chip" onclick="toast('Opening Priya Nair…')"><div class="t">09:30</div><div class="n">Priya Nair</div></div>
@@ -1016,6 +1039,148 @@ svg { display: block; }
                 <span class="chart-legend-item"><span class="chart-legend-dot completed"></span> Completed</span>
                 <span class="chart-legend-item"><span class="chart-legend-dot cancelled"></span> Cancelled</span>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SCHEDULE SCREEN (monthly calendar) ── -->
+      <div class="p-screen" id="ps-schedule">
+        <div class="p-stats">
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="stat-lbl">This month</div><div class="stat-val">29</div><div class="stat-sub" style="color:var(--text-soft)">Appointments booked</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><path d="m8 12 2.5 2.5 5.5-5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/></svg></div><div class="stat-lbl">Busiest day</div><div class="stat-val">17 Jun</div><div class="stat-sub" style="color:var(--teal)">5 appointments</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Avg per day</div><div class="stat-val">2.6</div><div class="stat-sub" style="color:var(--text-soft)">Booked days only</div></div>
+          <div class="stat-c"><div class="stat-ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="stat-lbl">Free days</div><div class="stat-val">19</div><div class="stat-sub" style="color:var(--amber)">Open for booking</div></div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card-head">
+            <div class="p-card-title" id="schedCardTitle">Week of 16 Jun 2025</div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <div class="tl-seg">
+                <button class="tl-seg-btn" onclick="setSchedView('daily', this)">Daily</button>
+                <button class="tl-seg-btn sel" onclick="setSchedView('weekly', this)">Weekly</button>
+                <button class="tl-seg-btn" onclick="setSchedView('monthly', this)">Monthly</button>
+              </div>
+              <button class="p-btn" onclick="toast('Showing previous period — coming soon')" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="p-btn" onclick="toast('Showing next period — coming soon')" aria-label="Next"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="p-btn primary" onclick="openApptDrawer()"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> New appointment</button>
+            </div>
+          </div>
+
+          <!-- DAILY VIEW -->
+          <div id="schedDailyView" style="display:none;">
+            <div class="tl">
+              <div class="appt-item done" onclick="toast('Opening Priya Nair\'s completed visit…')">
+                <div class="appt-time">09:30</div>
+                <div class="appt-av"><img src="https://i.pravatar.cc/100?img=47" alt=""></div>
+                <div class="appt-main"><div class="appt-name">Priya Nair</div><div class="appt-rsn">Skin check — annual review</div></div>
+                <span class="tl-done-tick"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="appt-item live" onclick="startConsult()">
+                <div class="appt-time">10:00</div>
+                <div class="appt-av"><img src="https://i.pravatar.cc/100?img=44" alt=""></div>
+                <div class="appt-main"><div class="appt-name">Maria Rodriguez</div><div class="appt-rsn">Chronic care review — diabetes follow-up</div></div>
+                <span class="tl-live-timer"><span class="pulse"></span> 18:42</span>
+                <div class="appt-btns"><button class="appt-btn-s start" onclick="event.stopPropagation();startConsult()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg> Resume</button></div>
+              </div>
+              <div class="appt-divider"><span class="appt-time" style="color:var(--blue)">10:18</span><div class="ln"></div><span class="lbl">Now</span></div>
+              <div class="appt-item next" onclick="openPatientDrawer('James Liang')">
+                <div class="appt-time">10:30</div>
+                <div class="appt-av"><img src="https://i.pravatar.cc/100?img=14" alt=""></div>
+                <div class="appt-main"><div class="appt-name">James Liang</div><div class="appt-rsn">Prescription renewal — hypertension</div></div>
+                <div class="appt-btns"><button class="appt-btn-s start" onclick="event.stopPropagation();startConsult()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg> Start</button><button class="appt-btn-s" onclick="event.stopPropagation();openPatientDrawer('James Liang')">View</button><button class="appt-btn-s" onclick="event.stopPropagation();openOutcomeModal('James Liang')">Didn't attend</button></div>
+              </div>
+              <div class="appt-item" onclick="openPatientDrawer('Sunita Patel')">
+                <div class="appt-time">11:00</div>
+                <div class="appt-av"><img src="https://i.pravatar.cc/100?img=29" alt=""></div>
+                <div class="appt-main"><div class="appt-name">Sunita Patel</div><div class="appt-rsn">New patient — general health assessment</div></div>
+                <div class="appt-btns"><button class="appt-btn-s" onclick="event.stopPropagation();openPatientDrawer('Sunita Patel')">View</button></div>
+              </div>
+              <div class="appt-item" onclick="openPatientDrawer('Ben Thompson')">
+                <div class="appt-time">11:30</div>
+                <div class="appt-av"><img src="https://i.pravatar.cc/100?img=51" alt=""></div>
+                <div class="appt-main"><div class="appt-name">Ben Thompson</div><div class="appt-rsn">Mental health — anxiety follow-up</div></div>
+                <div class="appt-btns"><button class="appt-btn-s" onclick="event.stopPropagation();openPatientDrawer('Ben Thompson')">View</button></div>
+              </div>
+              <div class="gap-chip">
+                <span class="appt-time">12:00</span>
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="gap-txt">Lunch &amp; admin · until 13:00</span>
+              </div>
+              <div class="gap-chip">
+                <span class="appt-time">13:00</span>
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M8 3v4M16 3v4M12 13v4M10 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <span class="gap-txt">Open slot · until 14:00</span>
+                <span class="gap-fill" onclick="toast('2 patients on waitlist — book into 13:00?')">Fill from waitlist →</span>
+              </div>
+              <div class="appt-item" onclick="openPatientDrawer('Anne-Claire Dubois')">
+                <div class="appt-time">14:00</div>
+                <div class="appt-av"><img src="https://i.pravatar.cc/100?img=37" alt=""></div>
+                <div class="appt-main"><div class="appt-name">Anne-Claire Dubois</div><div class="appt-rsn">Pathology results review</div></div>
+                <div class="appt-btns"><button class="appt-btn-s" onclick="event.stopPropagation();openPatientDrawer('Anne-Claire Dubois')">View</button></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WEEKLY VIEW -->
+          <div id="schedWeeklyView">
+            <div class="week-view-wrap">
+              <div class="week-now-rail">
+                <div class="week-now-label">Now</div>
+                <div class="week-now-time" id="schedNowTime">10:18 AM</div>
+                <div class="week-now-date">Tue 17 Jun 2025</div>
+                <div class="week-now-session" id="schedNowSession">
+                  <span class="rec-badge"><span class="pulse"></span> Live</span>
+                  <div class="week-now-name">Maria Rodriguez</div>
+                  <div class="week-now-reason">Chronic care review — diabetes follow-up</div>
+                  <button class="p-btn primary" style="margin-top:4px;width:100%;" onclick="startConsult()">Resume</button>
+                </div>
+              </div>
+              <div class="tl-week-grid">
+              <div class="tl-week-day">
+                <div class="tl-week-day-hd"><span>Mon</span><span class="dnum">16</span></div>
+                <div class="tl-week-chip" onclick="toast('Opening Priya Nair…')"><div class="t">09:30</div><div class="n">Priya Nair</div></div>
+                <div class="tl-week-chip" onclick="toast('Opening David Chen…')"><div class="t">13:15</div><div class="n">David Chen</div></div>
+              </div>
+              <div class="tl-week-day today">
+                <div class="tl-week-day-hd"><span>Tue</span><span class="dnum">17</span></div>
+                <div class="tl-week-chip" onclick="startConsult()"><div class="t">10:00</div><div class="n">Maria Rodriguez</div></div>
+                <div class="tl-week-chip" onclick="toast('Opening James Liang…')"><div class="t">10:30</div><div class="n">James Liang</div></div>
+                <div class="tl-week-chip" onclick="toast('Opening Sunita Patel…')"><div class="t">11:00</div><div class="n">Sunita Patel</div></div>
+                <div class="tl-week-chip" onclick="toast('Opening Ben Thompson…')"><div class="t">11:30</div><div class="n">Ben Thompson</div></div>
+                <div class="tl-week-chip" onclick="toast('Opening Anne-Claire Dubois…')"><div class="t">14:00</div><div class="n">Anne-Claire Dubois</div></div>
+              </div>
+              <div class="tl-week-day">
+                <div class="tl-week-day-hd"><span>Wed</span><span class="dnum">18</span></div>
+                <div class="tl-week-chip" onclick="toast('Opening David Chen…')"><div class="t">09:00</div><div class="n">David Chen</div></div>
+              </div>
+              <div class="tl-week-day">
+                <div class="tl-week-day-hd"><span>Thu</span><span class="dnum">19</span></div>
+                <div class="tl-week-chip" onclick="toast('Opening Anne-Claire Dubois…')"><div class="t">09:15</div><div class="n">Anne-Claire Dubois</div></div>
+                <div class="tl-week-chip" onclick="toast('Opening Sunita Patel…')"><div class="t">10:45</div><div class="n">Sunita Patel</div></div>
+              </div>
+              <div class="tl-week-day">
+                <div class="tl-week-day-hd"><span>Fri</span><span class="dnum">20</span></div>
+                <div class="tl-week-chip" onclick="toast('Opening James Liang…')"><div class="t">09:30</div><div class="n">James Liang</div></div>
+                <div class="tl-week-chip" onclick="toast('Opening Ben Thompson…')"><div class="t">11:00</div><div class="n">Ben Thompson</div></div>
+                <div class="tl-week-chip" onclick="toast('Opening Priya Nair…')"><div class="t">15:30</div><div class="n">Priya Nair</div></div>
+              </div>
+              <div class="tl-week-day muted">
+                <div class="tl-week-day-hd"><span>Sat</span><span class="dnum">21</span></div>
+              </div>
+              <div class="tl-week-day muted">
+                <div class="tl-week-day-hd"><span>Sun</span><span class="dnum">22</span></div>
+              </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MONTHLY VIEW -->
+          <div id="schedMonthlyView" style="display:none;">
+            <div class="tl-month-grid" style="padding:20px;">
+              <div class="tl-month-dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              <div class="tl-month-cells" id="schedMonthCells" style="grid-auto-rows:96px;"></div>
             </div>
           </div>
         </div>
@@ -1921,7 +2086,6 @@ svg { display: block; }
             </div>
             <div class="scribe-acts" id="csScribeActs">
               <button class="p-btn" onclick="toast('Opening note editor…')">Edit note</button>
-              <button class="p-btn" onclick="toast('Pathology request form — coming soon')">Request pathology</button>
               <button class="p-btn primary" onclick="approveScribeNoteStage()">Approve &amp; save</button>
             </div>
           </div>
@@ -1987,7 +2151,7 @@ function confirmLogout() {
   window.location.href = 'login.html';
 }
 
-const portalTitles = { schedule: "Today's Schedule", scribe: "AI Scribe", notes: "Medical Certificates", prescriptions: "e-Prescriptions", referrals: "Referrals", claims: "Medicare Claims", patients: "Patients", reports: "Reports" };
+const portalTitles = { overview: "Overview", schedule: "Calendar", scribe: "AI Scribe", notes: "Medical Certificates", prescriptions: "e-Prescriptions", referrals: "Referrals", claims: "Medicare Claims", patients: "Patients", reports: "Reports" };
 function showPortalScreen(name) {
   document.querySelectorAll('.p-screen').forEach(s => s.classList.remove('p-active'));
   document.querySelectorAll('.p-nav-item').forEach(n => n.classList.remove('p-active'));
@@ -1996,6 +2160,7 @@ function showPortalScreen(name) {
   document.querySelectorAll('.p-nav-item').forEach(n => {
     if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + name + "'")) n.classList.add('p-active');
   });
+  if (name === 'schedule') buildSchedMonthGrid();
   closeSidebar();
 }
 
@@ -2134,7 +2299,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeApptDra
 
 /* ─── TIMELINE VIEW (Daily / Weekly / Monthly) ─── */
 function setTimelineView(view, btn) {
-  document.querySelectorAll('.tl-seg-btn').forEach(b => b.classList.remove('sel'));
+  btn.closest('.tl-seg').querySelectorAll('.tl-seg-btn').forEach(b => b.classList.remove('sel'));
   btn.classList.add('sel');
   document.getElementById('tlDailyView').style.display = view === 'daily' ? '' : 'none';
   document.getElementById('tlWeeklyView').style.display = view === 'weekly' ? '' : 'none';
@@ -2144,9 +2309,52 @@ function setTimelineView(view, btn) {
   document.getElementById('scheduleGrid').classList.toggle('full-width', view !== 'daily');
   if (view === 'monthly') buildMonthGrid();
 }
-function buildMonthGrid() {
-  const wrap = document.getElementById('tlMonthCells');
-  if (wrap.childElementCount) return;
+function setSchedView(view, btn) {
+  btn.closest('.tl-seg').querySelectorAll('.tl-seg-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('schedDailyView').style.display = view === 'daily' ? '' : 'none';
+  document.getElementById('schedWeeklyView').style.display = view === 'weekly' ? '' : 'none';
+  document.getElementById('schedMonthlyView').style.display = view === 'monthly' ? '' : 'none';
+  document.getElementById('schedCardTitle').textContent = view === 'daily' ? 'Tue 17 Jun 2025' : view === 'weekly' ? 'Week of 16 Jun 2025' : 'June 2025';
+  if (view === 'monthly') buildSchedMonthGrid();
+}
+function tickSchedClock() {
+  const el = document.getElementById('schedNowTime');
+  if (!el) return;
+  el.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+tickSchedClock();
+setInterval(tickSchedClock, 1000);
+const monthAppointments = {
+  2: [{ t: '09:00', n: 'David Chen', r: 'Asthma review' }, { t: '10:30', n: 'Anne-Claire Dubois', r: 'Osteoarthritis check' }, { t: '14:00', n: 'Sunita Patel', r: 'General check-up' }],
+  5: [{ t: '09:30', n: 'James Liang', r: 'Hypertension review' }, { t: '11:00', n: 'Ben Thompson', r: 'Anxiety follow-up' }],
+  9: [{ t: '09:00', n: 'Maria Rodriguez', r: 'Diabetes follow-up' }, { t: '10:00', n: 'Priya Nair', r: 'Skin check' }, { t: '13:00', n: 'David Chen', r: 'Asthma review' }, { t: '15:00', n: 'Anne-Claire Dubois', r: 'Pathology review' }],
+  12: [{ t: '10:00', n: 'Sunita Patel', r: 'New patient assessment' }],
+  16: [{ t: '09:30', n: 'Priya Nair', r: 'Skin check — annual review' }, { t: '13:15', n: 'David Chen', r: 'Asthma review' }],
+  17: [{ t: '10:00', n: 'Maria Rodriguez', r: 'Chronic care review — diabetes follow-up' }, { t: '10:30', n: 'James Liang', r: 'Prescription renewal — hypertension' }, { t: '11:00', n: 'Sunita Patel', r: 'New patient — general health assessment' }, { t: '11:30', n: 'Ben Thompson', r: 'Mental health — anxiety follow-up' }, { t: '14:00', n: 'Anne-Claire Dubois', r: 'Pathology results review' }],
+  18: [{ t: '09:00', n: 'David Chen', r: 'Asthma review' }],
+  19: [{ t: '09:15', n: 'Anne-Claire Dubois', r: 'Pathology results review' }, { t: '10:45', n: 'Sunita Patel', r: 'General health check' }],
+  20: [{ t: '09:30', n: 'James Liang', r: 'Prescription renewal' }, { t: '11:00', n: 'Ben Thompson', r: 'Anxiety follow-up' }, { t: '15:30', n: 'Priya Nair', r: 'Skin check' }],
+  24: [{ t: '10:00', n: 'Maria Rodriguez', r: 'Diabetes follow-up' }, { t: '14:30', n: 'James Liang', r: 'Hypertension review' }],
+  27: [{ t: '11:00', n: 'Ben Thompson', r: 'Anxiety follow-up' }]
+};
+function viewDayAppt(name) {
+  closeDayDetailModal();
+  if (patientDirectory[name]) openPatientDrawer(name);
+  else toast('Opening ' + name + '\'s record…');
+}
+function openDayDetailModal(day) {
+  const appts = monthAppointments[day] || [];
+  document.getElementById('dayDetailTitle').textContent = day + ' June 2025';
+  document.getElementById('dayDetailBody').innerHTML = appts.length
+    ? appts.map(a => '<div class="appt-item" style="margin-bottom:8px;" onclick="viewDayAppt(\'' + a.n + '\')"><div class="appt-time">' + a.t + '</div><div class="appt-main"><div class="appt-name">' + a.n + '</div><div class="appt-rsn">' + a.r + '</div></div></div>').join('')
+    : '<div style="text-align:center;color:var(--text-mut);padding:24px 0;">No appointments scheduled</div>';
+  document.getElementById('dayDetailBackdrop').classList.add('show');
+}
+function closeDayDetailModal() {
+  document.getElementById('dayDetailBackdrop').classList.remove('show');
+}
+function buildMonthGridHtml(wrapId) {
   const leadingMuted = 6; // June 2025 starts on a Sunday — Mon-Sat lead-in muted
   const daysInMonth = 30;
   const today = 17;
@@ -2156,13 +2364,22 @@ function buildMonthGrid() {
   for (let d = 1; d <= daysInMonth; d++) {
     const isToday = d === today;
     const count = counts[d];
-    html += '<div class="tl-month-cell' + (isToday ? ' today' : '') + '" onclick="' +
-      (count ? "toast('" + count + " appointments on Jun " + d + "')" : "toast('No appointments on Jun " + d + "')") + '">' +
+    html += '<div class="tl-month-cell' + (isToday ? ' today' : '') + '" onclick="openDayDetailModal(' + d + ')">' +
       '<div class="dnum">' + d + '</div>' +
       (count ? '<div class="tl-month-count">' + count + ' appts</div>' : '') +
       '</div>';
   }
-  wrap.innerHTML = html;
+  document.getElementById(wrapId).innerHTML = html;
+}
+function buildMonthGrid() {
+  const wrap = document.getElementById('tlMonthCells');
+  if (wrap.childElementCount) return;
+  buildMonthGridHtml('tlMonthCells');
+}
+function buildSchedMonthGrid() {
+  const wrap = document.getElementById('schedMonthCells');
+  if (!wrap || wrap.childElementCount) return;
+  buildMonthGridHtml('schedMonthCells');
 }
 
 /* ─── START CONSULT ─── */
@@ -2310,7 +2527,6 @@ function renderScribeFoot(id, note) {
       '<button class="p-btn primary" onclick="openClaimModal(\'' + note.name + '\',\'' + note.mbs + '\')">Submit claim</button>';
   } else {
     foot.innerHTML = '<button class="p-btn" onclick="toast(\'Opening note editor…\')">Edit note</button>' +
-      '<button class="p-btn" onclick="toast(\'Pathology request form — coming soon\')">Request pathology</button>' +
       '<button class="p-btn primary" onclick="approveScribeRow(\'' + id + '\')">Approve &amp; save</button>';
   }
 }
@@ -2442,7 +2658,7 @@ function closeRefViewDrawer() {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   closeRxFormDrawer(); closeRxViewDrawer(); closeRefFormDrawer(); closeRefViewDrawer();
-  closeCertFormDrawer(); closeCertViewDrawer(); closePatientDrawer();
+  closeCertFormDrawer(); closeCertViewDrawer(); closePatientDrawer(); closeDayDetailModal();
 });
 
 /* ─── MEDICAL CERTIFICATES ─── */
